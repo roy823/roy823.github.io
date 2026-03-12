@@ -406,6 +406,41 @@
       min-width: 3.5rem;
     }
 
+    /* ===== Stats Terminal ===== */
+    .stats-terminal {
+      background: var(--clr-void);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+    .terminal-header {
+      display: flex; align-items: center; gap: .5rem;
+      padding: .6rem 1rem;
+      background: var(--clr-surface);
+      border-bottom: 1px solid var(--clr-border);
+    }
+    .terminal-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .terminal-title {
+      font-family: var(--font-mono);
+      font-size: .72rem; color: var(--clr-text-sec);
+      margin-left: .5rem;
+    }
+    .terminal-body {
+      padding: 1.2rem 1.5rem;
+      font-family: var(--font-mono);
+      font-size: .82rem;
+      line-height: 2;
+    }
+    .stats-line { display: flex; gap: .5rem; align-items: baseline; flex-wrap: wrap; }
+    .stats-line .prompt { color: var(--clr-accent2); user-select: none; }
+    .stats-line .cmd { color: var(--clr-accent3); }
+    .stats-line .label { color: var(--clr-text-sec); min-width: 160px; }
+    .stats-line .value { color: var(--clr-accent); }
+    .stats-line .value.loading { opacity: .5; }
+
     /* ===== Beyond ===== */
     .beyond-text {
       font-size: .88rem; color: var(--clr-text-sec);
@@ -758,6 +793,34 @@
   </div>
 </section>
 
+<!-- ===== Visitor Stats ===== -->
+<section id="stats">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="tag">system</span>
+      <h2 class="section-title">Visitor Stats <span class="jp">状態</span></h2>
+    </div>
+    <div class="stats-terminal fade-in">
+      <div class="terminal-header">
+        <span class="terminal-dot" style="background:#ff5f57"></span>
+        <span class="terminal-dot" style="background:#ffbd2e"></span>
+        <span class="terminal-dot" style="background:#28c840"></span>
+        <span class="terminal-title">visitor_monitor.sh</span>
+      </div>
+      <div class="terminal-body">
+        <div class="stats-line"><span class="prompt">$</span> <span class="cmd">cat /var/log/visitors</span></div>
+        <div class="stats-line"><span class="label">total_visitors:</span> <span id="busuanzi_value_site_uv" class="value loading">loading...</span></div>
+        <div class="stats-line"><span class="label">total_pageviews:</span> <span id="busuanzi_value_site_pv" class="value loading">loading...</span></div>
+        <div class="stats-line" style="margin-top:.3rem"><span class="prompt">$</span> <span class="cmd">geolocate --current</span></div>
+        <div class="stats-line"><span class="label">your_ip:</span> <span id="visitor-ip" class="value loading">detecting...</span></div>
+        <div class="stats-line"><span class="label">your_location:</span> <span id="visitor-loc" class="value loading">detecting...</span></div>
+        <div class="stats-line"><span class="label">your_timezone:</span> <span id="visitor-tz" class="value loading">detecting...</span></div>
+        <div class="stats-line"><span class="prompt">$</span> <span class="blink">_</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== Footer ===== -->
 <footer id="contact">
   <div class="footer-art">東方 ☆ 幻想郷</div>
@@ -768,6 +831,9 @@
   <p><a href="mailto:xucr23@mails.tsinghua.edu.cn">xucr23@mails.tsinghua.edu.cn</a></p>
   <p style="margin-top:.5rem; opacity:.4;">&copy; 2025 Chengrui Xu · spell card declared</p>
 </footer>
+
+<!-- Busuanzi visitor counter -->
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
 <!-- ===== Scripts ===== -->
 <script>
@@ -848,6 +914,27 @@
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold: 0.12 });
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ---- Visitor geolocation ----
+  fetch('https://ipwho.is/')
+    .then(r => r.json())
+    .then(data => {
+      if (data.success !== false) {
+        document.getElementById('visitor-ip').textContent = data.ip || 'unknown';
+        document.getElementById('visitor-loc').textContent =
+          [data.city, data.region, data.country].filter(Boolean).join(', ') || 'unknown';
+        document.getElementById('visitor-tz').textContent = data.timezone?.id || 'unknown';
+      } else {
+        ['visitor-ip','visitor-loc','visitor-tz'].forEach(id =>
+          document.getElementById(id).textContent = 'unavailable');
+      }
+      document.querySelectorAll('.value.loading').forEach(el => el.classList.remove('loading'));
+    })
+    .catch(() => {
+      ['visitor-ip','visitor-loc','visitor-tz'].forEach(id =>
+        document.getElementById(id).textContent = 'unavailable');
+      document.querySelectorAll('.value.loading').forEach(el => el.classList.remove('loading'));
+    });
 
   // ---- Active nav link ----
   const sections = document.querySelectorAll('section[id]');
