@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chengrui Xu ☆ AI × Materials</title>
+  <meta name="description" content="Chengrui Xu's academic homepage. AI for materials design, reinforcement learning, graph neural networks, and nanocatalysis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Noto+Serif+JP:wght@700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --clr-void:      #0a0a0f;
+      --clr-bg:        #0e0e18;
+      --clr-surface:   #151522;
+      --clr-surface2:  #1a1a2e;
+      --clr-primary:   #e8d4f0;
+      --clr-accent:    #c77dff;
+      --clr-accent2:   #ff6b9d;
+      --clr-accent3:   #7eb8ff;
+      --clr-sakura:    #ffb7c5;
+      --clr-gold:      #ffd700;
+      --clr-text:      #d4d0e0;
+      --clr-text-sec:  #8a86a0;
+      --clr-border:    rgba(199,125,255,.12);
+      --clr-glow:      rgba(199,125,255,.25);
+      --shadow-glow: 0 0 20px rgba(199,125,255,.1), 0 0 60px rgba(199,125,255,.05);
+      --shadow-card: 0 4px 24px rgba(0,0,0,.4);
+      --radius:     10px;
+      --max-w:      960px;
+      --transition: .3s ease;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+      --font-body: 'Inter', sans-serif;
+      --font-jp:   'Noto Serif JP', serif;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--clr-bg);
+      color: var(--clr-text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ===== Danmaku canvas ===== */
+    #danmaku {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none;
+    }
+
+    /* ===== Scanline overlay ===== */
+    body::after {
+      content: '';
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,.03) 2px,
+        rgba(0,0,0,.03) 4px
+      );
+      pointer-events: none; z-index: 9999;
+    }
+
+    /* ===== Navigation ===== */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      background: rgba(14,14,24,.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--clr-border);
+      transition: box-shadow var(--transition);
+    }
+    nav.scrolled { box-shadow: 0 2px 30px rgba(199,125,255,.08); }
+    .nav-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 56px;
+    }
+    .nav-brand {
+      font-family: var(--font-mono);
+      font-size: 1rem; font-weight: 700;
+      color: var(--clr-accent);
+      text-decoration: none;
+      letter-spacing: .5px;
+    }
+    .nav-brand .blink { animation: blink 1s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-family: var(--font-mono);
+      font-size: .78rem; font-weight: 400; letter-spacing: .3px;
+      color: var(--clr-text-sec);
+      transition: color var(--transition), text-shadow var(--transition);
+      position: relative;
+    }
+    .nav-links a::before { content: '> '; opacity: 0; transition: opacity var(--transition); color: var(--clr-accent); }
+    .nav-links a:hover { color: var(--clr-accent); text-shadow: 0 0 12px var(--clr-glow); }
+    .nav-links a:hover::before { opacity: 1; }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; font-size: 1.2rem; color: var(--clr-accent); }
+
+    /* ===== Hero ===== */
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 100px 2rem 60px;
+    }
+    .hero-inner {
+      max-width: var(--max-w);
+      display: flex; align-items: center; gap: 3.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-avatar {
+      flex-shrink: 0;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--clr-accent), var(--clr-accent2), var(--clr-sakura), var(--clr-accent3), var(--clr-accent));
+      padding: 3px;
+      animation: spin-slow 12s linear infinite;
+    }
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+    .hero-avatar-inner {
+      width: 100%; height: 100%; border-radius: 50%;
+      overflow: hidden;
+    }
+    .hero-avatar-inner img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+    .hero-text { flex: 1; min-width: 280px; }
+    .hero-text h1 {
+      font-family: var(--font-mono);
+      font-size: 2.4rem; font-weight: 700;
+      color: var(--clr-primary);
+      line-height: 1.2; margin-bottom: .3rem;
+      text-shadow: 0 0 30px rgba(199,125,255,.15);
+    }
+    .hero-text h1 .kanji {
+      font-family: var(--font-jp);
+      font-size: .7em; color: var(--clr-sakura); opacity: .6;
+      margin-left: .5rem;
+    }
+    .hero-text .subtitle {
+      font-family: var(--font-mono);
+      font-size: .85rem; color: var(--clr-text-sec);
+      margin-bottom: 1.2rem;
+    }
+    .hero-text .subtitle strong { color: var(--clr-accent); }
+    .hero-text p.bio {
+      font-size: .92rem; color: var(--clr-text);
+      margin-bottom: 1.6rem; max-width: 560px;
+      border-left: 2px solid var(--clr-accent2);
+      padding-left: 1rem;
+    }
+    .hero-text p.bio em { color: var(--clr-sakura); font-style: normal; }
+    .hero-links { display: flex; gap: .65rem; flex-wrap: wrap; }
+    .hero-links a {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .5rem 1.1rem; border-radius: 6px;
+      font-family: var(--font-mono); font-size: .8rem; font-weight: 500;
+      text-decoration: none; transition: all var(--transition);
+    }
+    .btn-primary {
+      background: var(--clr-accent); color: var(--clr-void);
+      border: 1px solid var(--clr-accent);
+    }
+    .btn-primary:hover {
+      background: transparent; color: var(--clr-accent);
+      box-shadow: 0 0 20px var(--clr-glow);
+    }
+    .btn-outline {
+      background: transparent; color: var(--clr-accent);
+      border: 1px solid var(--clr-border);
+    }
+    .btn-outline:hover {
+      border-color: var(--clr-accent);
+      box-shadow: 0 0 15px var(--clr-glow);
+    }
+
+    /* ===== Section Layout ===== */
+    section { position: relative; z-index: 1; padding: 5rem 2rem; }
+    .container { max-width: var(--max-w); margin: 0 auto; }
+    .section-header {
+      display: flex; align-items: center; gap: .8rem;
+      margin-bottom: 2.5rem;
+    }
+    .section-header .tag {
+      font-family: var(--font-mono);
+      font-size: .7rem; color: var(--clr-accent2);
+      background: rgba(255,107,157,.08);
+      padding: .25rem .6rem; border-radius: 4px;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    .section-title {
+      font-family: var(--font-mono);
+      font-size: 1.6rem; font-weight: 700; color: var(--clr-primary);
+    }
+    .section-title .jp {
+      font-family: var(--font-jp);
+      font-size: .55em; color: var(--clr-sakura); opacity: .5;
+      margin-left: .5rem; font-weight: 400;
+    }
+
+    /* ===== Research Interests — Expanded ===== */
+    .interest-grid {
+      display: grid; grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .interest-card {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .interest-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+      background: linear-gradient(180deg, var(--clr-accent), var(--clr-accent2));
+      opacity: 0; transition: opacity var(--transition);
+    }
+    .interest-card:hover {
+      border-color: var(--clr-accent);
+      box-shadow: var(--shadow-glow);
+      transform: translateX(4px);
+    }
+    .interest-card:hover::before { opacity: 1; }
+    .interest-card .card-top {
+      display: flex; align-items: center; gap: .75rem;
+      margin-bottom: 1rem;
+    }
+    .interest-card .icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 8px;
+      background: rgba(199,125,255,.1);
+      color: var(--clr-accent); font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .interest-card h3 {
+      font-family: var(--font-mono);
+      font-size: 1rem; font-weight: 600; color: var(--clr-primary);
+    }
+    .interest-card h3 .label {
+      font-size: .65rem; color: var(--clr-accent2);
+      background: rgba(255,107,157,.1);
+      padding: .15rem .5rem; border-radius: 3px;
+      margin-left: .5rem; font-weight: 400;
+      vertical-align: middle;
+    }
+    .interest-card p {
+      font-size: .88rem; color: var(--clr-text-sec); line-height: 1.8;
+    }
+    .interest-card p strong { color: var(--clr-text); }
+    .interest-card p em { color: var(--clr-sakura); font-style: normal; }
+    .interest-card .keywords {
+      margin-top: .8rem;
+      display: flex; flex-wrap: wrap; gap: .35rem;
+    }
+    .interest-card .keywords span {
+      font-family: var(--font-mono);
+      font-size: .68rem; color: var(--clr-accent3);
+      background: rgba(126,184,255,.08);
+      padding: .2rem .55rem; border-radius: 4px;
+      border: 1px solid rgba(126,184,255,.12);
+    }
+
+    /* ===== Education — Compact ===== */
+    .edu-block {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius);
+      padding: 1.5rem 2rem;
+    }
+    .edu-header {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: .5rem;
+    }
+    .edu-header h3 {
+      font-family: var(--font-mono); font-size: 1rem; color: var(--clr-primary);
+    }
+    .edu-header .date {
+      font-family: var(--font-mono);
+      font-size: .75rem; color: var(--clr-text-sec);
+    }
+    .edu-degree {
+      font-size: .88rem; color: var(--clr-text-sec);
+      margin-top: .3rem;
+    }
+
+    /* ===== Research Experience ===== */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 5px; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, var(--clr-accent), var(--clr-accent2), transparent);
+    }
+    .timeline-item { position: relative; margin-bottom: 2rem; }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-dot {
+      position: absolute; left: -2rem; top: .4rem;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--clr-void);
+      border: 2px solid var(--clr-accent);
+      z-index: 1;
+    }
+    .timeline-item.active .timeline-dot {
+      background: var(--clr-accent);
+      box-shadow: 0 0 10px var(--clr-glow);
+    }
+    .timeline-card {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: all var(--transition);
+    }
+    .timeline-card:hover {
+      border-color: var(--clr-accent);
+      box-shadow: var(--shadow-glow);
+    }
+    .timeline-card h3 {
+      font-family: var(--font-mono);
+      font-size: .95rem; color: var(--clr-primary); margin-bottom: .2rem;
+    }
+    .timeline-card .meta {
+      font-family: var(--font-mono);
+      font-size: .72rem; color: var(--clr-text-sec); margin-bottom: .7rem;
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .timeline-card .meta span { display: inline-flex; align-items: center; gap: .25rem; }
+    .timeline-card ul { list-style: none; }
+    .timeline-card ul li {
+      position: relative; padding-left: 1rem;
+      font-size: .85rem; color: var(--clr-text-sec);
+      margin-bottom: .3rem;
+    }
+    .timeline-card ul li::before {
+      content: '›'; position: absolute; left: 0;
+      color: var(--clr-accent); font-weight: 700; font-family: var(--font-mono);
+    }
+    .timeline-card ul li strong { color: var(--clr-text); }
+
+    /* ===== Skills ===== */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .skill-group {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+    }
+    .skill-group h3 {
+      font-family: var(--font-mono);
+      font-size: .8rem; font-weight: 600; color: var(--clr-accent);
+      margin-bottom: .6rem;
+      display: flex; align-items: center; gap: .4rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .skill-tags span {
+      font-family: var(--font-mono);
+      padding: .2rem .55rem; border-radius: 4px;
+      background: rgba(199,125,255,.06);
+      border: 1px solid var(--clr-border);
+      color: var(--clr-text-sec);
+      font-size: .7rem;
+      transition: all var(--transition);
+    }
+    .skill-tags span:hover {
+      color: var(--clr-accent);
+      border-color: var(--clr-accent);
+      box-shadow: 0 0 8px var(--clr-glow);
+    }
+
+    /* ===== Awards — Compact inline ===== */
+    .awards-compact {
+      list-style: none;
+      columns: 1;
+    }
+    .awards-compact li {
+      font-family: var(--font-mono);
+      font-size: .78rem; color: var(--clr-text-sec);
+      padding: .45rem 0;
+      border-bottom: 1px solid rgba(199,125,255,.06);
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .awards-compact li:last-child { border-bottom: none; }
+    .awards-compact li .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--clr-gold); flex-shrink: 0;
+    }
+    .awards-compact li .year {
+      color: var(--clr-accent2); flex-shrink: 0;
+      min-width: 3.5rem;
+    }
+
+    /* ===== Beyond ===== */
+    .beyond-text {
+      font-size: .88rem; color: var(--clr-text-sec);
+      border-left: 2px solid var(--clr-sakura);
+      padding-left: 1rem;
+      max-width: 700px;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      position: relative; z-index: 1;
+      text-align: center; padding: 3rem 2rem;
+      border-top: 1px solid var(--clr-border);
+    }
+    .footer-art {
+      font-family: var(--font-jp);
+      font-size: 1.8rem; color: var(--clr-sakura); opacity: .15;
+      margin-bottom: .6rem; user-select: none;
+    }
+    .footer-social { display: flex; justify-content: center; gap: .8rem; margin-bottom: .8rem; }
+    .footer-social a {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid var(--clr-border);
+      color: var(--clr-text-sec); font-size: .85rem;
+      transition: all var(--transition);
+    }
+    .footer-social a:hover {
+      color: var(--clr-accent); border-color: var(--clr-accent);
+      box-shadow: 0 0 15px var(--clr-glow);
+      transform: translateY(-2px);
+    }
+    footer p {
+      font-family: var(--font-mono);
+      font-size: .72rem; color: var(--clr-text-sec);
+    }
+    footer a { color: var(--clr-accent); text-decoration: none; }
+
+    /* ===== Scroll Animations ===== */
+    .fade-in {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .hero-inner { flex-direction: column; text-align: center; gap: 2rem; }
+      .hero-text h1 { font-size: 1.8rem; }
+      .hero-text p.bio { border-left: none; padding-left: 0; text-align: left; }
+      .hero-links { justify-content: center; }
+      .hero-avatar { width: 140px; height: 140px; }
+      .hero-avatar-inner img { object-position: center 20%; }
+      .nav-links {
+        display: none; position: absolute; top: 56px; left: 0; width: 100%;
+        flex-direction: column; background: rgba(14,14,24,.96); padding: 1rem 2rem;
+        border-bottom: 1px solid var(--clr-border); gap: .6rem;
+      }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: block; }
+      .section-title { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Danmaku background -->
+<canvas id="danmaku"></canvas>
+
+<!-- ===== Navigation ===== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">cx@tsinghua<span class="blink">_</span></a>
+    <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <i class="fas fa-bars"></i>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#research">research</a></li>
+      <li><a href="#experience">projects</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="about">
+  <div class="hero-inner">
+    <div class="hero-avatar">
+      <div class="hero-avatar-inner"><img src="avatar.jpg" alt="Chengrui Xu" /></div>
+    </div>
+    <div class="hero-text">
+      <h1>Chengrui Xu <span class="kanji">许呈睿</span></h1>
+      <p class="subtitle">
+        Undergraduate Researcher @ <strong>Tsinghua University</strong><br />
+        Interdisciplinary Engineering · Tanwei College
+      </p>
+      <p class="bio">
+        I work at the intersection of <em>artificial intelligence</em> and <em>materials science</em>.
+        My research leverages <em>reinforcement learning</em>, <em>graph neural network potentials</em>,
+        and <em>generative models</em> to autonomously discover and optimize catalyst surfaces and functional materials —
+        bridging computation with experimental synthesis.
+      </p>
+      <div class="hero-links">
+        <a class="btn-primary" href="mailto:xucr23@mails.tsinghua.edu.cn"><i class="fas fa-envelope"></i> email</a>
+        <a class="btn-outline" href="https://github.com/roy823" target="_blank" rel="noopener"><i class="fab fa-github"></i> github</a>
+        <a class="btn-outline" href="#research"><i class="fas fa-flask"></i> research</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Research Interests — Expanded ===== -->
+<section id="research">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="tag">core focus</span>
+      <h2 class="section-title">Research Interests <span class="jp">研究</span></h2>
+    </div>
+
+    <div class="interest-grid">
+
+      <div class="interest-card fade-in">
+        <div class="card-top">
+          <div class="icon"><i class="fas fa-robot"></i></div>
+          <h3>RL for Autonomous Materials Design <span class="label">primary</span></h3>
+        </div>
+        <p>
+          Complex alloy surfaces such as <strong>high-entropy alloys (HEAs)</strong> present a combinatorial configuration space
+          exceeding <strong>10<sup>50</sup> states</strong> — far beyond exhaustive search or human intuition.
+          I develop <strong>deep reinforcement learning agents</strong> equipped with <em>physically motivated action spaces</em>
+          that directly encode realistic atomic migration mechanisms: surface diffusion, adatom hopping, and vacancy-mediated exchange.
+          By coupling RL exploration with <strong>thermodynamic reward shaping</strong> grounded in catalytic stability criteria,
+          these agents autonomously navigate the vast configuration landscape to discover surfaces with optimal
+          chemical short-range order and catalytic activity — achieving results that <strong>significantly outperform</strong>
+          classical optimization baselines like simulated annealing.
+        </p>
+        <div class="keywords">
+          <span>Deep RL</span><span>HEA surfaces</span><span>SAGCM action space</span>
+          <span>reward shaping</span><span>combinatorial optimization</span><span>catalyst design</span>
+        </div>
+      </div>
+
+      <div class="interest-card fade-in">
+        <div class="card-top">
+          <div class="icon"><i class="fas fa-project-diagram"></i></div>
+          <h3>Graph Neural Network Surrogate Potentials <span class="label">primary</span></h3>
+        </div>
+        <p>
+          First-principles methods (DFT) remain the gold standard for energy/force evaluation but are computationally prohibitive
+          for the millions of configurations encountered during RL rollouts and high-throughput screening.
+          I integrate <strong>atomic foundation models</strong> — specifically <em>equivariant graph neural networks</em>
+          like <strong>EquiformerV2</strong> and <strong>UMA</strong> — as surrogate energy/force oracles
+          that fully replace on-the-fly DFT. These learned potentials preserve SE(3)-equivariance and
+          capture complex many-body interactions at a fraction of the cost, enabling <strong>rapid configuration evaluation</strong>
+          and seamless coupling with RL-based structure optimization loops.
+          I am also interested in the broader challenge of <strong>transferable, uncertainty-aware potentials</strong>
+          that can generalize across chemical spaces with calibrated confidence.
+        </p>
+        <div class="keywords">
+          <span>EquiformerV2</span><span>UMA</span><span>SE(3)-equivariance</span>
+          <span>energy surrogate</span><span>foundation models</span><span>high-throughput screening</span>
+        </div>
+      </div>
+
+      <div class="interest-card fade-in">
+        <div class="card-top">
+          <div class="icon"><i class="fas fa-atom"></i></div>
+          <h3>Generative Models for Crystal Design</h3>
+        </div>
+        <p>
+          Beyond surface optimization, I explore <strong>generative approaches</strong> for <em>de novo</em> crystal structure design.
+          Using frameworks like <strong>MatterGen</strong>, I generate diverse candidate structures for
+          <strong>solid-state electrolytes</strong> that lie outside known databases, then build
+          <strong>end-to-end ML pipelines</strong> to predict target properties (e.g., ionic conductivity)
+          directly from the generated structures — creating a closed-loop computational discovery workflow.
+        </p>
+        <div class="keywords">
+          <span>MatterGen</span><span>crystal generation</span><span>solid-state electrolytes</span>
+          <span>ionic conductivity</span><span>property prediction</span>
+        </div>
+      </div>
+
+      <div class="interest-card fade-in">
+        <div class="card-top">
+          <div class="icon"><i class="fas fa-microscope"></i></div>
+          <h3>2D Nanocatalyst Synthesis</h3>
+        </div>
+        <p>
+          On the experimental side, I work on <strong>controllable synthesis of 2D nanocatalyst materials</strong>
+          — particularly <em>graphdiyne</em>, a carbon allotrope with unique sp/sp<sup>2</sup>-hybridized networks.
+          Using <strong>microfluidic reactors</strong>, I tune channel geometry, flow rates, and precursor concentrations
+          to control film morphology and crystallinity (characterized via SEM, Raman, XRD).
+          The goal is to <strong>bridge computational prediction</strong> with experimental realization:
+          AI proposes, the lab validates.
+        </p>
+        <div class="keywords">
+          <span>graphdiyne</span><span>microfluidics</span><span>2D materials</span>
+          <span>SEM / Raman / XRD</span><span>controllable synthesis</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== Education — Compact ===== -->
+<section id="education">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="tag">background</span>
+      <h2 class="section-title">Education <span class="jp">学歴</span></h2>
+    </div>
+    <div class="edu-block fade-in">
+      <div class="edu-header">
+        <h3>Tsinghua University</h3>
+        <span class="date">2023 — 2027 (expected)</span>
+      </div>
+      <p class="edu-degree">B.S. in Interdisciplinary Engineering (Chemical Biology), Tanwei College</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Research Experience ===== -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="tag">projects</span>
+      <h2 class="section-title">Research Experience <span class="jp">経験</span></h2>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item active fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <h3>Autonomous Surface Reconstruction of HEAs via Physics-Informed Graph Deep RL</h3>
+          <div class="meta">
+            <span><i class="fas fa-calendar-alt"></i> 2025 — Present</span>
+            <span><i class="fas fa-user"></i> Independent Research</span>
+          </div>
+          <ul>
+            <li>Formulated HEA surface reconstruction as an RL problem over <strong>10<sup>50</sup></strong> configurations for autonomous discovery of thermodynamically stable catalyst surfaces.</li>
+            <li>Designed <strong>SAGCM</strong> action space with physically motivated atomic migration actions and thermodynamic reward shaping.</li>
+            <li>Integrated <strong>EquiformerV2</strong> and UMA as energy surrogate oracles — fully replacing DFT.</li>
+            <li>Achieved <strong>0.52 eV/atom improvement</strong> over simulated annealing, discovering surfaces with meaningful chemical short-range order.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item active fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <h3>ML-Driven Screening of Solid-State Electrolytes</h3>
+          <div class="meta">
+            <span><i class="fas fa-calendar-alt"></i> 2024 — 2025</span>
+            <span><i class="fas fa-user-tie"></i> Advisor: Prof. Xiaonan Wang</span>
+          </div>
+          <ul>
+            <li>Applied <strong>MatterGen</strong> for generative crystal structure design, producing diverse SSE candidates beyond existing databases.</li>
+            <li>Built end-to-end ML pipelines for ionic conductivity prediction, enabling high-throughput screening of electrolyte candidates.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item active fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <h3>Controllable Microchannel Synthesis of Graphdiyne</h3>
+          <div class="meta">
+            <span><i class="fas fa-calendar-alt"></i> 2025 — Present</span>
+            <span><i class="fas fa-user-tie"></i> Advisor: Prof. Jianhong Xu</span>
+          </div>
+          <ul>
+            <li>Designed microfluidic reactor experiments for graphdiyne synthesis — tuning geometry, flow rates, and precursor concentrations.</li>
+            <li>Characterized film morphology and crystallinity via SEM, Raman, and XRD.</li>
+            <li>Co-authoring a manuscript (<em>in preparation</em>).</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== Skills ===== -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="tag">toolkit</span>
+      <h2 class="section-title">Skills <span class="jp">技能</span></h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group fade-in">
+        <h3><i class="fas fa-code"></i> Programming</h3>
+        <div class="skill-tags">
+          <span>Python</span><span>C/C++</span>
+        </div>
+      </div>
+      <div class="skill-group fade-in">
+        <h3><i class="fas fa-brain"></i> ML &amp; AI</h3>
+        <div class="skill-tags">
+          <span>PyTorch</span><span>RL</span><span>GNNs</span><span>EquiformerV2</span>
+        </div>
+      </div>
+      <div class="skill-group fade-in">
+        <h3><i class="fas fa-tools"></i> Domain</h3>
+        <div class="skill-tags">
+          <span>ASE</span><span>Pymatgen</span><span>MatterGen</span><span>VASP</span>
+        </div>
+      </div>
+      <div class="skill-group fade-in">
+        <h3><i class="fas fa-flask"></i> Lab</h3>
+        <div class="skill-tags">
+          <span>Synthesis</span><span>Microfluidics</span><span>SEM</span><span>Raman</span><span>XRD</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Awards — Compact ===== -->
+<section id="awards">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="tag">honors</span>
+      <h2 class="section-title">Selected Awards <span class="jp">受賞</span></h2>
+    </div>
+    <ul class="awards-compact fade-in">
+      <li><span class="dot"></span><span class="year">2025</span> Comprehensive &amp; Academic Excellence Scholarships, Tsinghua</li>
+      <li><span class="dot"></span><span class="year">2025</span> Chen Zhisheng Couple Scholarship (Top-tier)</li>
+      <li><span class="dot"></span><span class="year">2024</span> Gold Medal — National University Physics Competition</li>
+      <li><span class="dot"></span><span class="year">2024</span> National 2nd Prize — Mathematical Modeling Contest</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== Beyond ===== -->
+<section id="beyond">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="tag">life</span>
+      <h2 class="section-title">Beyond Research <span class="jp">趣味</span></h2>
+    </div>
+    <p class="beyond-text fade-in">
+      Section Principal (Saxophone) at Tsinghua Student Art Troupe Military Band &nbsp;·&nbsp;
+      Music arrangement &nbsp;·&nbsp; Badminton &nbsp;·&nbsp; Chinese Calligraphy &nbsp;·&nbsp; Street Dance &nbsp;·&nbsp;
+      Touhou enthusiast ☆
+    </p>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer id="contact">
+  <div class="footer-art">東方 ☆ 幻想郷</div>
+  <div class="footer-social">
+    <a href="mailto:xucr23@mails.tsinghua.edu.cn" aria-label="Email"><i class="fas fa-envelope"></i></a>
+    <a href="https://github.com/roy823" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+  </div>
+  <p><a href="mailto:xucr23@mails.tsinghua.edu.cn">xucr23@mails.tsinghua.edu.cn</a></p>
+  <p style="margin-top:.5rem; opacity:.4;">&copy; 2025 Chengrui Xu · spell card declared</p>
+</footer>
+
+<!-- ===== Scripts ===== -->
+<script>
+  // ---- Danmaku particle system ----
+  const canvas = document.getElementById('danmaku');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const COLORS = [
+    'rgba(199,125,255,', // purple
+    'rgba(255,107,157,', // pink
+    'rgba(255,183,197,', // sakura
+    'rgba(126,184,255,', // blue
+    'rgba(255,215,0,',   // gold
+  ];
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * W;
+      this.y = Math.random() * H;
+      this.r = Math.random() * 2.2 + .6;
+      this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      this.alpha = Math.random() * .25 + .05;
+      // Touhou-style: slow spiraling drift
+      this.angle = Math.random() * Math.PI * 2;
+      this.speed = Math.random() * .25 + .08;
+      this.spin  = (Math.random() - .5) * .008;
+      this.drift = Math.random() * .15 + .05;
+      this.phase = Math.random() * Math.PI * 2;
+    }
+    update(t) {
+      this.angle += this.spin;
+      this.x += Math.cos(this.angle) * this.drift + Math.sin(t * .0003 + this.phase) * .1;
+      this.y += this.speed;
+      if (this.y > H + 10 || this.x < -10 || this.x > W + 10) {
+        this.x = Math.random() * W;
+        this.y = -5;
+      }
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fillStyle = this.color + this.alpha + ')';
+      ctx.fill();
+      // glow
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r * 3, 0, Math.PI * 2);
+      ctx.fillStyle = this.color + (this.alpha * .25) + ')';
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+  function animate(t) {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => { p.update(t); p.draw(); });
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+
+  // ---- Navbar scroll ----
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // ---- Scroll reveal ----
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ---- Active nav link ----
+  const sections = document.querySelectorAll('section[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+    });
+    navAnchors.forEach(a => {
+      const isActive = a.getAttribute('href') === '#' + current;
+      a.style.color = isActive ? 'var(--clr-accent)' : '';
+      a.style.textShadow = isActive ? '0 0 12px var(--clr-glow)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
