@@ -73,6 +73,7 @@ schema = {'@context':'https://schema.org','@type':'Person','name':profile['name'
 honors = '\n'.join(f'<li><time>{escape(date)}</time><div><strong>{escape(award)}</strong><span>{escape(org)}</span></div></li>'
                    for date, award, org in profile['honors'])
 page = Template((ROOT / 'scripts/home.html').read_text()).substitute(
+    workshop=(ROOT / 'scripts/workshop.html').read_text().strip(),
     schema=json.dumps(schema, ensure_ascii=False), email=escape(profile['email']),
     scholar=escape(profile['scholar']), github=escape(profile['github']),
     research='\n'.join(work(item) for item in profile['research']),
