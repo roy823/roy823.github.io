@@ -3,149 +3,98 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f9fc">
-  <title>Chengrui Xu | Chemical Engineering, Materials & AI</title>
-  <meta name="description" content="Chengrui Xu, undergraduate researcher at Tsinghua University. Continuous-flow synthesis, ion-migration mechanisms, and AI for molecular discovery.">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Chengrui Xu | Tsinghua University</title>
+  <meta name="description" content="Chengrui Xu, undergraduate at Tsinghua University. Research in continuous-flow synthesis, ion-migration networks, and AI for molecular discovery.">
   <link rel="canonical" href="https://roy823.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Chengrui Xu · Chemistry, materials, and computation">
-  <meta property="og:description" content="Understanding how chemical systems form and change, through experiment and computation.">
+  <meta property="og:title" content="Chengrui Xu · 许呈睿">
+  <meta property="og:description" content="Chemical engineering, materials, and computation. Tsinghua University.">
   <meta property="og:url" content="https://roy823.github.io/">
   <meta property="og:image" content="https://roy823.github.io/assets/geosaddle-framework.webp">
-  <meta property="og:image:alt" content="The GeoSaddle framework for periodic ion-migration networks">
+  <meta property="og:image:alt" content="GeoSaddle framework for periodic ion-migration networks">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>try{if(localStorage.getItem('cx-theme')==='night')document.documentElement.dataset.theme='night'}catch(e){}</script>
   <link rel="stylesheet" href="styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Chengrui Xu", "alternateName": "许呈睿", "url": "https://roy823.github.io/", "email": "xucr23@mails.tsinghua.edu.cn", "affiliation": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"}, "sameAs": ["https://github.com/roy823", "https://scholar.google.com/citations?hl=en&user=-WGT43cAAAAJ"], "knowsAbout": ["Chemical engineering", "Computational materials", "Ion migration", "AI for science"]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Chengrui Xu", "alternateName": "许呈睿", "url": "https://roy823.github.io/", "email": "xucr23@mails.tsinghua.edu.cn", "affiliation": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"}, "sameAs": ["https://github.com/roy823", "https://scholar.google.com/citations?hl=en&user=-WGT43cAAAAJ"]}</script>
   <script src="main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="#about" aria-label="Chengrui Xu, home"><span class="name-seal" lang="zh-CN">许</span><span>Chengrui Xu</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu <span aria-hidden="true">＋</span></button>
-      <nav id="site-nav" aria-label="Main navigation">
-        <a href="#research">Research</a><a href="#projects">Projects</a><a href="#background">Background</a><a href="#beyond">Beyond the lab</a><a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main">
-    <section class="hero container" id="about" aria-labelledby="name">
-      <div class="hero-copy">
-        <p class="eyebrow">Tsinghua University <span aria-hidden="true">/</span> Tanwei College</p>
-        <h1 id="name">Chengrui Xu <span lang="zh-CN">许呈睿</span></h1>
-        <p class="hero-thought">What happens <em>between</em><br>the states we observe?</p>
-        <p class="intro">I study how chemical systems form and change. My work combines experiments and computation to understand the intermediate states, transitions, and pathways behind their behavior.</p>
-        <p class="intro">I am a senior at Tsinghua University, with training in chemistry, chemical engineering, and computer science. My recent research spans continuous-flow materials synthesis, ion-migration networks, and the use of AI models to guide molecular screening.</p>
-        <div class="hero-links"><a class="button" href="#research">Explore my research</a><a class="text-link" href="https://scholar.google.com/citations?hl=en&amp;user=-WGT43cAAAAJ">Google Scholar</a><a class="text-link" href="https://github.com/roy823">GitHub</a><a class="text-link" href="mailto:xucr23@mails.tsinghua.edu.cn">Email</a></div>
-      </div>
-      <figure class="hero-figure">
-        <div class="figure-topline"><span>States, paths & possibilities</span><span class="small-cross" aria-hidden="true">＋</span></div>
-        <div class="hero-image-wrap"><img src="assets/lgps-relays.webp" width="1005" height="615" alt="Three-lithium and four-lithium relay pathways through the LGPS crystal, identified with GeoSaddle." fetchpriority="high"></div>
-        <figcaption><span class="caption-title">Following ions through a crystal.</span><span>Cooperative migration in LGPS, from GeoSaddle.</span><a href="#geosaddle">About this work</a></figcaption>
-      </figure>
-    </section>
-
-    <div class="news-strip container" aria-label="Latest updates"><span class="eyebrow">November 2026</span><p>New preprints on <a href="#hsgdy">HsGDY synthesis</a> and <a href="#dti">drug–target screening</a>. <a href="#geosaddle">GeoSaddle</a> has been submitted to arXiv.</p></div>
-
-    <section class="section container" id="research" aria-labelledby="research-title">
-      <div class="section-heading"><div><p class="eyebrow">Selected research & preprints</p><h2 id="research-title">From formation to mechanism.</h2></div><p class="section-intro">I work across the lab and the computer, using each to ask questions the other leaves open.</p></div>
-      <article class="research-entry" id="geosaddle">
-      <div class="research-visual">
-        <a class="figure-link" href="assets/geosaddle-framework.webp" data-figure data-caption="GeoSaddle framework: geometric channel analysis, local saddle verification, transition networks, and periodic mechanism exploration." aria-label="Enlarge Computational materials figure">
-          <img src="assets/geosaddle-framework.webp" alt="GeoSaddle framework: geometric channel analysis, local saddle verification, transition networks, and periodic mechanism exploration." loading="lazy" decoding="async" width="960" height="640">
-          <span class="figure-hint">View figure</span>
-        </a>
-        <span class="figure-credit">From our 2026 manuscript</span>
-      </div>
-      <div class="research-copy">
-        <p class="eyebrow">Computational materials</p>
-        <h3>Finding the transitions that connect material states.</h3>
-        <p>I developed GeoSaddle to turn crystal geometry into a network of verified ion-migration events. Local saddle searches and continuation from the resulting states reveal intermediate configurations and cooperative relays without prescribing every step in advance.</p>
-        <p class="contribution">First author · Method development, software, analysis, and manuscript writing.</p>
-        <div class="publication">
-          <h4>GeoSaddle: Geometry-Guided Saddle Networks for Periodic Ion Migration</h4>
-          <p class="authors"><strong>Chengrui Xu</strong>, Shyue Ping Ong</p>
-          <p class="publication-status">Manuscript · submitted to arXiv <span aria-hidden="true">/</span> 2026</p>
-          <div class="paper-actions"><span class="pending">arXiv link forthcoming</span><details><summary>Research notes</summary><p>On LiTraj-100, GeoSaddle recovered 92 of 100 paths. On the recovered set, mean path RMS deviation from DFT was 0.120 Å, compared with 0.196 Å for BVSE guesses. In LGPS, three-ion and four-ion relay cycles retained their transition connectivity after full-ion DFT refinement. The method builds stationary-point networks; it does not propagate physical time.</p></details></div>
+  <div class="page">
+    <header class="site-header">
+      <a class="wordmark" href="#about" aria-label="Chengrui Xu, home">roy823<span aria-hidden="true"> /</span></a>
+      <nav id="site-nav" aria-label="Main navigation"><a href="#research">Research</a><a href="#background">Background</a><a href="#projects">Other work</a><a href="#beyond">Elsewhere</a></nav>
+      <button class="theme-toggle" type="button" aria-label="Use night theme" title="After hours" hidden><span aria-hidden="true">◐</span></button>
+    </header>
+    <main id="main">
+      <section class="intro section-row" id="about" aria-labelledby="name">
+        <div class="margin-note intro-note"><span class="seal" lang="zh-CN" aria-hidden="true">许</span><span>Tsinghua<br>Tanwei College</span></div>
+        <div class="section-body">
+          <h1 id="name">Chengrui Xu <span lang="zh-CN">许呈睿</span></h1>
+          <p class="affiliation">Chemical engineering · Materials · Computation</p>
+          <p>I am a senior at <strong>Tsinghua University</strong>, studying chemistry, chemical engineering, and computer science.</p>
+          <p>My research combines continuous-flow experiments, atomistic simulation, and machine learning to study how materials form and evolve. I am interested in connecting reaction mechanisms with transition-state networks, and in computational methods inspired by chemical processes.</p>
+          <div class="profile-links"><a href="mailto:xucr23@mails.tsinghua.edu.cn">xucr23@mails.tsinghua.edu.cn</a><a href="https://scholar.google.com/citations?hl=en&amp;user=-WGT43cAAAAJ">Scholar ↗</a><a href="https://github.com/roy823">GitHub ↗</a></div>
         </div>
-      </div>
-    </article>
+      </section>
+      <section class="section-row" id="research" aria-labelledby="research-title">
+        <div class="margin-note"><span class="section-index">01</span><h2 id="research-title">Research</h2><p>Selected work<br> 2026</p></div>
+        <div class="section-body research-list"><article class="research-entry" id="geosaddle">
+    <div class="research-visual"><a class="figure-link" href="assets/geosaddle-framework.webp" data-figure data-caption="GeoSaddle framework: geometric channel analysis, local saddle verification, transition networks, and periodic mechanism exploration." aria-label="Enlarge Computational materials figure"><img src="assets/geosaddle-framework.webp" alt="GeoSaddle framework: geometric channel analysis, local saddle verification, transition networks, and periodic mechanism exploration." loading="lazy" decoding="async" width="1536" height="1024"><span aria-hidden="true">↗</span></a><span class="area">Computational materials</span></div>
+    <div class="research-copy"><h3>GeoSaddle: Geometry-Guided Saddle Networks for Periodic Ion Migration</h3>
+    <p class="authors"><strong>Chengrui Xu</strong>, Shyue Ping Ong</p>
+    <p class="status">Manuscript · submitted to arXiv · 2026</p>
+    <p class="summary">Crystal geometry seeds local saddle searches; verified saddle–minimum connections form periodic ion-migration networks. The resulting networks recover intermediate states and cooperative relays without prescribing each final state.</p>
+    <p class="contribution"><span>My work</span> Method development, software, analysis, and manuscript writing.</p>
+    <div class="paper-links"><span class="pending">arXiv link forthcoming</span></div>
+    <details class="research-notes"><summary>Research notes</summary><p>On LiTraj-100, GeoSaddle recovered 92 of 100 paths. On the recovered set, mean path RMS deviation from DFT was 0.120 Å, compared with 0.196 Å for BVSE guesses. In LGPS, three-ion and four-ion relay cycles retained their transition connectivity after full-ion DFT refinement. The method builds stationary-point networks; it does not propagate physical time.</p></details>
+    </div></article>
 <article class="research-entry" id="hsgdy">
-      <div class="research-visual">
-        <a class="figure-link" href="assets/hsgdy-flow.webp" data-figure data-caption="Experimental HsGDY platform with three syringe feeds, a heated flow reactor, cooling coil, and product isolation." aria-label="Enlarge Experimental chemical engineering figure">
-          <img src="assets/hsgdy-flow.webp" alt="Experimental HsGDY platform with three syringe feeds, a heated flow reactor, cooling coil, and product isolation." loading="lazy" decoding="async" width="960" height="640">
-          <span class="figure-hint">View figure</span>
-        </a>
-        <span class="figure-credit">From our 2026 manuscript</span>
-      </div>
-      <div class="research-copy">
-        <p class="eyebrow">Experimental chemical engineering</p>
-        <h3>Separating chemical coupling from pore formation.</h3>
-        <p>By combining minute-scale flow synthesis with longer batch reactions, we followed how an alkyne network forms and develops its pores. A 10-minute flow product has a surface-carbon envelope similar to a 6-hour batch product, but only about 5% of its micropore volume.</p>
-        <p class="contribution">Co-first author · Kinetic modeling, network-connectivity analysis, XRD characterization, and principal manuscript writing.</p>
-        <div class="publication">
-          <h4>Continuous-Flow Synthesis Decouples Chemical and Pore Maturation of Hydrogen-Substituted Graphdiyne</h4>
-          <p class="authors">Xude Yu, <strong>Chengrui Xu</strong>, Jianhong Xu</p>
-          <p class="publication-status">ChemRxiv preprint <span aria-hidden="true">/</span> 2026</p>
-          <div class="paper-actions"><a class="paper-link" href="https://chemrxiv.org/doi/abs/10.26434/chemrxiv.15012746">ChemRxiv</a><details><summary>Research notes</summary><p>I proposed kinetic and network-connectivity analyses to connect spectroscopy, diffraction, and porosity measurements. The comparison separates rapid terminal-site consumption from slower changes in the conjugated environment and accessible pore structure, giving residence time a mechanistic role in synthesis.</p></details></div>
-        </div>
-      </div>
-    </article>
+    <div class="research-visual"><a class="figure-link" href="assets/hsgdy-flow.webp" data-figure data-caption="Experimental HsGDY platform with three syringe feeds, a heated flow reactor, cooling coil, and product isolation." aria-label="Enlarge Experimental chemical engineering figure"><img src="assets/hsgdy-flow.webp" alt="Experimental HsGDY platform with three syringe feeds, a heated flow reactor, cooling coil, and product isolation." loading="lazy" decoding="async" width="790" height="592"><span aria-hidden="true">↗</span></a><span class="area">Experimental chemical engineering</span></div>
+    <div class="research-copy"><h3>Continuous-Flow Synthesis Decouples Chemical and Pore Maturation of Hydrogen-Substituted Graphdiyne</h3>
+    <p class="authors">Xude Yu<sup>*</sup>, <strong>Chengrui Xu</strong><sup>*</sup>, Jianhong Xu</p>
+    <p class="status">ChemRxiv preprint · 2026</p>
+    <p class="summary">Continuous-flow and batch experiments separate rapid alkyne coupling from slower pore development. After 10 minutes in flow, the material has a surface-carbon envelope similar to a 6-hour batch product, but only about 5% of its micropore volume.</p>
+    <p class="contribution"><span>My work</span> Kinetic modeling, network-connectivity analysis, XRD characterization, and principal manuscript writing.</p>
+    <div class="paper-links"><a href="https://chemrxiv.org/doi/abs/10.26434/chemrxiv.15012746">ChemRxiv</a></div>
+    <details class="research-notes"><summary>Research notes</summary><p>I proposed kinetic and network-connectivity analyses to connect spectroscopy, diffraction, and porosity measurements. The comparison separates rapid terminal-site consumption from slower changes in the conjugated environment and accessible pore structure, giving residence time a mechanistic role in synthesis.</p></details>
+    </div></article>
 <article class="research-entry" id="dti">
-      <div class="research-visual">
-        <a class="figure-link" href="assets/dti-screening.webp" data-figure data-caption="Drug-target screening study showing model score matrices, bidirectional shortlists, query reassignment, selective pairing, and seed-to-seed reproducibility." aria-label="Enlarge AI for molecular discovery figure">
-          <img src="assets/dti-screening.webp" alt="Drug-target screening study showing model score matrices, bidirectional shortlists, query reassignment, selective pairing, and seed-to-seed reproducibility." loading="lazy" decoding="async" width="960" height="640">
-          <span class="figure-hint">View figure</span>
-        </a>
-        <span class="figure-credit">From our 2026 manuscript</span>
-      </div>
-      <div class="research-copy">
-        <p class="eyebrow">AI for molecular discovery</p>
-        <h3>Asking what a model&#x27;s recommendations actually tell us.</h3>
-        <p>We examined the candidates that 13 drug–target prediction systems would prioritize under a fixed screening budget. The study distinguishes recurring candidate preferences from query-specific pairing and tests whether recommendations recover selective interactions in published kinase measurements.</p>
-        <p class="contribution">Co-first author · Representation analysis, computational experiment coordination, figures, and writing.</p>
-        <div class="publication">
-          <h4>From Benchmarks to the Bench: Preference, Correspondence and Selectivity in Bidirectional Drug-Target Screening</h4>
-          <p class="authors">Jiangjie Qiu, <strong>Chengrui Xu</strong>, Xiaonan Wang</p>
-          <p class="publication-status">arXiv preprint · 2611.26369 <span aria-hidden="true">/</span> 2026</p>
-          <div class="paper-actions"><a class="paper-link" href="https://arxiv.org/abs/2611.26369">arXiv</a><a class="paper-link" href="https://arxiv.org/html/2611.26369v1">Read paper</a><details><summary>Research notes</summary><p>The comparison covers 711 drug structures and 614 proteins. Published inhibition measurements for 79 molecules and 65 kinases let us distinguish activity enrichment from correct drug–target correspondence. Controlled retraining also shows that similar aggregate prediction scores can lead to substantially different experimental shortlists.</p></details></div>
+    <div class="research-visual"><a class="figure-link" href="assets/dti-screening.webp" data-figure data-caption="Drug-target screening study showing model score matrices, bidirectional shortlists, query reassignment, selective pairing, and seed-to-seed reproducibility." aria-label="Enlarge AI for molecular discovery figure"><img src="assets/dti-screening.webp" alt="Drug-target screening study showing model score matrices, bidirectional shortlists, query reassignment, selective pairing, and seed-to-seed reproducibility." loading="lazy" decoding="async" width="972" height="730"><span aria-hidden="true">↗</span></a><span class="area">AI for molecular discovery</span></div>
+    <div class="research-copy"><h3>From Benchmarks to the Bench: Preference, Correspondence and Selectivity in Bidirectional Drug-Target Screening</h3>
+    <p class="authors">Jiangjie Qiu<sup>*</sup>, <strong>Chengrui Xu</strong><sup>*</sup>, Xiaonan Wang</p>
+    <p class="status">arXiv preprint · 2611.26369 · 2026</p>
+    <p class="summary">We compare the screening recommendations of 13 drug–target prediction systems, distinguishing recurring candidate preferences from query-specific pairing. Published kinase measurements test whether those recommendations recover selective interactions.</p>
+    <p class="contribution"><span>My work</span> Representation analysis, computational experiment coordination, figures, and writing.</p>
+    <div class="paper-links"><a href="https://arxiv.org/abs/2611.26369">arXiv</a><a href="https://arxiv.org/html/2611.26369v1">Read paper</a></div>
+    <details class="research-notes"><summary>Research notes</summary><p>The comparison covers 711 drug structures and 614 proteins. Published inhibition measurements for 79 molecules and 65 kinases let us distinguish activity enrichment from correct drug–target correspondence. Controlled retraining also shows that similar aggregate prediction scores can lead to substantially different experimental shortlists.</p></details>
+    </div></article><p class="authorship-note">* Equal contribution.</p></div>
+      </section>
+      <section class="section-row" id="background" aria-labelledby="background-title">
+        <div class="margin-note"><span class="section-index">02</span><h2 id="background-title">Background</h2></div>
+        <div class="section-body">
+          <div class="experience"><div><h3>Tsinghua University</h3><p class="date">2023–2027 (expected)</p></div><p>Dual bachelor’s program in Fundamental Science (Chemistry & Biology) and Interdisciplinary Engineering (Chemical Engineering & Computer Science).<br><span class="gpa">GPA 3.98 / 4.00</span></p></div>
+          <div class="experience"><div><h3>National University of Singapore</h3><p class="date">Summer 2026</p></div><p>Visiting Undergraduate Researcher with <strong>Prof. Shyue Ping Ong</strong>, Materials Science and Engineering.</p></div>
+          <p class="mentors">At Tsinghua, I work with <strong>Prof. Jianhong Xu</strong> on continuous-flow synthesis and <strong>Prof. Xiaonan Wang</strong> on AI for molecular and materials discovery.</p>
+          <details class="honors-details"><summary>Selected honors</summary><ul class="honors"><li><time>2025</time><span>Comprehensive and Academic Excellence Scholarships<small>Tsinghua University</small></span></li><li><time>2025</time><span>Second Prize &amp; Best Collaboration Award<small>8th Tsinghua Software Design Competition</small></span></li><li><time>2024</time><span>Gold Medal<small>40th National University Physics Competition (Non-Physics Majors)</small></span></li><li><time>2024</time><span>National Second Prize &amp; Beijing First Prize<small>National Mathematical Modeling Contest</small></span></li></ul></details>
         </div>
-      </div>
-    </article>
-      <p class="authorship-note">Co-first authorship denotes equal contribution.</p>
-    </section>
-
-    <section class="project-section" id="projects" aria-labelledby="projects-title"><div class="container section">
-      <div class="section-heading"><div><p class="eyebrow">Methods & open source</p><h2 id="projects-title">Thinking in processes.</h2></div><p class="section-intro">I am also interested in how chemical processes organize computation: how candidates are formed, retained, refined, and selected.</p></div>
-      <article class="project-row"><div><p class="eyebrow">Process-inspired computation</p><h3>NGR</h3></div><div><p>A training-free framework for rigid point-cloud registration. Chemical-process ideas inform candidate generation, growth, refinement, and selection under a finite computational budget.</p><p class="project-role">Core concept and principal method development.</p></div><a class="text-link" href="https://github.com/roy823/NGR">Code &amp; method</a></article>
-<article class="project-row"><div><p class="eyebrow">Materials discovery</p><h3>LithiumVision</h3></div><div><p>A pipeline combining crystal generation, structural screening, and conductivity prediction for solid-state electrolytes.</p><p class="project-role">Built with MatterGen and CEGNet during research training with Prof. Xiaonan Wang.</p></div><a class="text-link" href="https://github.com/roy823/LithiumVision">View project</a></article>
-<article class="project-row"><div><p class="eyebrow">Open-source contribution</p><h3>FRIGID</h3></div><div><p>Identified a SMILES/SAFE aromatic-atom counting bug and proposed a fix and regression tests in the Coley group&#x27;s molecular-generation code.</p><p class="project-role">Public bug report and technical discussion.</p></div><a class="text-link" href="https://github.com/coleygroup/FRIGID/issues/1">Issue &amp; discussion</a></article>
-      <div class="forward-note"><span class="eyebrow">Looking ahead</span><p>I would like to connect chemical reaction proposals with three-dimensional transition-state searches, and use verified connectivity and barriers to distinguish competing mechanisms.</p></div>
-    </div></section>
-
-    <section class="section container" id="background" aria-labelledby="background-title">
-      <div class="section-heading"><div><p class="eyebrow">Education & research experience</p><h2 id="background-title">Across disciplines, in practice.</h2></div></div>
-      <div class="background-grid"><div class="experience-list">
-        <article class="experience"><p class="date">2023 – 2027 <span>(expected)</span></p><h3>Tsinghua University</h3><p class="role">Undergraduate · Tanwei College</p><p>Dual bachelor's program in Fundamental Science (Chemistry & Biology) and Interdisciplinary Engineering, with a Chemical Engineering & Computer Science focus.</p><p class="gpa">GPA <strong>3.98 / 4.00</strong></p></article>
-        <article class="experience"><p class="date">Summer 2026</p><h3>National University of Singapore</h3><p class="role">Visiting Undergraduate Researcher</p><p>With <strong>Prof. Shyue Ping Ong</strong>, Department of Materials Science and Engineering. Developed GeoSaddle for geometry-guided saddle searches and periodic ion-migration networks.</p></article>
-        <article class="experience"><p class="date">Research at Tsinghua</p><h3>Experiment and computation</h3><p>Continuous-flow HsGDY synthesis with <strong>Prof. Jianhong Xu</strong>; drug–target model evaluation and generative materials discovery with <strong>Prof. Xiaonan Wang</strong>.</p></article>
-      </div><aside class="background-aside" aria-labelledby="honors-title"><h3 id="honors-title">Selected honors</h3><ul class="honors"><li><time>2025</time><div><strong>Comprehensive and Academic Excellence Scholarships</strong><span>Tsinghua University</span></div></li><li><time>2025</time><div><strong>Second Prize &amp; Best Collaboration Award</strong><span>8th Tsinghua Software Design Competition</span></div></li><li><time>2024</time><div><strong>Gold Medal</strong><span>40th National University Physics Competition (Non-Physics Majors)</span></div></li><li><time>2024</time><div><strong>National Second Prize &amp; Beijing First Prize</strong><span>National Mathematical Modeling Contest</span></div></li></ul><div class="toolbox"><h3>Research toolkit</h3><p><strong>Computation</strong><br>Python · PyTorch · ASE · pymatgen · RDKit · VASP · NEB & saddle searches</p><p><strong>Experiment</strong><br>Chemical synthesis · Continuous-flow microreactors · Diffraction, spectroscopy & sorption analysis</p></div></aside></div>
-    </section>
-
-    <section class="beyond-section" id="beyond" aria-labelledby="beyond-title"><div class="container section">
-      <div class="section-heading"><div><p class="eyebrow">A little beyond the lab</p><h2 id="beyond-title">Music, ink, and imagined worlds.</h2></div><span class="personal-mark" lang="zh-CN" aria-hidden="true">听 · 书 · 想</span></div>
-      <div class="personal-grid">
-        <article><span class="personal-label">Music</span><h3>Listening as part of an ensemble.</h3><p>I play saxophone and lead the saxophone section of Tsinghua's Military Band. Rehearsals, teaching younger players, and performing together are a substantial part of my university life. I performed in the band's 110th-anniversary concert.</p></article>
-        <article><span class="personal-label">Calligraphy</span><h3>A long-standing practice.</h3><p>Calligraphy and saxophone are the interests I have stayed with longest. I still make time for brush and ink, and have tried writing haiku with a calligraphy brush.</p></article>
-        <article><span class="personal-label">Science fiction</span><h3>The questions that stay.</h3><p>I am drawn to Stanisław Lem's <em>Solaris</em>: the attempt to understand a material world whose behavior exceeds our familiar explanations. That question also finds its way into how I think about science.</p></article>
-      </div>
-      <p class="small-personal-note">Also in the mix: game music, learning to arrange music, and the worlds of Touhou and Octopath Traveler.</p>
-    </div></section>
-
-    <section class="contact-section container" id="contact" aria-labelledby="contact-title"><div><p class="eyebrow">Get in touch</p><h2 id="contact-title">Let's compare notes.</h2><p>I welcome conversations about chemical mechanisms, materials, and computation.</p></div><div class="contact-links"><a class="email-link" href="mailto:xucr23@mails.tsinghua.edu.cn">xucr23@mails.tsinghua.edu.cn</a><div><a href="https://scholar.google.com/citations?hl=en&amp;user=-WGT43cAAAAJ">Google Scholar</a><a href="https://github.com/roy823">GitHub</a></div></div></section>
-  </main>
-  <footer class="site-footer container"><p>Chengrui Xu <span lang="zh-CN">许呈睿</span></p><p>Last updated 28 November 2026</p><a href="#about">Back to top</a></footer>
-  <dialog class="figure-dialog" aria-labelledby="figure-caption"><div class="dialog-top"><p id="figure-caption"></p><button type="button" class="dialog-close">Close <span aria-hidden="true">×</span></button></div><img class="dialog-image" alt=""></dialog>
+      </section>
+      <section class="section-row" id="projects" aria-labelledby="projects-title">
+        <div class="margin-note"><span class="section-index">03</span><h2 id="projects-title">Other work</h2><p>Research &<br> course projects</p></div>
+        <div class="section-body"><article class="project-entry" id="ngrr"><div class="project-meta"><h3>NGRR</h3><p>Point-cloud registration</p></div><div class="project-copy"><h4>Nucleate, Grow, Refine, Release: A Chemical-Process Framework for Robust Point Cloud Registration</h4><p class="summary">A training-free framework that treats registration as candidate generation, growth, refinement, and selection under a finite computational budget. Its finishing-and-release backend improves six frontends by 10.8–13.7 percentage points on 3DLoMatch with FPFH features.</p><p class="contribution"><span>My work</span> Core concept and principal method development.</p><div class="paper-links"><a href="https://github.com/roy823/NGR">Code &amp; method</a></div></div></article>
+<article class="project-entry" id="chemgym"><div class="project-meta"><h3>Chem-Gym</h3><p>Deep Learning course project · Jan 2026</p></div><div class="project-copy"><h4>Autonomous Surface Reconstruction of High-Entropy Alloys via Physics-Informed Graph Deep Reinforcement Learning</h4><p class="authors"><strong>Chengrui Xu</strong>, Shangkun Shi, Yichen Liu</p><p class="summary">A graph-based reinforcement-learning agent searches alloy surface configurations using learned energy models. Site–element mutations allow temporary composition changes; reward shaping and action masks constrain the resulting stoichiometric debt.</p><p class="contribution"><span>My work</span> Project lead · Method design, reinforcement-learning implementation, and experiments.</p><div class="paper-links"><a href="https://github.com/roy823/Final_Project">Code</a></div></div></article>
+          <details class="software-details"><summary>More code & contributions</summary><ul class="software"><li><a href="https://github.com/roy823/LithiumVision">LithiumVision</a> — crystal generation, screening, and conductivity prediction for solid-state electrolytes, using MatterGen and CEGNet.</li><li><a href="https://github.com/coleygroup/FRIGID/issues/1">FRIGID</a> — aromatic-atom counting bug report, with a proposed fix and regression tests.</li></ul></details>
+        </div>
+      </section>
+      <section class="section-row personal-section" id="beyond" aria-labelledby="beyond-title">
+        <div class="margin-note"><span class="section-index">04</span><h2 id="beyond-title">Elsewhere</h2><p lang="ja">余白</p></div>
+        <div class="section-body"><p>I play saxophone and lead the saxophone section of Tsinghua’s Military Band. Away from rehearsals, I enjoy Chinese calligraphy, science fiction (especially Lem’s <em>Solaris</em>), and the music of <em>Touhou</em> and <em>Octopath Traveler</em>.</p><p class="personal-note">Occasionally: arranging music, or trying a haiku with a calligraphy brush.</p></div>
+      </section>
+    </main>
+    <footer class="site-footer"><span class="footer-signature">cx <span aria-hidden="true">/</span> 许呈睿</span><span>Updated 28 November 2026</span><button class="secret-toggle" type="button" aria-label="Open the extra stage" title="Extra stage" hidden>☆</button><a href="#about" aria-label="Back to top">↑</a></footer>
+  </div>
+  <dialog class="figure-dialog" aria-labelledby="figure-caption"><div class="dialog-top"><p id="figure-caption"></p><button type="button" class="dialog-close" aria-label="Close figure">×</button></div><img class="dialog-image" alt=""></dialog>
+  <dialog class="extra-dialog" aria-labelledby="extra-title"><div class="dialog-top"><h2 id="extra-title"><span>EXTRA</span> <span lang="ja">幻想郷</span></h2><button type="button" class="extra-close" aria-label="Close extra stage">×</button></div><canvas width="720" height="600" aria-label="A small purple and pink spiral pattern inspired by Touhou"></canvas><div class="extra-footer"><p>A small nod to Touhou.</p><button class="replay" type="button">Replay ↻</button></div></dialog>
 </body>
 </html>

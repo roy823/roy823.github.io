@@ -1,70 +1,100 @@
 'use strict';
 
-// Content and links work without JavaScript; these are progressive enhancements.
-const toggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('#site-nav');
-const mobile = window.matchMedia('(max-width: 650px)');
-toggle.hidden = false;
-function closeMenu() {
-  nav.removeAttribute('data-open');
-  toggle.setAttribute('aria-expanded', 'false');
-  toggle.querySelector('span').textContent = '＋';
+// Optional enhancements; text, links, and disclosure notes also work without JS.
+const themeToggle = document.querySelector('.theme-toggle');
+function syncThemeLabel() {
+  const night = document.documentElement.dataset.theme === 'night';
+  themeToggle.setAttribute('aria-label', night ? 'Use day theme' : 'Use night theme');
+  themeToggle.title = night ? 'Back to daylight' : 'After hours';
+  document.querySelector('meta[name="theme-color"]').content = night ? '#15141e' : '#faf9f6';
 }
-function syncMenu() {
-  closeMenu();
-  if (mobile.matches) nav.setAttribute('data-mobile', '');
-  else nav.removeAttribute('data-mobile');
-}
-syncMenu();
-mobile.addEventListener('change', syncMenu);
-toggle.addEventListener('click', () => {
-  const open = toggle.getAttribute('aria-expanded') !== 'true';
-  toggle.setAttribute('aria-expanded', String(open));
-  nav.toggleAttribute('data-open', open);
-  toggle.querySelector('span').textContent = open ? '−' : '＋';
-});
-nav.addEventListener('click', event => {
-  if (event.target.closest('a')) closeMenu();
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && nav.hasAttribute('data-open')) {
-    closeMenu();
-    toggle.focus();
-  }
+themeToggle.hidden = false;
+syncThemeLabel();
+themeToggle.addEventListener('click', () => {
+  const night = document.documentElement.dataset.theme !== 'night';
+  if (night) document.documentElement.dataset.theme = 'night';
+  else delete document.documentElement.dataset.theme;
+  try { localStorage.setItem('cx-theme', night ? 'night' : 'day'); } catch (_) {}
+  syncThemeLabel();
 });
 
-const dialog = document.querySelector('.figure-dialog');
-const dialogImage = dialog.querySelector('img');
-const caption = document.querySelector('#figure-caption');
+const figureDialog = document.querySelector('.figure-dialog');
 let figureTrigger;
 document.querySelectorAll('[data-figure]').forEach(link => {
   link.addEventListener('click', event => {
-    if (typeof dialog.showModal !== 'function' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (typeof figureDialog.showModal !== 'function' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     figureTrigger = link;
-    dialogImage.src = link.getAttribute('href');
-    dialogImage.alt = link.querySelector('img').alt;
-    caption.textContent = link.dataset.caption;
-    dialog.showModal();
+    const img = figureDialog.querySelector('img');
+    img.src = link.getAttribute('href');
+    img.alt = link.querySelector('img').alt;
+    figureDialog.querySelector('#figure-caption').textContent = link.dataset.caption;
+    figureDialog.showModal();
   });
 });
-dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', event => {
-  const rect = dialog.getBoundingClientRect();
-  if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
-});
-dialog.addEventListener('close', () => figureTrigger?.focus());
+figureDialog.querySelector('.dialog-close').addEventListener('click', () => figureDialog.close());
+figureDialog.addEventListener('close', () => figureTrigger?.focus());
 
-if ('IntersectionObserver' in window) {
-  const links = [...nav.querySelectorAll('a')];
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      links.forEach(link => {
-        if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
+// The original homepage's Touhou motif lives here, out of the reading flow.
+const extra = document.querySelector('.extra-dialog');
+const secret = document.querySelector('.secret-toggle');
+const canvas = extra.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let animationFrame = 0;
+function drawPattern(t) {
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  const cx = w / 2, cy = h / 2;
+  for (let ring = 0; ring < 17; ring++) {
+    const r = ((ring * 21 + t * 23) % 350) + 9;
+    const fade = Math.max(0, 1 - r / 375);
+    for (let petal = 0; petal < 12; petal++) {
+      const a = petal * Math.PI / 6 + ring * .19 + t * .21;
+      const x = cx + Math.cos(a) * r;
+      const y = cy + Math.sin(a) * r * .84;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(a + Math.PI / 2);
+      ctx.fillStyle = ring % 2 ? `rgba(199,125,255,${fade})` : `rgba(255,144,183,${fade})`;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 2.1, 5.1, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
     }
-  }, { rootMargin: '-15% 0px -65% 0px' });
-  links.forEach(link => observer.observe(document.querySelector(link.hash)));
+  }
+  ctx.fillStyle = '#e3caff';
+  ctx.font = '25px serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('☆', cx, cy);
+}
+function stopPattern() { cancelAnimationFrame(animationFrame); animationFrame = 0; }
+function playPattern() {
+  stopPattern();
+  if (reducedMotion.matches) { drawPattern(3); return; }
+  const start = performance.now();
+  function frame(now) {
+    if (!extra.open || document.hidden) { stopPattern(); return; }
+    const seconds = (now - start) / 1000;
+    drawPattern(Math.min(seconds, 8));
+    if (seconds < 8) animationFrame = requestAnimationFrame(frame);
+    else animationFrame = 0;
+  }
+  animationFrame = requestAnimationFrame(frame);
+}
+if (ctx && typeof extra.showModal === 'function') {
+  secret.hidden = false;
+  secret.addEventListener('click', () => { extra.showModal(); playPattern(); });
+  extra.querySelector('.replay').addEventListener('click', playPattern);
+  extra.querySelector('.extra-close').addEventListener('click', () => extra.close());
+  extra.addEventListener('close', () => { stopPattern(); secret.focus(); });
+  reducedMotion.addEventListener('change', () => { if (extra.open) playPattern(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopPattern(); });
+}
+for (const dialog of [figureDialog, extra]) {
+  dialog.addEventListener('click', event => {
+    const r = dialog.getBoundingClientRect();
+    if (event.target === dialog && (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom)) dialog.close();
+  });
 }

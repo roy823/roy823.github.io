@@ -1,29 +1,27 @@
-# Chengrui Xu's academic homepage
+# Chengrui Xu's homepage
 
-Live at **https://roy823.github.io/**. A static, responsive academic homepage with research summaries, preprints, open-source projects, background, and personal interests.
+Live at **https://roy823.github.io/**. A compact static academic homepage with selected research, background, a separate section for NGRR and the Chem-Gym course project, and personal interests.
 
 ## Editing
 
-- Update research titles, author lists, statuses, links, project descriptions, and selected honors in `data/profile.json`.
-- Update the biography, education, personal notes, and page structure in `scripts/build.py`.
-- Run `python3 scripts/build.py` and commit the generated `index.html` along with its sources. The existing GitHub Pages workflow publishes the checked-in HTML, so no build dependencies are required on GitHub.
-- Styling is in `styles.css`; optional menu and figure-viewer behavior is in `main.js`. All content, paper links, and research notes remain usable without JavaScript.
+- Edit research titles, author lists, statuses, summaries, links, `furtherWork` entries, and honors in `data/profile.json`.
+- Edit the biography, education, personal notes, and page structure in `scripts/build.py`.
+- Run `python3 scripts/build.py` and commit the generated `index.html` with its sources. The existing GitHub Pages workflow publishes the checked-in HTML.
+- `styles.css` contains the responsive layout, day/night themes, and print styling. `main.js` adds the theme switch, figure viewer, and optional extra-stage animation. All academic content and links remain usable without JavaScript.
 
-### Adding the GeoSaddle arXiv link
+### GeoSaddle
 
-In the `geosaddle` research entry in `data/profile.json`, change `status` from `Manuscript · submitted to arXiv` to the published preprint status, then add the confirmed URL to `links`, for example `{"label": "arXiv", "url": "THE_CONFIRMED_URL"}`. Run the build script. The temporary text `arXiv link forthcoming` disappears automatically when a link is present. Do not infer an arXiv ID or link an unavailable repository.
+Once the public arXiv record is available, update its status and add the confirmed URL to `links`. Rebuild the HTML. Do not infer an arXiv ID or link an unavailable repository.
 
-### Personal photography
+### Personal details
 
-The homepage is complete without a portrait. A real portrait or performance photo can later be added to `assets/` and the hero or personal section. Keep research figures in the research section and use descriptive alt text for photographs.
+The restrained purple, monospace labels, night theme, and footer star recall the original homepage. The star opens a small Touhou-inspired pattern. It plays only on request, ends after eight seconds, stops when closed or hidden, and becomes a static image under reduced-motion preferences. No audio plays. The theme preference is stored locally when browser storage is available.
 
-## Figures
+## Assets and source boundaries
 
 - `geosaddle-framework.webp`: framework figure from the author's GeoSaddle manuscript.
-- `lgps-relays.webp`: the two relay-geometry panels from the same manuscript, rendered from the source PDF. No energy profiles are shown in this crop.
+- `lgps-relays.webp`: relay-geometry panels from that manuscript, retained for future use.
 - `hsgdy-flow.webp`: experimental setup from the HsGDY manuscript.
-- `dti-screening.webp`: study overview from the drug–target screening manuscript.
+- `dti-screening.webp`: overview from the drug–target screening manuscript.
 
-These figures retain their authors' rights and are not covered by an open-source code license. The site intentionally uses local assets and system fonts. It does not call IP-geolocation services or display visitor information.
-
-No application-specific recommendation letters, private contact numbers, or unreleased manuscript PDFs are hosted here. The downloadable CV is intentionally deferred until its contents are finalized.
+Research figures retain their authors' rights. The site uses local assets and system fonts. NGRR is described with its title and public code link; its anonymous review PDF, venue, and unconfirmed author order are not published. Chem-Gym is explicitly labeled as a course project, and its code link points to the existing public repository. Private archives, recommendation letters, and unfinished CV materials are not hosted here.
