@@ -15,12 +15,13 @@
       "year": "2026",
       "image": "assets/geosaddle-framework.webp",
       "alt": "GeoSaddle framework: geometric channel analysis, local saddle verification, transition networks, and periodic mechanism exploration.",
-      "summary": "Crystal geometry seeds local saddle searches; verified saddle–minimum connections form periodic ion-migration networks. The resulting networks recover intermediate states and cooperative relays without prescribing each final state.",
-      "contribution": "Method development, software, analysis, and manuscript writing.",
-      "detail": "On LiTraj-100, GeoSaddle recovered 92 of 100 paths. On the recovered set, mean path RMS deviation from DFT was 0.120 Å, compared with 0.196 Å for BVSE guesses. In LGPS, three-ion and four-ion relay cycles retained their transition connectivity after full-ion DFT refinement. The method builds stationary-point networks; it does not propagate physical time.",
+      "summary": "I use crystal geometry to choose where to search for a saddle point. Following both downhill directions tells me which atomic configurations it connects. Continuing from those configurations reveals intermediate sites and collective ion motion in a periodic crystal.",
+      "contribution": "I developed the method and software, ran the benchmarks and DFT analyses, and wrote the manuscript.",
+      "detail": "GeoSaddle recovered 92 of 100 LiTraj-100 paths. Across those 92, mean path RMS deviation from DFT was 0.120 Å for GeoSaddle and 0.196 Å for BVSE guesses. In LGPS, three-ion and four-ion relay cycles both remained connected after full-ion DFT refinement.",
       "links": [],
       "width": 1536,
-      "height": 1024
+      "height": 1024,
+      "caption": "Building a migration network from crystal geometry and verified transitions."
     },
     {
       "id": "hsgdy",
@@ -31,8 +32,8 @@
       "year": "2026",
       "image": "assets/hsgdy-flow.webp",
       "alt": "Experimental HsGDY platform with three syringe feeds, a heated flow reactor, cooling coil, and product isolation.",
-      "summary": "Continuous-flow and batch experiments separate rapid alkyne coupling from slower pore development. After 10 minutes in flow, the material has a surface-carbon envelope similar to a 6-hour batch product, but only about 5% of its micropore volume.",
-      "contribution": "Kinetic modeling, network-connectivity analysis, XRD characterization, and principal manuscript writing.",
+      "summary": "A 10-minute flow reaction and a 6-hour batch reaction give graphdiyne with similar surface carbon bonding. Yet the flow product has only about 5% of the batch product’s micropore volume. We used that discrepancy to distinguish bond formation from pore development.",
+      "contribution": "I developed the kinetic and network-connectivity analyses, contributed X-ray diffraction measurements, and led the writing.",
       "detail": "I proposed kinetic and network-connectivity analyses to connect spectroscopy, diffraction, and porosity measurements. The comparison separates rapid terminal-site consumption from slower changes in the conjugated environment and accessible pore structure, giving residence time a mechanistic role in synthesis.",
       "links": [
         {
@@ -42,7 +43,8 @@
       ],
       "equal": true,
       "width": 790,
-      "height": 592
+      "height": 592,
+      "caption": "The continuous-flow reactor and collection setup used for HsGDY synthesis."
     },
     {
       "id": "dti",
@@ -53,8 +55,8 @@
       "year": "2026",
       "image": "assets/dti-screening.webp",
       "alt": "Drug-target screening study showing model score matrices, bidirectional shortlists, query reassignment, selective pairing, and seed-to-seed reproducibility.",
-      "summary": "We compare the screening recommendations of 13 drug–target prediction systems, distinguishing recurring candidate preferences from query-specific pairing. Published kinase measurements test whether those recommendations recover selective interactions.",
-      "contribution": "Representation analysis, computational experiment coordination, figures, and writing.",
+      "summary": "If a model recommends the same molecule for many targets, how much does a high screening score tell us about any particular pair? We compared the shortlists of 13 drug–target systems and checked their predicted pairings against measured kinase inhibition.",
+      "contribution": "I analyzed model representations, coordinated computational experiments, and contributed figures and writing.",
       "detail": "The comparison covers 711 drug structures and 614 proteins. Published inhibition measurements for 79 molecules and 65 kinases let us distinguish activity enrichment from correct drug–target correspondence. Controlled retraining also shows that similar aggregate prediction scores can lead to substantially different experimental shortlists.",
       "links": [
         {
@@ -68,41 +70,57 @@
       ],
       "equal": true,
       "width": 972,
-      "height": 730
+      "height": 730,
+      "caption": "Comparing bidirectional shortlists with measured drug–target selectivity."
     }
   ],
   "honors": [
     [
-      "2025",
+      "Dec 2025",
       "Comprehensive and Academic Excellence Scholarships",
       "Tsinghua University"
     ],
     [
-      "2025",
-      "Second Prize & Best Collaboration Award",
+      "Dec 2025",
+      "Chen Zhisheng Couple Scholarship",
+      "Tsinghua Alumni Scholarship"
+    ],
+    [
+      "May 2025",
+      "Second Prize and Best Collaboration Award",
       "8th Tsinghua Software Design Competition"
     ],
     [
-      "2024",
+      "Nov 2024",
       "Gold Medal",
       "40th National University Physics Competition (Non-Physics Majors)"
     ],
     [
-      "2024",
-      "National Second Prize & Beijing First Prize",
+      "Oct 2024",
+      "National Second Prize and Beijing First Prize",
       "National Mathematical Modeling Contest"
+    ],
+    [
+      "Aug 2024",
+      "First Prize, Performance Group",
+      "8th National Chem-E-Car Competition"
     ]
   ],
   "furtherWork": [
     {
       "id": "ngrr",
       "name": "NGRR",
-      "label": "Point-cloud registration",
+      "label": "Research manuscript · Point-cloud registration",
       "title": "Nucleate, Grow, Refine, Release: A Chemical-Process Framework for Robust Point Cloud Registration",
-      "summary": "A training-free framework that treats registration as candidate generation, growth, refinement, and selection under a finite computational budget. Its finishing-and-release backend improves six frontends by 10.8–13.7 percentage points on 3DLoMatch with FPFH features.",
-      "contribution": "Core concept and principal method development.",
+      "summary": "I borrowed the idea of nucleation and growth from chemical processes to build candidate poses for rigid registration. On 1,781 3DLoMatch pairs with FPFH features, our refinement and selection procedure raised registration recall by 10.8–13.7 percentage points across six frontends.",
+      "contribution": "I proposed the framework and led development of the candidate generation and selection methods.",
       "url": "https://github.com/roy823/NGR",
-      "linkLabel": "Code & method"
+      "linkLabel": "Code & method",
+      "image": "assets/ngrr-dataflow.webp",
+      "width": 2020,
+      "height": 1124,
+      "alt": "Original NGRR dataflow figure pairing a chemical process diagram with the algorithm for seeded nucleation, finite site capacity, total-reflux growth, multi-stream finishing and release.",
+      "caption": "NGRR dataflow. The chemical process and its registration operations are aligned stage by stage."
     },
     {
       "id": "chemgym",
@@ -110,10 +128,15 @@
       "label": "Deep Learning course project · Jan 2026",
       "title": "Autonomous Surface Reconstruction of High-Entropy Alloys via Physics-Informed Graph Deep Reinforcement Learning",
       "authors": "Chengrui Xu; Shangkun Shi; Yichen Liu",
-      "summary": "A graph-based reinforcement-learning agent searches alloy surface configurations using learned energy models. Site–element mutations allow temporary composition changes; reward shaping and action masks constrain the resulting stoichiometric debt.",
-      "contribution": "Project lead · Method design, reinforcement-learning implementation, and experiments.",
+      "summary": "We trained a graph policy to change one site on an alloy surface at a time. It can temporarily depart from the target composition. An action mask limits the excursion, and a reward based on energy and composition guides the search back.",
+      "contribution": "I led the team, designed the method, implemented reinforcement learning, and ran experiments.",
       "url": "https://github.com/roy823/Final_Project",
-      "linkLabel": "Code"
+      "linkLabel": "Code",
+      "image": "assets/chemgym-policy.svg",
+      "width": 900,
+      "height": 540,
+      "alt": "A slab graph feeds a graph policy with masked site–element actions. A learned energy oracle scores each mutation and a reward for energy and stoichiometry feeds back to PPO.",
+      "caption": "The Chem-Gym policy, mutation step, and reward loop, redrawn from the course project."
     }
   ],
   "software": [
@@ -133,5 +156,39 @@
       "url": "https://github.com/coleygroup/FRIGID/issues/1",
       "linkLabel": "Issue & discussion"
     }
+  ],
+  "experience": [
+    [
+      "Summer 2026",
+      "National University of Singapore",
+      "Visiting Undergraduate Researcher · Prof. Shyue Ping Ong",
+      "At Materialyze.AI, I developed GeoSaddle and used it to test whether distinct lithium relays can carry the same net transport through an LGPS crystal.",
+      "https://www.materialyze.ai/",
+      "Materialyze.AI"
+    ],
+    [
+      "2025–present",
+      "Continuous-flow synthesis",
+      "Tsinghua University · Prof. Jianhong Xu",
+      "I studied how residence time changes alkyne coupling and pore formation. Comparing diffraction, spectroscopy, and sorption measurements led me from optimizing reactor conditions to asking when the pore network actually develops.",
+      "#hsgdy",
+      "HsGDY study"
+    ],
+    [
+      "2026–present",
+      "Drug–target screening",
+      "Tsinghua University · Prof. Xiaonan Wang",
+      "I studied the candidate preferences of drug–target models and organized comparisons with experimental kinase data to test which recommendations were specific to a given target.",
+      "#dti",
+      "Screening study"
+    ],
+    [
+      "Mar 2024–2025",
+      "Generative design of solid-state electrolytes",
+      "Student Research Training · Tsinghua University · Prof. Xiaonan Wang",
+      "I built LithiumVision around MatterGen structure generation and CEGNet conductivity prediction. We shortlisted 50 of 162 candidate crystals and trained conductivity models on 321 OBELiX structures.",
+      "https://github.com/roy823/LithiumVision",
+      "LithiumVision"
+    ]
   ]
 }

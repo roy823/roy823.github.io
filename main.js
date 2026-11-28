@@ -6,15 +6,15 @@ function syncThemeLabel() {
   const night = document.documentElement.dataset.theme === 'night';
   themeToggle.setAttribute('aria-label', night ? 'Use day theme' : 'Use night theme');
   themeToggle.title = night ? 'Back to daylight' : 'After hours';
-  document.querySelector('meta[name="theme-color"]').content = night ? '#15141e' : '#faf9f6';
+  document.querySelector('meta[name="theme-color"]').content = night ? '#12111c' : '#f8f5ef';
 }
 themeToggle.hidden = false;
 syncThemeLabel();
 themeToggle.addEventListener('click', () => {
   const night = document.documentElement.dataset.theme !== 'night';
   if (night) document.documentElement.dataset.theme = 'night';
-  else delete document.documentElement.dataset.theme;
-  try { localStorage.setItem('cx-theme', night ? 'night' : 'day'); } catch (_) {}
+  else document.documentElement.dataset.theme = 'day';
+  try { localStorage.setItem('cx-palette', night ? 'night' : 'day'); } catch (_) {}
   syncThemeLabel();
 });
 
@@ -27,6 +27,7 @@ document.querySelectorAll('[data-figure]').forEach(link => {
     figureTrigger = link;
     const img = figureDialog.querySelector('img');
     img.src = link.getAttribute('href');
+    figureDialog.querySelector('.original-link').href = img.src;
     img.alt = link.querySelector('img').alt;
     figureDialog.querySelector('#figure-caption').textContent = link.dataset.caption;
     figureDialog.showModal();
@@ -98,3 +99,24 @@ for (const dialog of [figureDialog, extra]) {
     if (event.target === dialog && (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom)) dialog.close();
   });
 }
+
+// Give readers a persistent pause control for the lower-page scientific motifs.
+const motionToggle = document.querySelector('.motion-toggle');
+function syncMotion() {
+  const paused = document.documentElement.hasAttribute('data-paused');
+  motionToggle.textContent = paused ? 'Resume background' : 'Pause background';
+  motionToggle.setAttribute('aria-pressed', String(paused));
+  motionToggle.hidden = reducedMotion.matches;
+}
+try {
+  if (localStorage.getItem('cx-motion') === 'paused') {
+    document.documentElement.setAttribute('data-paused', '');
+  }
+} catch (_) {}
+syncMotion();
+reducedMotion.addEventListener('change', syncMotion);
+motionToggle.addEventListener('click', () => {
+  const paused = document.documentElement.toggleAttribute('data-paused');
+  try { localStorage.setItem('cx-motion', paused ? 'paused' : 'playing'); } catch (_) {}
+  syncMotion();
+});
