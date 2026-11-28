@@ -1,960 +1,151 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chengrui Xu ☆ AI × Materials</title>
-  <meta name="description" content="Chengrui Xu's academic homepage. AI for materials design, reinforcement learning, graph neural networks, and nanocatalysis." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Noto+Serif+JP:wght@700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --clr-void:      #0a0a0f;
-      --clr-bg:        #0e0e18;
-      --clr-surface:   #151522;
-      --clr-surface2:  #1a1a2e;
-      --clr-primary:   #e8d4f0;
-      --clr-accent:    #c77dff;
-      --clr-accent2:   #ff6b9d;
-      --clr-accent3:   #7eb8ff;
-      --clr-sakura:    #ffb7c5;
-      --clr-gold:      #ffd700;
-      --clr-text:      #d4d0e0;
-      --clr-text-sec:  #8a86a0;
-      --clr-border:    rgba(199,125,255,.12);
-      --clr-glow:      rgba(199,125,255,.25);
-      --shadow-glow: 0 0 20px rgba(199,125,255,.1), 0 0 60px rgba(199,125,255,.05);
-      --shadow-card: 0 4px 24px rgba(0,0,0,.4);
-      --radius:     10px;
-      --max-w:      960px;
-      --transition: .3s ease;
-      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
-      --font-body: 'Inter', sans-serif;
-      --font-jp:   'Noto Serif JP', serif;
-    }
-
-    html { scroll-behavior: smooth; font-size: 16px; }
-
-    body {
-      font-family: var(--font-body);
-      background: var(--clr-bg);
-      color: var(--clr-text);
-      line-height: 1.75;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    /* ===== Danmaku canvas ===== */
-    #danmaku {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      z-index: 0; pointer-events: none;
-    }
-
-    /* ===== Scanline overlay ===== */
-    body::after {
-      content: '';
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba(0,0,0,.03) 2px,
-        rgba(0,0,0,.03) 4px
-      );
-      pointer-events: none; z-index: 9999;
-    }
-
-    /* ===== Navigation ===== */
-    nav {
-      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
-      background: rgba(14,14,24,.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--clr-border);
-      transition: box-shadow var(--transition);
-    }
-    nav.scrolled { box-shadow: 0 2px 30px rgba(199,125,255,.08); }
-    .nav-inner {
-      max-width: var(--max-w); margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 2rem; height: 56px;
-    }
-    .nav-brand {
-      font-family: var(--font-mono);
-      font-size: 1rem; font-weight: 700;
-      color: var(--clr-accent);
-      text-decoration: none;
-      letter-spacing: .5px;
-    }
-    .nav-brand .blink { animation: blink 1s step-end infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
-    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
-    .nav-links a {
-      text-decoration: none; font-family: var(--font-mono);
-      font-size: .78rem; font-weight: 400; letter-spacing: .3px;
-      color: var(--clr-text-sec);
-      transition: color var(--transition), text-shadow var(--transition);
-      position: relative;
-    }
-    .nav-links a::before { content: '> '; opacity: 0; transition: opacity var(--transition); color: var(--clr-accent); }
-    .nav-links a:hover { color: var(--clr-accent); text-shadow: 0 0 12px var(--clr-glow); }
-    .nav-links a:hover::before { opacity: 1; }
-    .nav-toggle { display: none; background: none; border: none; cursor: pointer; font-size: 1.2rem; color: var(--clr-accent); }
-
-    /* ===== Hero ===== */
-    .hero {
-      position: relative; z-index: 1;
-      min-height: 100vh;
-      display: flex; align-items: center; justify-content: center;
-      padding: 100px 2rem 60px;
-    }
-    .hero-inner {
-      max-width: var(--max-w);
-      display: flex; align-items: center; gap: 3.5rem;
-      flex-wrap: wrap;
-    }
-    .hero-avatar {
-      flex-shrink: 0;
-      width: 180px; height: 180px;
-      border-radius: 50%;
-      background: conic-gradient(from 0deg, var(--clr-accent), var(--clr-accent2), var(--clr-sakura), var(--clr-accent3), var(--clr-accent));
-      padding: 3px;
-      animation: spin-slow 12s linear infinite;
-    }
-    @keyframes spin-slow { to { transform: rotate(360deg); } }
-    .hero-avatar-inner {
-      width: 100%; height: 100%; border-radius: 50%;
-      overflow: hidden;
-    }
-    .hero-avatar-inner img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      display: block;
-    }
-    .hero-text { flex: 1; min-width: 280px; }
-    .hero-text h1 {
-      font-family: var(--font-mono);
-      font-size: 2.4rem; font-weight: 700;
-      color: var(--clr-primary);
-      line-height: 1.2; margin-bottom: .3rem;
-      text-shadow: 0 0 30px rgba(199,125,255,.15);
-    }
-    .hero-text h1 .kanji {
-      font-family: var(--font-jp);
-      font-size: .7em; color: var(--clr-sakura); opacity: .6;
-      margin-left: .5rem;
-    }
-    .hero-text .subtitle {
-      font-family: var(--font-mono);
-      font-size: .85rem; color: var(--clr-text-sec);
-      margin-bottom: 1.2rem;
-    }
-    .hero-text .subtitle strong { color: var(--clr-accent); }
-    .hero-text p.bio {
-      font-size: .92rem; color: var(--clr-text);
-      margin-bottom: 1.6rem; max-width: 560px;
-      border-left: 2px solid var(--clr-accent2);
-      padding-left: 1rem;
-    }
-    .hero-text p.bio em { color: var(--clr-sakura); font-style: normal; }
-    .hero-links { display: flex; gap: .65rem; flex-wrap: wrap; }
-    .hero-links a {
-      display: inline-flex; align-items: center; gap: .4rem;
-      padding: .5rem 1.1rem; border-radius: 6px;
-      font-family: var(--font-mono); font-size: .8rem; font-weight: 500;
-      text-decoration: none; transition: all var(--transition);
-    }
-    .btn-primary {
-      background: var(--clr-accent); color: var(--clr-void);
-      border: 1px solid var(--clr-accent);
-    }
-    .btn-primary:hover {
-      background: transparent; color: var(--clr-accent);
-      box-shadow: 0 0 20px var(--clr-glow);
-    }
-    .btn-outline {
-      background: transparent; color: var(--clr-accent);
-      border: 1px solid var(--clr-border);
-    }
-    .btn-outline:hover {
-      border-color: var(--clr-accent);
-      box-shadow: 0 0 15px var(--clr-glow);
-    }
-
-    /* ===== Section Layout ===== */
-    section { position: relative; z-index: 1; padding: 5rem 2rem; }
-    .container { max-width: var(--max-w); margin: 0 auto; }
-    .section-header {
-      display: flex; align-items: center; gap: .8rem;
-      margin-bottom: 2.5rem;
-    }
-    .section-header .tag {
-      font-family: var(--font-mono);
-      font-size: .7rem; color: var(--clr-accent2);
-      background: rgba(255,107,157,.08);
-      padding: .25rem .6rem; border-radius: 4px;
-      letter-spacing: 1px; text-transform: uppercase;
-    }
-    .section-title {
-      font-family: var(--font-mono);
-      font-size: 1.6rem; font-weight: 700; color: var(--clr-primary);
-    }
-    .section-title .jp {
-      font-family: var(--font-jp);
-      font-size: .55em; color: var(--clr-sakura); opacity: .5;
-      margin-left: .5rem; font-weight: 400;
-    }
-
-    /* ===== Research Interests — Expanded ===== */
-    .interest-grid {
-      display: grid; grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-    .interest-card {
-      background: var(--clr-surface);
-      border: 1px solid var(--clr-border);
-      border-radius: var(--radius);
-      padding: 2rem;
-      transition: all var(--transition);
-      position: relative;
-      overflow: hidden;
-    }
-    .interest-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0; width: 3px; height: 100%;
-      background: linear-gradient(180deg, var(--clr-accent), var(--clr-accent2));
-      opacity: 0; transition: opacity var(--transition);
-    }
-    .interest-card:hover {
-      border-color: var(--clr-accent);
-      box-shadow: var(--shadow-glow);
-      transform: translateX(4px);
-    }
-    .interest-card:hover::before { opacity: 1; }
-    .interest-card .card-top {
-      display: flex; align-items: center; gap: .75rem;
-      margin-bottom: 1rem;
-    }
-    .interest-card .icon {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 40px; height: 40px; border-radius: 8px;
-      background: rgba(199,125,255,.1);
-      color: var(--clr-accent); font-size: 1rem;
-      flex-shrink: 0;
-    }
-    .interest-card h3 {
-      font-family: var(--font-mono);
-      font-size: 1rem; font-weight: 600; color: var(--clr-primary);
-    }
-    .interest-card h3 .label {
-      font-size: .65rem; color: var(--clr-accent2);
-      background: rgba(255,107,157,.1);
-      padding: .15rem .5rem; border-radius: 3px;
-      margin-left: .5rem; font-weight: 400;
-      vertical-align: middle;
-    }
-    .interest-card p {
-      font-size: .88rem; color: var(--clr-text-sec); line-height: 1.8;
-    }
-    .interest-card p strong { color: var(--clr-text); }
-    .interest-card p em { color: var(--clr-sakura); font-style: normal; }
-    .interest-card .keywords {
-      margin-top: .8rem;
-      display: flex; flex-wrap: wrap; gap: .35rem;
-    }
-    .interest-card .keywords span {
-      font-family: var(--font-mono);
-      font-size: .68rem; color: var(--clr-accent3);
-      background: rgba(126,184,255,.08);
-      padding: .2rem .55rem; border-radius: 4px;
-      border: 1px solid rgba(126,184,255,.12);
-    }
-
-    /* ===== Education — Compact ===== */
-    .edu-block {
-      background: var(--clr-surface);
-      border: 1px solid var(--clr-border);
-      border-radius: var(--radius);
-      padding: 1.5rem 2rem;
-    }
-    .edu-header {
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: .5rem;
-    }
-    .edu-header h3 {
-      font-family: var(--font-mono); font-size: 1rem; color: var(--clr-primary);
-    }
-    .edu-header .date {
-      font-family: var(--font-mono);
-      font-size: .75rem; color: var(--clr-text-sec);
-    }
-    .edu-degree {
-      font-size: .88rem; color: var(--clr-text-sec);
-      margin-top: .3rem;
-    }
-
-    /* ===== Research Experience ===== */
-    .timeline { position: relative; padding-left: 2rem; }
-    .timeline::before {
-      content: ''; position: absolute; left: 5px; top: 0; bottom: 0;
-      width: 1px;
-      background: linear-gradient(180deg, var(--clr-accent), var(--clr-accent2), transparent);
-    }
-    .timeline-item { position: relative; margin-bottom: 2rem; }
-    .timeline-item:last-child { margin-bottom: 0; }
-    .timeline-dot {
-      position: absolute; left: -2rem; top: .4rem;
-      width: 12px; height: 12px; border-radius: 50%;
-      background: var(--clr-void);
-      border: 2px solid var(--clr-accent);
-      z-index: 1;
-    }
-    .timeline-item.active .timeline-dot {
-      background: var(--clr-accent);
-      box-shadow: 0 0 10px var(--clr-glow);
-    }
-    .timeline-card {
-      background: var(--clr-surface);
-      border: 1px solid var(--clr-border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      transition: all var(--transition);
-    }
-    .timeline-card:hover {
-      border-color: var(--clr-accent);
-      box-shadow: var(--shadow-glow);
-    }
-    .timeline-card h3 {
-      font-family: var(--font-mono);
-      font-size: .95rem; color: var(--clr-primary); margin-bottom: .2rem;
-    }
-    .timeline-card .meta {
-      font-family: var(--font-mono);
-      font-size: .72rem; color: var(--clr-text-sec); margin-bottom: .7rem;
-      display: flex; gap: 1rem; flex-wrap: wrap;
-    }
-    .timeline-card .meta span { display: inline-flex; align-items: center; gap: .25rem; }
-    .timeline-card ul { list-style: none; }
-    .timeline-card ul li {
-      position: relative; padding-left: 1rem;
-      font-size: .85rem; color: var(--clr-text-sec);
-      margin-bottom: .3rem;
-    }
-    .timeline-card ul li::before {
-      content: '›'; position: absolute; left: 0;
-      color: var(--clr-accent); font-weight: 700; font-family: var(--font-mono);
-    }
-    .timeline-card ul li strong { color: var(--clr-text); }
-
-    /* ===== Skills ===== */
-    .skills-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 1rem;
-    }
-    .skill-group {
-      background: var(--clr-surface);
-      border: 1px solid var(--clr-border);
-      border-radius: var(--radius);
-      padding: 1.2rem;
-    }
-    .skill-group h3 {
-      font-family: var(--font-mono);
-      font-size: .8rem; font-weight: 600; color: var(--clr-accent);
-      margin-bottom: .6rem;
-      display: flex; align-items: center; gap: .4rem;
-    }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
-    .skill-tags span {
-      font-family: var(--font-mono);
-      padding: .2rem .55rem; border-radius: 4px;
-      background: rgba(199,125,255,.06);
-      border: 1px solid var(--clr-border);
-      color: var(--clr-text-sec);
-      font-size: .7rem;
-      transition: all var(--transition);
-    }
-    .skill-tags span:hover {
-      color: var(--clr-accent);
-      border-color: var(--clr-accent);
-      box-shadow: 0 0 8px var(--clr-glow);
-    }
-
-    /* ===== Awards — Compact inline ===== */
-    .awards-compact {
-      list-style: none;
-      columns: 1;
-    }
-    .awards-compact li {
-      font-family: var(--font-mono);
-      font-size: .78rem; color: var(--clr-text-sec);
-      padding: .45rem 0;
-      border-bottom: 1px solid rgba(199,125,255,.06);
-      display: flex; align-items: center; gap: .5rem;
-    }
-    .awards-compact li:last-child { border-bottom: none; }
-    .awards-compact li .dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--clr-gold); flex-shrink: 0;
-    }
-    .awards-compact li .year {
-      color: var(--clr-accent2); flex-shrink: 0;
-      min-width: 3.5rem;
-    }
-
-    /* ===== Stats Terminal ===== */
-    .stats-terminal {
-      background: var(--clr-void);
-      border: 1px solid var(--clr-border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-    }
-    .terminal-header {
-      display: flex; align-items: center; gap: .5rem;
-      padding: .6rem 1rem;
-      background: var(--clr-surface);
-      border-bottom: 1px solid var(--clr-border);
-    }
-    .terminal-dot {
-      width: 10px; height: 10px; border-radius: 50%;
-    }
-    .terminal-title {
-      font-family: var(--font-mono);
-      font-size: .72rem; color: var(--clr-text-sec);
-      margin-left: .5rem;
-    }
-    .terminal-body {
-      padding: 1.2rem 1.5rem;
-      font-family: var(--font-mono);
-      font-size: .82rem;
-      line-height: 2;
-    }
-    .stats-line { display: flex; gap: .5rem; align-items: baseline; flex-wrap: wrap; }
-    .stats-line .prompt { color: var(--clr-accent2); user-select: none; }
-    .stats-line .cmd { color: var(--clr-accent3); }
-    .stats-line .label { color: var(--clr-text-sec); min-width: 160px; }
-    .stats-line .value { color: var(--clr-accent); }
-    .stats-line .value.loading { opacity: .5; }
-
-    /* ===== Beyond ===== */
-    .beyond-text {
-      font-size: .88rem; color: var(--clr-text-sec);
-      border-left: 2px solid var(--clr-sakura);
-      padding-left: 1rem;
-      max-width: 700px;
-    }
-
-    /* ===== Footer ===== */
-    footer {
-      position: relative; z-index: 1;
-      text-align: center; padding: 3rem 2rem;
-      border-top: 1px solid var(--clr-border);
-    }
-    .footer-art {
-      font-family: var(--font-jp);
-      font-size: 1.8rem; color: var(--clr-sakura); opacity: .15;
-      margin-bottom: .6rem; user-select: none;
-    }
-    .footer-social { display: flex; justify-content: center; gap: .8rem; margin-bottom: .8rem; }
-    .footer-social a {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 1px solid var(--clr-border);
-      color: var(--clr-text-sec); font-size: .85rem;
-      transition: all var(--transition);
-    }
-    .footer-social a:hover {
-      color: var(--clr-accent); border-color: var(--clr-accent);
-      box-shadow: 0 0 15px var(--clr-glow);
-      transform: translateY(-2px);
-    }
-    footer p {
-      font-family: var(--font-mono);
-      font-size: .72rem; color: var(--clr-text-sec);
-    }
-    footer a { color: var(--clr-accent); text-decoration: none; }
-
-    /* ===== Scroll Animations ===== */
-    .fade-in {
-      opacity: 0; transform: translateY(20px);
-      transition: opacity .6s ease, transform .6s ease;
-    }
-    .fade-in.visible { opacity: 1; transform: translateY(0); }
-
-    /* ===== Responsive ===== */
-    @media (max-width: 768px) {
-      .hero-inner { flex-direction: column; text-align: center; gap: 2rem; }
-      .hero-text h1 { font-size: 1.8rem; }
-      .hero-text p.bio { border-left: none; padding-left: 0; text-align: left; }
-      .hero-links { justify-content: center; }
-      .hero-avatar { width: 140px; height: 140px; }
-      .hero-avatar-inner img { object-position: center 20%; }
-      .nav-links {
-        display: none; position: absolute; top: 56px; left: 0; width: 100%;
-        flex-direction: column; background: rgba(14,14,24,.96); padding: 1rem 2rem;
-        border-bottom: 1px solid var(--clr-border); gap: .6rem;
-      }
-      .nav-links.open { display: flex; }
-      .nav-toggle { display: block; }
-      .section-title { font-size: 1.3rem; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9fc">
+  <title>Chengrui Xu | Chemical Engineering, Materials & AI</title>
+  <meta name="description" content="Chengrui Xu, undergraduate researcher at Tsinghua University. Continuous-flow synthesis, ion-migration mechanisms, and AI for molecular discovery.">
+  <link rel="canonical" href="https://roy823.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chengrui Xu · Chemistry, materials, and computation">
+  <meta property="og:description" content="Understanding how chemical systems form and change, through experiment and computation.">
+  <meta property="og:url" content="https://roy823.github.io/">
+  <meta property="og:image" content="https://roy823.github.io/assets/geosaddle-framework.webp">
+  <meta property="og:image:alt" content="The GeoSaddle framework for periodic ion-migration networks">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Chengrui Xu", "alternateName": "许呈睿", "url": "https://roy823.github.io/", "email": "xucr23@mails.tsinghua.edu.cn", "affiliation": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"}, "sameAs": ["https://github.com/roy823", "https://scholar.google.com/citations?hl=en&user=-WGT43cAAAAJ"], "knowsAbout": ["Chemical engineering", "Computational materials", "Ion migration", "AI for science"]}</script>
+  <script src="main.js" defer></script>
 </head>
 <body>
-
-<!-- Danmaku background -->
-<canvas id="danmaku"></canvas>
-
-<!-- ===== Navigation ===== -->
-<nav id="navbar">
-  <div class="nav-inner">
-    <a href="#" class="nav-brand">cx@tsinghua<span class="blink">_</span></a>
-    <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.nav-links').classList.toggle('open')">
-      <i class="fas fa-bars"></i>
-    </button>
-    <ul class="nav-links">
-      <li><a href="#about">about</a></li>
-      <li><a href="#research">research</a></li>
-      <li><a href="#experience">projects</a></li>
-      <li><a href="#skills">skills</a></li>
-      <li><a href="#contact">contact</a></li>
-    </ul>
-  </div>
-</nav>
-
-<!-- ===== Hero ===== -->
-<section class="hero" id="about">
-  <div class="hero-inner">
-    <div class="hero-avatar">
-      <div class="hero-avatar-inner"><img src="avatar.jpg" alt="Chengrui Xu" /></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#about" aria-label="Chengrui Xu, home"><span class="name-seal" lang="zh-CN">许</span><span>Chengrui Xu</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu <span aria-hidden="true">＋</span></button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="#research">Research</a><a href="#projects">Projects</a><a href="#background">Background</a><a href="#beyond">Beyond the lab</a><a href="#contact">Contact</a>
+      </nav>
     </div>
-    <div class="hero-text">
-      <h1>Chengrui Xu <span class="kanji">许呈睿</span></h1>
-      <p class="subtitle">
-        Undergraduate Researcher @ <strong>Tsinghua University</strong><br />
-        Interdisciplinary Engineering · Tanwei College
-      </p>
-      <p class="bio">
-        I work at the intersection of <em>artificial intelligence</em> and <em>materials science</em>.
-        My research leverages <em>reinforcement learning</em>, <em>graph neural network potentials</em>,
-        and <em>generative models</em> to autonomously discover and optimize catalyst surfaces and functional materials —
-        bridging computation with experimental synthesis.
-      </p>
-      <div class="hero-links">
-        <a class="btn-primary" href="mailto:xucr23@mails.tsinghua.edu.cn"><i class="fas fa-envelope"></i> email</a>
-        <a class="btn-outline" href="https://github.com/roy823" target="_blank" rel="noopener"><i class="fab fa-github"></i> github</a>
-        <a class="btn-outline" href="#research"><i class="fas fa-flask"></i> research</a>
+  </header>
+  <main id="main">
+    <section class="hero container" id="about" aria-labelledby="name">
+      <div class="hero-copy">
+        <p class="eyebrow">Tsinghua University <span aria-hidden="true">/</span> Tanwei College</p>
+        <h1 id="name">Chengrui Xu <span lang="zh-CN">许呈睿</span></h1>
+        <p class="hero-thought">What happens <em>between</em><br>the states we observe?</p>
+        <p class="intro">I study how chemical systems form and change. My work combines experiments and computation to understand the intermediate states, transitions, and pathways behind their behavior.</p>
+        <p class="intro">I am a senior at Tsinghua University, with training in chemistry, chemical engineering, and computer science. My recent research spans continuous-flow materials synthesis, ion-migration networks, and the use of AI models to guide molecular screening.</p>
+        <div class="hero-links"><a class="button" href="#research">Explore my research</a><a class="text-link" href="https://scholar.google.com/citations?hl=en&amp;user=-WGT43cAAAAJ">Google Scholar</a><a class="text-link" href="https://github.com/roy823">GitHub</a><a class="text-link" href="mailto:xucr23@mails.tsinghua.edu.cn">Email</a></div>
       </div>
-    </div>
-  </div>
-</section>
+      <figure class="hero-figure">
+        <div class="figure-topline"><span>States, paths & possibilities</span><span class="small-cross" aria-hidden="true">＋</span></div>
+        <div class="hero-image-wrap"><img src="assets/lgps-relays.webp" width="1005" height="615" alt="Three-lithium and four-lithium relay pathways through the LGPS crystal, identified with GeoSaddle." fetchpriority="high"></div>
+        <figcaption><span class="caption-title">Following ions through a crystal.</span><span>Cooperative migration in LGPS, from GeoSaddle.</span><a href="#geosaddle">About this work</a></figcaption>
+      </figure>
+    </section>
 
-<!-- ===== Research Interests — Expanded ===== -->
-<section id="research">
-  <div class="container">
-    <div class="section-header fade-in">
-      <span class="tag">core focus</span>
-      <h2 class="section-title">Research Interests <span class="jp">研究</span></h2>
-    </div>
+    <div class="news-strip container" aria-label="Latest updates"><span class="eyebrow">November 2026</span><p>New preprints on <a href="#hsgdy">HsGDY synthesis</a> and <a href="#dti">drug–target screening</a>. <a href="#geosaddle">GeoSaddle</a> has been submitted to arXiv.</p></div>
 
-    <div class="interest-grid">
-
-      <div class="interest-card fade-in">
-        <div class="card-top">
-          <div class="icon"><i class="fas fa-robot"></i></div>
-          <h3>RL for Autonomous Materials Design <span class="label">primary</span></h3>
-        </div>
-        <p>
-          Complex alloy surfaces such as <strong>high-entropy alloys (HEAs)</strong> present a combinatorial configuration space
-          exceeding <strong>10<sup>50</sup> states</strong> — far beyond exhaustive search or human intuition.
-          I develop <strong>deep reinforcement learning agents</strong> equipped with <em>physically motivated action spaces</em>
-          that directly encode realistic atomic migration mechanisms: surface diffusion, adatom hopping, and vacancy-mediated exchange.
-          By coupling RL exploration with <strong>thermodynamic reward shaping</strong> grounded in catalytic stability criteria,
-          these agents autonomously navigate the vast configuration landscape to discover surfaces with optimal
-          chemical short-range order and catalytic activity — achieving results that <strong>significantly outperform</strong>
-          classical optimization baselines like simulated annealing.
-        </p>
-        <div class="keywords">
-          <span>Deep RL</span><span>HEA surfaces</span><span>SAGCM action space</span>
-          <span>reward shaping</span><span>combinatorial optimization</span><span>catalyst design</span>
+    <section class="section container" id="research" aria-labelledby="research-title">
+      <div class="section-heading"><div><p class="eyebrow">Selected research & preprints</p><h2 id="research-title">From formation to mechanism.</h2></div><p class="section-intro">I work across the lab and the computer, using each to ask questions the other leaves open.</p></div>
+      <article class="research-entry" id="geosaddle">
+      <div class="research-visual">
+        <a class="figure-link" href="assets/geosaddle-framework.webp" data-figure data-caption="GeoSaddle framework: geometric channel analysis, local saddle verification, transition networks, and periodic mechanism exploration." aria-label="Enlarge Computational materials figure">
+          <img src="assets/geosaddle-framework.webp" alt="GeoSaddle framework: geometric channel analysis, local saddle verification, transition networks, and periodic mechanism exploration." loading="lazy" decoding="async" width="960" height="640">
+          <span class="figure-hint">View figure</span>
+        </a>
+        <span class="figure-credit">From our 2026 manuscript</span>
+      </div>
+      <div class="research-copy">
+        <p class="eyebrow">Computational materials</p>
+        <h3>Finding the transitions that connect material states.</h3>
+        <p>I developed GeoSaddle to turn crystal geometry into a network of verified ion-migration events. Local saddle searches and continuation from the resulting states reveal intermediate configurations and cooperative relays without prescribing every step in advance.</p>
+        <p class="contribution">First author · Method development, software, analysis, and manuscript writing.</p>
+        <div class="publication">
+          <h4>GeoSaddle: Geometry-Guided Saddle Networks for Periodic Ion Migration</h4>
+          <p class="authors"><strong>Chengrui Xu</strong>, Shyue Ping Ong</p>
+          <p class="publication-status">Manuscript · submitted to arXiv <span aria-hidden="true">/</span> 2026</p>
+          <div class="paper-actions"><span class="pending">arXiv link forthcoming</span><details><summary>Research notes</summary><p>On LiTraj-100, GeoSaddle recovered 92 of 100 paths. On the recovered set, mean path RMS deviation from DFT was 0.120 Å, compared with 0.196 Å for BVSE guesses. In LGPS, three-ion and four-ion relay cycles retained their transition connectivity after full-ion DFT refinement. The method builds stationary-point networks; it does not propagate physical time.</p></details></div>
         </div>
       </div>
-
-      <div class="interest-card fade-in">
-        <div class="card-top">
-          <div class="icon"><i class="fas fa-project-diagram"></i></div>
-          <h3>Graph Neural Network Surrogate Potentials <span class="label">primary</span></h3>
-        </div>
-        <p>
-          First-principles methods (DFT) remain the gold standard for energy/force evaluation but are computationally prohibitive
-          for the millions of configurations encountered during RL rollouts and high-throughput screening.
-          I integrate <strong>atomic foundation models</strong> — specifically <em>equivariant graph neural networks</em>
-          like <strong>EquiformerV2</strong> and <strong>UMA</strong> — as surrogate energy/force oracles
-          that fully replace on-the-fly DFT. These learned potentials preserve SE(3)-equivariance and
-          capture complex many-body interactions at a fraction of the cost, enabling <strong>rapid configuration evaluation</strong>
-          and seamless coupling with RL-based structure optimization loops.
-          I am also interested in the broader challenge of <strong>transferable, uncertainty-aware potentials</strong>
-          that can generalize across chemical spaces with calibrated confidence.
-        </p>
-        <div class="keywords">
-          <span>EquiformerV2</span><span>UMA</span><span>SE(3)-equivariance</span>
-          <span>energy surrogate</span><span>foundation models</span><span>high-throughput screening</span>
-        </div>
+    </article>
+<article class="research-entry" id="hsgdy">
+      <div class="research-visual">
+        <a class="figure-link" href="assets/hsgdy-flow.webp" data-figure data-caption="Experimental HsGDY platform with three syringe feeds, a heated flow reactor, cooling coil, and product isolation." aria-label="Enlarge Experimental chemical engineering figure">
+          <img src="assets/hsgdy-flow.webp" alt="Experimental HsGDY platform with three syringe feeds, a heated flow reactor, cooling coil, and product isolation." loading="lazy" decoding="async" width="960" height="640">
+          <span class="figure-hint">View figure</span>
+        </a>
+        <span class="figure-credit">From our 2026 manuscript</span>
       </div>
-
-      <div class="interest-card fade-in">
-        <div class="card-top">
-          <div class="icon"><i class="fas fa-atom"></i></div>
-          <h3>Generative Models for Crystal Design</h3>
-        </div>
-        <p>
-          Beyond surface optimization, I explore <strong>generative approaches</strong> for <em>de novo</em> crystal structure design.
-          Using frameworks like <strong>MatterGen</strong>, I generate diverse candidate structures for
-          <strong>solid-state electrolytes</strong> that lie outside known databases, then build
-          <strong>end-to-end ML pipelines</strong> to predict target properties (e.g., ionic conductivity)
-          directly from the generated structures — creating a closed-loop computational discovery workflow.
-        </p>
-        <div class="keywords">
-          <span>MatterGen</span><span>crystal generation</span><span>solid-state electrolytes</span>
-          <span>ionic conductivity</span><span>property prediction</span>
+      <div class="research-copy">
+        <p class="eyebrow">Experimental chemical engineering</p>
+        <h3>Separating chemical coupling from pore formation.</h3>
+        <p>By combining minute-scale flow synthesis with longer batch reactions, we followed how an alkyne network forms and develops its pores. A 10-minute flow product has a surface-carbon envelope similar to a 6-hour batch product, but only about 5% of its micropore volume.</p>
+        <p class="contribution">Co-first author · Kinetic modeling, network-connectivity analysis, XRD characterization, and principal manuscript writing.</p>
+        <div class="publication">
+          <h4>Continuous-Flow Synthesis Decouples Chemical and Pore Maturation of Hydrogen-Substituted Graphdiyne</h4>
+          <p class="authors">Xude Yu, <strong>Chengrui Xu</strong>, Jianhong Xu</p>
+          <p class="publication-status">ChemRxiv preprint <span aria-hidden="true">/</span> 2026</p>
+          <div class="paper-actions"><a class="paper-link" href="https://chemrxiv.org/doi/abs/10.26434/chemrxiv.15012746">ChemRxiv</a><details><summary>Research notes</summary><p>I proposed kinetic and network-connectivity analyses to connect spectroscopy, diffraction, and porosity measurements. The comparison separates rapid terminal-site consumption from slower changes in the conjugated environment and accessible pore structure, giving residence time a mechanistic role in synthesis.</p></details></div>
         </div>
       </div>
-
-      <div class="interest-card fade-in">
-        <div class="card-top">
-          <div class="icon"><i class="fas fa-microscope"></i></div>
-          <h3>2D Nanocatalyst Synthesis</h3>
-        </div>
-        <p>
-          On the experimental side, I work on <strong>controllable synthesis of 2D nanocatalyst materials</strong>
-          — particularly <em>graphdiyne</em>, a carbon allotrope with unique sp/sp<sup>2</sup>-hybridized networks.
-          Using <strong>microfluidic reactors</strong>, I tune channel geometry, flow rates, and precursor concentrations
-          to control film morphology and crystallinity (characterized via SEM, Raman, XRD).
-          The goal is to <strong>bridge computational prediction</strong> with experimental realization:
-          AI proposes, the lab validates.
-        </p>
-        <div class="keywords">
-          <span>graphdiyne</span><span>microfluidics</span><span>2D materials</span>
-          <span>SEM / Raman / XRD</span><span>controllable synthesis</span>
-        </div>
+    </article>
+<article class="research-entry" id="dti">
+      <div class="research-visual">
+        <a class="figure-link" href="assets/dti-screening.webp" data-figure data-caption="Drug-target screening study showing model score matrices, bidirectional shortlists, query reassignment, selective pairing, and seed-to-seed reproducibility." aria-label="Enlarge AI for molecular discovery figure">
+          <img src="assets/dti-screening.webp" alt="Drug-target screening study showing model score matrices, bidirectional shortlists, query reassignment, selective pairing, and seed-to-seed reproducibility." loading="lazy" decoding="async" width="960" height="640">
+          <span class="figure-hint">View figure</span>
+        </a>
+        <span class="figure-credit">From our 2026 manuscript</span>
       </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ===== Education — Compact ===== -->
-<section id="education">
-  <div class="container">
-    <div class="section-header fade-in">
-      <span class="tag">background</span>
-      <h2 class="section-title">Education <span class="jp">学歴</span></h2>
-    </div>
-    <div class="edu-block fade-in">
-      <div class="edu-header">
-        <h3>Tsinghua University</h3>
-        <span class="date">2023 — 2027 (expected)</span>
-      </div>
-      <p class="edu-degree">B.S. in Interdisciplinary Engineering (Chemical Biology), Tanwei College</p>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Research Experience ===== -->
-<section id="experience">
-  <div class="container">
-    <div class="section-header fade-in">
-      <span class="tag">projects</span>
-      <h2 class="section-title">Research Experience <span class="jp">経験</span></h2>
-    </div>
-    <div class="timeline">
-
-      <div class="timeline-item active fade-in">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <h3>Autonomous Surface Reconstruction of HEAs via Physics-Informed Graph Deep RL</h3>
-          <div class="meta">
-            <span><i class="fas fa-calendar-alt"></i> 2025 — Present</span>
-            <span><i class="fas fa-user"></i> Independent Research</span>
-          </div>
-          <ul>
-            <li>Formulated HEA surface reconstruction as an RL problem over <strong>10<sup>50</sup></strong> configurations for autonomous discovery of thermodynamically stable catalyst surfaces.</li>
-            <li>Designed <strong>SAGCM</strong> action space with physically motivated atomic migration actions and thermodynamic reward shaping.</li>
-            <li>Integrated <strong>EquiformerV2</strong> and UMA as energy surrogate oracles — fully replacing DFT.</li>
-            <li>Achieved <strong>0.52 eV/atom improvement</strong> over simulated annealing, discovering surfaces with meaningful chemical short-range order.</li>
-          </ul>
+      <div class="research-copy">
+        <p class="eyebrow">AI for molecular discovery</p>
+        <h3>Asking what a model&#x27;s recommendations actually tell us.</h3>
+        <p>We examined the candidates that 13 drug–target prediction systems would prioritize under a fixed screening budget. The study distinguishes recurring candidate preferences from query-specific pairing and tests whether recommendations recover selective interactions in published kinase measurements.</p>
+        <p class="contribution">Co-first author · Representation analysis, computational experiment coordination, figures, and writing.</p>
+        <div class="publication">
+          <h4>From Benchmarks to the Bench: Preference, Correspondence and Selectivity in Bidirectional Drug-Target Screening</h4>
+          <p class="authors">Jiangjie Qiu, <strong>Chengrui Xu</strong>, Xiaonan Wang</p>
+          <p class="publication-status">arXiv preprint · 2611.26369 <span aria-hidden="true">/</span> 2026</p>
+          <div class="paper-actions"><a class="paper-link" href="https://arxiv.org/abs/2611.26369">arXiv</a><a class="paper-link" href="https://arxiv.org/html/2611.26369v1">Read paper</a><details><summary>Research notes</summary><p>The comparison covers 711 drug structures and 614 proteins. Published inhibition measurements for 79 molecules and 65 kinases let us distinguish activity enrichment from correct drug–target correspondence. Controlled retraining also shows that similar aggregate prediction scores can lead to substantially different experimental shortlists.</p></details></div>
         </div>
       </div>
+    </article>
+      <p class="authorship-note">Co-first authorship denotes equal contribution.</p>
+    </section>
 
-      <div class="timeline-item active fade-in">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <h3>ML-Driven Screening of Solid-State Electrolytes</h3>
-          <div class="meta">
-            <span><i class="fas fa-calendar-alt"></i> 2024 — 2025</span>
-            <span><i class="fas fa-user-tie"></i> Advisor: Prof. Xiaonan Wang</span>
-          </div>
-          <ul>
-            <li>Applied <strong>MatterGen</strong> for generative crystal structure design, producing diverse SSE candidates beyond existing databases.</li>
-            <li>Built end-to-end ML pipelines for ionic conductivity prediction, enabling high-throughput screening of electrolyte candidates.</li>
-          </ul>
-        </div>
+    <section class="project-section" id="projects" aria-labelledby="projects-title"><div class="container section">
+      <div class="section-heading"><div><p class="eyebrow">Methods & open source</p><h2 id="projects-title">Thinking in processes.</h2></div><p class="section-intro">I am also interested in how chemical processes organize computation: how candidates are formed, retained, refined, and selected.</p></div>
+      <article class="project-row"><div><p class="eyebrow">Process-inspired computation</p><h3>NGR</h3></div><div><p>A training-free framework for rigid point-cloud registration. Chemical-process ideas inform candidate generation, growth, refinement, and selection under a finite computational budget.</p><p class="project-role">Core concept and principal method development.</p></div><a class="text-link" href="https://github.com/roy823/NGR">Code &amp; method</a></article>
+<article class="project-row"><div><p class="eyebrow">Materials discovery</p><h3>LithiumVision</h3></div><div><p>A pipeline combining crystal generation, structural screening, and conductivity prediction for solid-state electrolytes.</p><p class="project-role">Built with MatterGen and CEGNet during research training with Prof. Xiaonan Wang.</p></div><a class="text-link" href="https://github.com/roy823/LithiumVision">View project</a></article>
+<article class="project-row"><div><p class="eyebrow">Open-source contribution</p><h3>FRIGID</h3></div><div><p>Identified a SMILES/SAFE aromatic-atom counting bug and proposed a fix and regression tests in the Coley group&#x27;s molecular-generation code.</p><p class="project-role">Public bug report and technical discussion.</p></div><a class="text-link" href="https://github.com/coleygroup/FRIGID/issues/1">Issue &amp; discussion</a></article>
+      <div class="forward-note"><span class="eyebrow">Looking ahead</span><p>I would like to connect chemical reaction proposals with three-dimensional transition-state searches, and use verified connectivity and barriers to distinguish competing mechanisms.</p></div>
+    </div></section>
+
+    <section class="section container" id="background" aria-labelledby="background-title">
+      <div class="section-heading"><div><p class="eyebrow">Education & research experience</p><h2 id="background-title">Across disciplines, in practice.</h2></div></div>
+      <div class="background-grid"><div class="experience-list">
+        <article class="experience"><p class="date">2023 – 2027 <span>(expected)</span></p><h3>Tsinghua University</h3><p class="role">Undergraduate · Tanwei College</p><p>Dual bachelor's program in Fundamental Science (Chemistry & Biology) and Interdisciplinary Engineering, with a Chemical Engineering & Computer Science focus.</p><p class="gpa">GPA <strong>3.98 / 4.00</strong></p></article>
+        <article class="experience"><p class="date">Summer 2026</p><h3>National University of Singapore</h3><p class="role">Visiting Undergraduate Researcher</p><p>With <strong>Prof. Shyue Ping Ong</strong>, Department of Materials Science and Engineering. Developed GeoSaddle for geometry-guided saddle searches and periodic ion-migration networks.</p></article>
+        <article class="experience"><p class="date">Research at Tsinghua</p><h3>Experiment and computation</h3><p>Continuous-flow HsGDY synthesis with <strong>Prof. Jianhong Xu</strong>; drug–target model evaluation and generative materials discovery with <strong>Prof. Xiaonan Wang</strong>.</p></article>
+      </div><aside class="background-aside" aria-labelledby="honors-title"><h3 id="honors-title">Selected honors</h3><ul class="honors"><li><time>2025</time><div><strong>Comprehensive and Academic Excellence Scholarships</strong><span>Tsinghua University</span></div></li><li><time>2025</time><div><strong>Second Prize &amp; Best Collaboration Award</strong><span>8th Tsinghua Software Design Competition</span></div></li><li><time>2024</time><div><strong>Gold Medal</strong><span>40th National University Physics Competition (Non-Physics Majors)</span></div></li><li><time>2024</time><div><strong>National Second Prize &amp; Beijing First Prize</strong><span>National Mathematical Modeling Contest</span></div></li></ul><div class="toolbox"><h3>Research toolkit</h3><p><strong>Computation</strong><br>Python · PyTorch · ASE · pymatgen · RDKit · VASP · NEB & saddle searches</p><p><strong>Experiment</strong><br>Chemical synthesis · Continuous-flow microreactors · Diffraction, spectroscopy & sorption analysis</p></div></aside></div>
+    </section>
+
+    <section class="beyond-section" id="beyond" aria-labelledby="beyond-title"><div class="container section">
+      <div class="section-heading"><div><p class="eyebrow">A little beyond the lab</p><h2 id="beyond-title">Music, ink, and imagined worlds.</h2></div><span class="personal-mark" lang="zh-CN" aria-hidden="true">听 · 书 · 想</span></div>
+      <div class="personal-grid">
+        <article><span class="personal-label">Music</span><h3>Listening as part of an ensemble.</h3><p>I play saxophone and lead the saxophone section of Tsinghua's Military Band. Rehearsals, teaching younger players, and performing together are a substantial part of my university life. I performed in the band's 110th-anniversary concert.</p></article>
+        <article><span class="personal-label">Calligraphy</span><h3>A long-standing practice.</h3><p>Calligraphy and saxophone are the interests I have stayed with longest. I still make time for brush and ink, and have tried writing haiku with a calligraphy brush.</p></article>
+        <article><span class="personal-label">Science fiction</span><h3>The questions that stay.</h3><p>I am drawn to Stanisław Lem's <em>Solaris</em>: the attempt to understand a material world whose behavior exceeds our familiar explanations. That question also finds its way into how I think about science.</p></article>
       </div>
+      <p class="small-personal-note">Also in the mix: game music, learning to arrange music, and the worlds of Touhou and Octopath Traveler.</p>
+    </div></section>
 
-      <div class="timeline-item active fade-in">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <h3>Controllable Microchannel Synthesis of Graphdiyne</h3>
-          <div class="meta">
-            <span><i class="fas fa-calendar-alt"></i> 2025 — Present</span>
-            <span><i class="fas fa-user-tie"></i> Advisor: Prof. Jianhong Xu</span>
-          </div>
-          <ul>
-            <li>Designed microfluidic reactor experiments for graphdiyne synthesis — tuning geometry, flow rates, and precursor concentrations.</li>
-            <li>Characterized film morphology and crystallinity via SEM, Raman, and XRD.</li>
-            <li>Co-authoring a manuscript (<em>in preparation</em>).</li>
-          </ul>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ===== Skills ===== -->
-<section id="skills">
-  <div class="container">
-    <div class="section-header fade-in">
-      <span class="tag">toolkit</span>
-      <h2 class="section-title">Skills <span class="jp">技能</span></h2>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-group fade-in">
-        <h3><i class="fas fa-code"></i> Programming</h3>
-        <div class="skill-tags">
-          <span>Python</span><span>C/C++</span>
-        </div>
-      </div>
-      <div class="skill-group fade-in">
-        <h3><i class="fas fa-brain"></i> ML &amp; AI</h3>
-        <div class="skill-tags">
-          <span>PyTorch</span><span>RL</span><span>GNNs</span><span>EquiformerV2</span>
-        </div>
-      </div>
-      <div class="skill-group fade-in">
-        <h3><i class="fas fa-tools"></i> Domain</h3>
-        <div class="skill-tags">
-          <span>ASE</span><span>Pymatgen</span><span>MatterGen</span><span>VASP</span>
-        </div>
-      </div>
-      <div class="skill-group fade-in">
-        <h3><i class="fas fa-flask"></i> Lab</h3>
-        <div class="skill-tags">
-          <span>Synthesis</span><span>Microfluidics</span><span>SEM</span><span>Raman</span><span>XRD</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Awards — Compact ===== -->
-<section id="awards">
-  <div class="container">
-    <div class="section-header fade-in">
-      <span class="tag">honors</span>
-      <h2 class="section-title">Selected Awards <span class="jp">受賞</span></h2>
-    </div>
-    <ul class="awards-compact fade-in">
-      <li><span class="dot"></span><span class="year">2025</span> Comprehensive &amp; Academic Excellence Scholarships, Tsinghua</li>
-      <li><span class="dot"></span><span class="year">2025</span> Chen Zhisheng Couple Scholarship (Top-tier)</li>
-      <li><span class="dot"></span><span class="year">2024</span> Gold Medal — National University Physics Competition</li>
-      <li><span class="dot"></span><span class="year">2024</span> National 2nd Prize — Mathematical Modeling Contest</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ===== Beyond ===== -->
-<section id="beyond">
-  <div class="container">
-    <div class="section-header fade-in">
-      <span class="tag">life</span>
-      <h2 class="section-title">Beyond Research <span class="jp">趣味</span></h2>
-    </div>
-    <p class="beyond-text fade-in">
-      Section Principal (Saxophone) at Tsinghua Student Art Troupe Military Band &nbsp;·&nbsp;
-      Music arrangement &nbsp;·&nbsp; Badminton &nbsp;·&nbsp; Chinese Calligraphy &nbsp;·&nbsp; Street Dance &nbsp;·&nbsp;
-      Touhou enthusiast ☆
-    </p>
-  </div>
-</section>
-
-<!-- ===== Visitor Stats ===== -->
-<section id="stats">
-  <div class="container">
-    <div class="section-header fade-in">
-      <span class="tag">system</span>
-      <h2 class="section-title">Visitor Stats <span class="jp">状態</span></h2>
-    </div>
-    <div class="stats-terminal fade-in">
-      <div class="terminal-header">
-        <span class="terminal-dot" style="background:#ff5f57"></span>
-        <span class="terminal-dot" style="background:#ffbd2e"></span>
-        <span class="terminal-dot" style="background:#28c840"></span>
-        <span class="terminal-title">visitor_monitor.sh</span>
-      </div>
-      <div class="terminal-body">
-        <div class="stats-line"><span class="prompt">$</span> <span class="cmd">cat /var/log/visitors</span></div>
-        <div class="stats-line"><span class="label">total_visitors:</span> <span id="busuanzi_value_site_uv" class="value loading">loading...</span></div>
-        <div class="stats-line"><span class="label">total_pageviews:</span> <span id="busuanzi_value_site_pv" class="value loading">loading...</span></div>
-        <div class="stats-line" style="margin-top:.3rem"><span class="prompt">$</span> <span class="cmd">geolocate --current</span></div>
-        <div class="stats-line"><span class="label">your_ip:</span> <span id="visitor-ip" class="value loading">detecting...</span></div>
-        <div class="stats-line"><span class="label">your_location:</span> <span id="visitor-loc" class="value loading">detecting...</span></div>
-        <div class="stats-line"><span class="label">your_timezone:</span> <span id="visitor-tz" class="value loading">detecting...</span></div>
-        <div class="stats-line" style="margin-top:.3rem"><span class="prompt">$</span> <span class="cmd">open dashboard</span></div>
-        <div class="stats-line"><span class="label">analytics:</span> <a href="https://roy823.goatcounter.com" target="_blank" rel="noopener" style="color:var(--clr-accent);text-decoration:none;font-family:var(--font-mono);font-size:.82rem;">roy823.goatcounter.com <i class="fas fa-external-link-alt" style="font-size:.65rem;margin-left:.3rem;"></i></a></div>
-        <div class="stats-line"><span class="prompt">$</span> <span class="blink">_</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Footer ===== -->
-<footer id="contact">
-  <div class="footer-art">東方 ☆ 幻想郷</div>
-  <div class="footer-social">
-    <a href="mailto:xucr23@mails.tsinghua.edu.cn" aria-label="Email"><i class="fas fa-envelope"></i></a>
-    <a href="https://github.com/roy823" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-  </div>
-  <p><a href="mailto:xucr23@mails.tsinghua.edu.cn">xucr23@mails.tsinghua.edu.cn</a></p>
-  <p style="margin-top:.5rem; opacity:.4;">&copy; 2025 Chengrui Xu · spell card declared</p>
-</footer>
-
-<!-- Busuanzi visitor counter -->
-<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-<!-- GoatCounter analytics -->
-<script data-goatcounter="https://roy823.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-
-<!-- ===== Scripts ===== -->
-<script>
-  // ---- Danmaku particle system ----
-  const canvas = document.getElementById('danmaku');
-  const ctx = canvas.getContext('2d');
-  let W, H, particles = [];
-
-  function resize() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-  }
-  window.addEventListener('resize', resize);
-  resize();
-
-  const COLORS = [
-    'rgba(199,125,255,', // purple
-    'rgba(255,107,157,', // pink
-    'rgba(255,183,197,', // sakura
-    'rgba(126,184,255,', // blue
-    'rgba(255,215,0,',   // gold
-  ];
-
-  class Particle {
-    constructor() { this.reset(); }
-    reset() {
-      this.x = Math.random() * W;
-      this.y = Math.random() * H;
-      this.r = Math.random() * 2.2 + .6;
-      this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
-      this.alpha = Math.random() * .25 + .05;
-      // Touhou-style: slow spiraling drift
-      this.angle = Math.random() * Math.PI * 2;
-      this.speed = Math.random() * .25 + .08;
-      this.spin  = (Math.random() - .5) * .008;
-      this.drift = Math.random() * .15 + .05;
-      this.phase = Math.random() * Math.PI * 2;
-    }
-    update(t) {
-      this.angle += this.spin;
-      this.x += Math.cos(this.angle) * this.drift + Math.sin(t * .0003 + this.phase) * .1;
-      this.y += this.speed;
-      if (this.y > H + 10 || this.x < -10 || this.x > W + 10) {
-        this.x = Math.random() * W;
-        this.y = -5;
-      }
-    }
-    draw() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-      ctx.fillStyle = this.color + this.alpha + ')';
-      ctx.fill();
-      // glow
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.r * 3, 0, Math.PI * 2);
-      ctx.fillStyle = this.color + (this.alpha * .25) + ')';
-      ctx.fill();
-    }
-  }
-
-  for (let i = 0; i < 80; i++) particles.push(new Particle());
-
-  function animate(t) {
-    ctx.clearRect(0, 0, W, H);
-    particles.forEach(p => { p.update(t); p.draw(); });
-    requestAnimationFrame(animate);
-  }
-  requestAnimationFrame(animate);
-
-  // ---- Navbar scroll ----
-  const nav = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 10);
-  });
-
-  // ---- Scroll reveal ----
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-  // ---- Visitor geolocation ----
-  fetch('https://ipwho.is/')
-    .then(r => r.json())
-    .then(data => {
-      if (data.success !== false) {
-        document.getElementById('visitor-ip').textContent = data.ip || 'unknown';
-        document.getElementById('visitor-loc').textContent =
-          [data.city, data.region, data.country].filter(Boolean).join(', ') || 'unknown';
-        document.getElementById('visitor-tz').textContent = data.timezone?.id || 'unknown';
-      } else {
-        ['visitor-ip','visitor-loc','visitor-tz'].forEach(id =>
-          document.getElementById(id).textContent = 'unavailable');
-      }
-      document.querySelectorAll('.value.loading').forEach(el => el.classList.remove('loading'));
-    })
-    .catch(() => {
-      ['visitor-ip','visitor-loc','visitor-tz'].forEach(id =>
-        document.getElementById(id).textContent = 'unavailable');
-      document.querySelectorAll('.value.loading').forEach(el => el.classList.remove('loading'));
-    });
-
-  // ---- Active nav link ----
-  const sections = document.querySelectorAll('section[id]');
-  const navAnchors = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(s => {
-      if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
-    });
-    navAnchors.forEach(a => {
-      const isActive = a.getAttribute('href') === '#' + current;
-      a.style.color = isActive ? 'var(--clr-accent)' : '';
-      a.style.textShadow = isActive ? '0 0 12px var(--clr-glow)' : '';
-    });
-  });
-</script>
-
+    <section class="contact-section container" id="contact" aria-labelledby="contact-title"><div><p class="eyebrow">Get in touch</p><h2 id="contact-title">Let's compare notes.</h2><p>I welcome conversations about chemical mechanisms, materials, and computation.</p></div><div class="contact-links"><a class="email-link" href="mailto:xucr23@mails.tsinghua.edu.cn">xucr23@mails.tsinghua.edu.cn</a><div><a href="https://scholar.google.com/citations?hl=en&amp;user=-WGT43cAAAAJ">Google Scholar</a><a href="https://github.com/roy823">GitHub</a></div></div></section>
+  </main>
+  <footer class="site-footer container"><p>Chengrui Xu <span lang="zh-CN">许呈睿</span></p><p>Last updated 28 November 2026</p><a href="#about">Back to top</a></footer>
+  <dialog class="figure-dialog" aria-labelledby="figure-caption"><div class="dialog-top"><p id="figure-caption"></p><button type="button" class="dialog-close">Close <span aria-hidden="true">×</span></button></div><img class="dialog-image" alt=""></dialog>
 </body>
 </html>
