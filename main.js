@@ -146,14 +146,3 @@ motionToggle.addEventListener('click', () => {
   try { localStorage.setItem('cx-motion', paused ? 'paused' : 'playing'); } catch (_) {}
   syncMotion();
 });
-
-// Run the workshop only while its small stage is on screen. CSS shares the page's
-// pause setting and supplies a still composition for reduced-motion preferences.
-const workshop = document.querySelector('.workshop');
-if (workshop && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) workshop.setAttribute('data-ready', '');
-    workshop.toggleAttribute('data-visible', entry.isIntersecting);
-  });
-  observer.observe(workshop);
-}
