@@ -46,29 +46,55 @@ let animationFrame = 0;
 function drawPattern(t) {
   const w = canvas.width, h = canvas.height;
   ctx.clearRect(0, 0, w, h);
-  const cx = w / 2, cy = h / 2;
-  for (let ring = 0; ring < 17; ring++) {
-    const r = ((ring * 21 + t * 23) % 350) + 9;
-    const fade = Math.max(0, 1 - r / 375);
-    for (let petal = 0; petal < 12; petal++) {
-      const a = petal * Math.PI / 6 + ring * .19 + t * .21;
-      const x = cx + Math.cos(a) * r;
-      const y = cy + Math.sin(a) * r * .84;
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(a + Math.PI / 2);
-      ctx.fillStyle = ring % 2 ? `rgba(199,125,255,${fade})` : `rgba(255,144,183,${fade})`;
+  // Two sources share the same curve, winding in opposite directions.
+  const sources = [
+    {x: w * .31, y: h * .45, turn: -1, tint: [185, 200, 237]},
+    {x: w * .69, y: h * .55, turn: 1, tint: [231, 141, 114]}
+  ];
+  for (const {x, y, turn, tint} of sources) {
+    const halo = ctx.createRadialGradient(x, y, 5, x, y, h * .32);
+    halo.addColorStop(0, 'rgba(' + tint.join(',') + ',.1)');
+    halo.addColorStop(1, 'rgba(' + tint.join(',') + ',0)');
+    ctx.fillStyle = halo;
+    ctx.fillRect(0, 0, w, h);
+    for (let ring = 0; ring < 13; ring++) {
+      const r = 24 + ((ring * 21 + t * 17) % 273);
+      const alpha = .82 * Math.sin(Math.PI * (r - 24) / 273);
+      ctx.fillStyle = 'rgba(' + tint.join(',') + ',' + alpha + ')';
       ctx.beginPath();
-      ctx.ellipse(0, 0, 2.1, 5.1, 0, 0, Math.PI * 2);
+      for (let arm = 0; arm < 7; arm++) {
+        const angle = arm * Math.PI * 2 / 7 + turn * (r * .008 + t * .1);
+        const px = x + r * Math.cos(angle);
+        const py = y + .85 * r * Math.sin(angle);
+        ctx.moveTo(px, py);
+        ctx.ellipse(px, py, 1.75, 4.4, angle + turn * .64, 0, 2 * Math.PI);
+      }
       ctx.fill();
-      ctx.restore();
     }
   }
-  ctx.fillStyle = '#e3caff';
-  ctx.font = '25px serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('☆', cx, cy);
+  // Kaguya's crescent and a three-stroke plume for Mokou sit at the two origins.
+  ctx.save();
+  ctx.translate(sources[0].x, sources[0].y);
+  ctx.fillStyle = '#f4e6c6';
+  ctx.beginPath();
+  ctx.moveTo(6, -14);
+  ctx.bezierCurveTo(-16, -18, -23, 10, -5, 16);
+  ctx.bezierCurveTo(3, 19, 11, 14, 14, 8);
+  ctx.bezierCurveTo(-4, 17, -15, -5, 6, -14);
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(sources[1].x, sources[1].y);
+  ctx.strokeStyle = '#f4bd99';
+  ctx.lineWidth = 2;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-9, 13); ctx.bezierCurveTo(-4, 4, 6, 2, 10, -14);
+  ctx.moveTo(-4, 7); ctx.bezierCurveTo(-10, 3, -9, -2, -9, -6);
+  ctx.moveTo(0, 3); ctx.bezierCurveTo(7, 3, 12, -1, 16, -7);
+  ctx.stroke();
+  ctx.restore();
 }
 function stopPattern() { cancelAnimationFrame(animationFrame); animationFrame = 0; }
 function playPattern() {

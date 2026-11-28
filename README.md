@@ -15,7 +15,7 @@ Once the public arXiv record is available, update its status and add the confirm
 
 ### Personal details
 
-The default dark palette, monospace handle, and footer star recall the original homepage. Small scientific motifs animate in the lower half and can be paused. The star opens a small Touhou-inspired pattern. It plays only on request, ends after eight seconds, stops when closed or hidden, and becomes a static image under reduced-motion preferences. No audio plays. The theme preference is stored locally when browser storage is available.
+The default dark palette, monospace handle, and footer star recall the original homepage. Small scientific motifs animate in the lower half and can be paused. The mountain portrait sits in a bevelled mount with an original pixel-art landscape. The theme switch is a pocket watch. The star opens a moon-and-plume pattern inspired by 东方年代记. It plays only on request, ends after eight seconds, stops when closed or hidden, and becomes a static image under reduced-motion preferences. No audio plays. The theme preference is stored locally when browser storage is available.
 
 ## Assets and source boundaries
 
