@@ -1,0 +1,149 @@
+% Chem-Gym. Compile with pdflatex chemgym-policy.tex.
+% All marks, bonds, labels and arrows are editable TikZ primitives.
+% The boxed-free overview depicts the UMA stability configuration from the supplied figure.
+% The reward below is the core shaping rule. The energy scale is configurable.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{192C3A}
+\definecolor{muted}{HTML}{465B68}
+\definecolor{rulecol}{HTML}{B8C7C9}
+\definecolor{sea}{HTML}{177D7D}
+\definecolor{blue}{HTML}{406B9D}
+\definecolor{gold}{HTML}{BB7027}
+\definecolor{atomblue}{HTML}{80ADD2}
+\definecolor{atomsea}{HTML}{66B6AD}
+\definecolor{atomgold}{HTML}{EAB879}
+\definecolor{plum}{HTML}{B69FC7}
+\newcommand{\figfont}[1]{\sffamily\fontsize{#1}{#1}\selectfont}
+\tikzset{
+  heading/.style={anchor=west, font=\figfont{11}\bfseries},
+  subhead/.style={font=\figfont{8.4}\bfseries},
+  labeltext/.style={font=\figfont{7.9}},
+  note/.style={font=\figfont{7.4}, text=muted},
+  arrow/.style={draw=ink, line width=.65pt,-{Stealth[length=1.65mm,width=1.35mm]}},
+  train/.style={draw=blue, line width=.65pt, densely dashed,-{Stealth[length=1.55mm]}},
+  bond/.style={draw=muted!72!white,line width=.65pt},
+  atom/.style={draw=ink!75,line width=.48pt},
+}
+% A six-site top view. Only the circled site's species changes between snapshots.
+\newcommand{\patchview}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[bond] (0,0)--(5,0)--(10,0) (2.4,3.5)--(7.4,3.5)--(12.4,3.5)
+      (0,0)--(2.4,3.5)--(5,0)--(7.4,3.5)--(10,0)--(12.4,3.5);
+    \foreach \x/\y/\c in {0/0/atomblue,5/0/atomsea,10/0/plum,2.4/3.5/atomsea,7.4/3.5/#3,12.4/3.5/atomblue}
+      \draw[atom,fill=\c] (\x,\y) circle[radius=1.22mm];
+    \draw[ink,line width=.5pt] (7.4,3.5) circle[radius=1.92mm];
+  \end{scope}}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={inner sep=0pt,outer sep=0pt,text=ink},line cap=round,line join=round]
+\path[use as bounding box] (0,0) rectangle (179,92);
+\fill[white] (0,0) rectangle (179,92);
+% STABILITY ENGINE -- the top row follows the forward pass.
+\node[note,anchor=west,text=sea] at (0,90) {STAGE 1};
+\node[subhead,anchor=west] at (14.5,90) {Stability search};
+\draw[rulecol] (38.5,90)--(179,90);
+\node[heading] at (0,83.5) {(a) Surface state};
+\node[heading] at (54,83.5) {(b) Graph encoder};
+\node[heading] at (117,83.5) {(c) Mutation policy};
+% Periodically repeated sites projected in two layers (schematic, not a relaxed structure).
+\begin{scope}[shift={(4,61)}]
+  \foreach \l in {0,1}{
+    \foreach \r in {0,1,2}{
+      \foreach \c in {0,1,2,3}{
+        \coordinate (a\l\r\c) at ({8*\c+3.2*\r+.8*\l},{2.6*\r+5*\l});
+      }
+    }
+  }
+  \foreach \l in {0,1}{
+    \foreach \r in {0,1,2}{
+      \foreach \c/\k in {0/1,1/2,2/3}{\draw[bond] (a\l\r\c)--(a\l\r\k);}
+    }
+    \foreach \r/\n in {0/1,1/2}{
+      \foreach \c in {0,1,2,3}{\draw[bond] (a\l\r\c)--(a\l\n\c);}
+    }
+  }
+  \foreach \r in {0,1,2}{\foreach \c in {0,1,2,3}{\draw[bond] (a0\r\c)--(a1\r\c);}}
+  \foreach \l in {0,1}{\foreach \r in {2,1,0}{\foreach \c in {0,1,2,3}{
+    \pgfmathtruncatemacro{\k}{mod(2*\c+\r+\l+\c*\r,4)}
+    \edef\species{\ifcase\k atomblue\or atomsea\or atomgold\or plum\fi}
+    \filldraw[atom,fill=\species] (a\l\r\c) circle[radius=1.72mm];}}}
+  \draw[ink,line width=.72pt] (a101) circle[radius=2.5mm];
+  \draw[muted,line width=.45pt] ($(a101)+(-1.5,2)$)--(6.1,13.5)--(2.1,13.5);
+  \node[note,anchor=east] at (1.4,13.5) {$i$};
+\end{scope}
+\node[note,anchor=west] at (1,56.5) {High-entropy alloy slab};
+\node[subhead,anchor=west] at (0,49.2) {Atom features};
+\node[labeltext,anchor=west] at (0,44.6) {Species, centered position, layer,};
+\node[labeltext,anchor=west] at (0,40.5) {coordination, mean bond length, debt.};
+\node[note,anchor=west] at (0,34.8) {Edges \ $A_{ij}=\exp[-(r_{ij}/\sigma)^2]$};
+\draw[arrow] (40.2,68)--(51.8,68) node[midway,above=1.25mm,note] {$X,A$};
+% The matrix, local graph and pooled vector are native vector symbols.
+\foreach \r in {0,1,2}{\foreach \c in {0,...,3}{
+  \pgfmathtruncatemacro{\tone}{18+mod(31*\c+23*\r,64)}
+  \filldraw[fill=blue!\tone,draw=white,line width=.35pt] ({54.2+2.65*\c},{65+2.35*\r}) rectangle ++(2.65,2.35);}}
+\node[note] at (59.6,60.8) {Embed};
+\draw[arrow] (66.2,68)--(72.6,68);
+\coordinate (center) at (82,68);
+\foreach \x/\y in {75/63.5,74.8/72.5,87.8/73,88.8/63.8}{
+  \draw[bond,-{Stealth[length=1.1mm]},shorten >=1.65mm] (\x,\y)--(center);
+  \filldraw[atom,fill=atomsea] (\x,\y) circle[radius=1.1mm];}
+\filldraw[atom,fill=atomblue] (center) circle[radius=1.65mm];
+\draw[blue,line width=.55pt,-{Stealth[length=1.2mm]}] (74.2,74.7) .. controls (77,79.2) and (86,79.2) .. (89,74.7);
+\node[note,text=blue] at (82,79.7) {skip};
+\node[note] at (82,60.2) {Propagate $\times L$};
+\draw[arrow] (91,68)--(97.8,68);
+\foreach \r/\tone in {0/28,1/78,2/48,3/65}{\filldraw[fill=sea!\tone,draw=white,line width=.3pt] (100,{63.7+2.2*\r}) rectangle ++(3.5,2.2);}
+\node[note] at (101.7,60.8) {Pool};
+\node[subhead,anchor=west] at (54,49.2) {Residual message passing};
+\node[labeltext,anchor=west] at (54,44) {$M=\widehat A H W,\quad H'=\mathrm{LN}\big(H+\mathrm{MLP}(M)\big)$};
+\node[note,anchor=west] at (54,37.1) {Masked mean $g=\sum_i m_i h_i/\sum_i m_i$};
+% Both heads receive the projected pooled embedding. Only the actor is masked.
+\draw[arrow] (105.3,68)--(110.8,68)|-(116.1,72.8);
+\draw[arrow] (110.8,68)|-(116.1,60.5);
+\fill[ink] (110.8,68) circle[radius=.53mm];
+\node[subhead,anchor=west,text=blue] at (118,72.8) {Actor};
+\node[labeltext,anchor=west] at (128.5,72.8) {$\pi_\theta(a\mid s_t)$};
+\node[subhead,anchor=west,text=sea] at (118,60.5) {Critic};
+\node[labeltext,anchor=west] at (128.5,60.5) {$V_\psi(s_t)$};
+\node[note,anchor=west] at (118,66.5) {Credit mask};
+\foreach \j/\col in {0/sea!62,1/white,2/sea!62,3/sea!62,4/white}{
+  \filldraw[draw=muted!65,fill=\col,line width=.3pt] ({133.1+1.75*\j},65.8) rectangle ++(1.75,1.65);}
+\draw[draw=sea,line width=.48pt,-{Stealth[length=1.15mm]}] (142.9,66.6)--(146.6,66.6)--(146.6,72.25);
+\draw[arrow] (143.4,72.8)--(149.2,72.8);
+\node[note,anchor=west] at (150.8,72.8) {Sample $(i,e)$};
+\draw[arrow] (159.4,70.5)--(159.4,58);
+\patchview{141.4}{54.5}{atomblue}
+\patchview{165}{54.5}{atomgold}
+\draw[arrow] (155.9,56.4)--(162.5,56.4);
+\node[note] at (147.6,50.9) {$s_t$};
+\node[note] at (171.2,50.9) {$s_{t+1}$};
+\node[subhead,anchor=west] at (118,44.5) {Grand-canonical mutation};
+\node[note,anchor=west] at (118,39.9) {Change one active site to element $e$.};
+\node[note,anchor=west] at (118,35.8) {The mask bounds composition drift.};
+% Rollout supervision is separate from inference and from downstream activity scoring.
+\draw[rulecol] (0,30.2)--(179,30.2);
+\draw[rulecol] (110.9,2)--(110.9,27.1);
+\node[subhead,anchor=west,text=blue] at (0,25.4) {Policy learning};
+\node[note,anchor=west] at (23.5,25.4) {on-policy rollouts};
+\node[subhead,anchor=west] at (0,18.1) {UMA energy};
+\draw[arrow] (19.7,18.1)--(26.2,18.1);
+\node[subhead,anchor=west] at (28.2,18.1) {Shaped reward};
+\draw[arrow] (51.4,18.1)--(59.3,18.1);
+\node[subhead,anchor=west] at (61.4,18.1) {PPO};
+\draw[train] (69.5,18.1)--(76.2,18.1);
+\node[note,anchor=west] at (77.8,18.1) {encoder + heads};
+\node[labeltext,anchor=west] at (0,11) {$r_t^{\mathrm{core}}=\alpha(E_t-E_{t+1})+\beta(D_t-D_{t+1})-\eta\,\mathbf{1}[D_{t+1}>0]$};
+\node[note,anchor=west] at (0,4.1) {$D_t=\|\boldsymbol{n}^{\star}-\boldsymbol{n}_t\|_2^2$ \ (composition debt). \ PPO uses rewards and critic values.};
+\node[note,anchor=west,text=gold] at (114.3,25.4) {STAGE 2};
+\node[subhead,anchor=west] at (128.4,25.4) {Activity screening};
+% CO placed on a selected surface for downstream adsorption scoring.
+\patchview{115.7}{6.8}{atomblue}
+\draw[bond] (123.1,10.3)--(123.9,14.1)--(124.8,17.5);
+\filldraw[atom,fill=ink!65] (123.9,14.1) circle[radius=1.17mm];
+\filldraw[atom,fill=atomgold] (124.8,17.5) circle[radius=1.08mm];
+\node[labeltext,anchor=west] at (132.4,17.5) {Relax adsorbates on};
+\node[labeltext,anchor=west] at (132.4,13.4) {selected stable slabs.};
+\node[note,anchor=west] at (132.4,6.3) {EquiformerV2 $\to$ adsorption energy};
+\end{tikzpicture}
+\end{document}

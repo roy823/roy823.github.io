@@ -130,13 +130,25 @@
       "authors": "Chengrui Xu; Shangkun Shi; Yichen Liu",
       "summary": "We trained a graph policy to change one site on an alloy surface at a time. It can temporarily depart from the target composition. An action mask limits the excursion, and a reward based on energy and composition guides the search back.",
       "contribution": "I led the team, designed the method, implemented reinforcement learning, and ran experiments.",
-      "url": "https://github.com/roy823/Final_Project",
-      "linkLabel": "Code",
       "image": "assets/chemgym-policy.svg",
-      "width": 900,
-      "height": 540,
-      "alt": "A slab graph feeds a graph policy with masked site–element actions. A learned energy oracle scores each mutation and a reward for energy and stoichiometry feeds back to PPO.",
-      "caption": "The Chem-Gym policy, mutation step, and reward loop, redrawn from the course project."
+      "width": 1031,
+      "height": 538,
+      "alt": "A graph encoder reads the alloy surface. The actor samples a site and element under a composition mask, while the critic estimates value. An energy and debt reward trains the policy with PPO. EquiformerV2 scores adsorbates on selected slabs.",
+      "caption": "Chem-Gym learns site mutations for stability, then screens selected surfaces for adsorption.",
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/roy823/Final_Project"
+        },
+        {
+          "label": "Figure PDF",
+          "url": "assets/chemgym-policy.pdf"
+        },
+        {
+          "label": "TikZ source",
+          "url": "assets/chemgym-policy.tex"
+        }
+      ]
     }
   ],
   "software": [

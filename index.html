@@ -16,7 +16,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="mast wrap"><a class="wordmark" href="#about" aria-label="Chengrui Xu, home"><i class="pixel-star" aria-hidden="true"></i>cx<span>@</span>tsinghua</a>
 <nav aria-label="Page sections"><a href="#research">Research</a><a href="#projects">Projects</a><a href="#background">Experience</a><a href="#honors">Honors</a><a href="#beyond">Saxophone</a></nav>
-<button class="theme-toggle" type="button" hidden aria-label="Use day theme" title="Use day theme">◐</button></header>
+<button class="theme-toggle" type="button" hidden aria-label="Use day theme" title="Use day theme"><svg aria-hidden="true" class="watch" viewBox="0 0 24 25" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M10 2h4 M12 2v2"/><circle cx="12" cy="13" r="8.6"/><path d="M12 5.8v1.5m7 5.7h-1.5M12 20v-1.5M5 13h1.5"/><path class="watch-hand" d="M9.1 15.1 12 13l3.6 3.7" stroke-width="1.4"/></svg></button></header>
 <main id="main">
 <section id="about" class="hero wrap" aria-labelledby="name">
   <div class="portrait-frame"><img class="portrait" alt="Chengrui Xu outdoors with mountains in the background" src="assets/chengrui-outdoors.webp" width="1400" height="933" fetchpriority="high"></div>
@@ -78,15 +78,15 @@
       <div class="work-links"><a href="https://github.com/roy823/NGR">Code &amp; method</a></div></div></article>
 <article class="work" id="chemgym">
       <figure class="plate">
-    <a class="figure-link" href="assets/chemgym-policy.svg" data-figure data-caption="The Chem-Gym policy, mutation step, and reward loop, redrawn from the course project." aria-label="Enlarge figure for Autonomous Surface Reconstruction of High-Entropy Alloys via Physics-Informed Graph Deep Reinforcement Learning">
-      <img loading="lazy" decoding="async" src="assets/chemgym-policy.svg" width="900" height="540" alt="A slab graph feeds a graph policy with masked site–element actions. A learned energy oracle scores each mutation and a reward for energy and stoichiometry feeds back to PPO.">
+    <a class="figure-link" href="assets/chemgym-policy.svg" data-figure data-caption="Chem-Gym learns site mutations for stability, then screens selected surfaces for adsorption." aria-label="Enlarge figure for Autonomous Surface Reconstruction of High-Entropy Alloys via Physics-Informed Graph Deep Reinforcement Learning">
+      <img loading="lazy" decoding="async" src="assets/chemgym-policy.svg" width="1031" height="538" alt="A graph encoder reads the alloy surface. The actor samples a site and element under a composition mask, while the critic estimates value. An energy and debt reward trains the policy with PPO. EquiformerV2 scores adsorbates on selected slabs.">
       <span class="zoom-mark" aria-hidden="true">⤢</span>
-    </a><figcaption>The Chem-Gym policy, mutation step, and reward loop, redrawn from the course project.</figcaption></figure>
+    </a><figcaption>Chem-Gym learns site mutations for stability, then screens selected surfaces for adsorption.</figcaption></figure>
       <div class="work-text"><p class="field">Chem-Gym · Deep Learning course project · Jan 2026</p>
       <h3>Autonomous Surface Reconstruction of High-Entropy Alloys via Physics-Informed Graph Deep Reinforcement Learning</h3><p class="authors"><strong>Chengrui Xu</strong>, Shangkun Shi, Yichen Liu</p>
       <p class="summary">We trained a graph policy to change one site on an alloy surface at a time. It can temporarily depart from the target composition. An action mask limits the excursion, and a reward based on energy and composition guides the search back.</p>
       <p class="role">I led the team, designed the method, implemented reinforcement learning, and ran experiments.</p>
-      <div class="work-links"><a href="https://github.com/roy823/Final_Project">Code</a></div></div></article>
+      <div class="work-links"><a href="https://github.com/roy823/Final_Project">Code</a> <a href="assets/chemgym-policy.pdf">Figure PDF</a> <a href="assets/chemgym-policy.tex">TikZ source</a></div></div></article>
   <p class="software-note"><a href="https://github.com/coleygroup/FRIGID/issues/1">Open-source note · FRIGID</a> — an aromatic-atom counting issue I isolated in the SMILES/SAFE conversion, with a proposed fix and regression tests.</p>
 </section>
 <div class="specimen-band" aria-hidden="true">
@@ -126,7 +126,7 @@
   <p class="aside-note">I also enjoy Chinese calligraphy, badminton, street dance, and science fiction. Stanisław Lem’s <em>Solaris</em> is a favorite. I’ve even tried writing haiku with a calligraphy brush.</p></div></div>
 </section>
 </div></main>
-<footer class="foot wrap"><span class="sign">许呈睿 <i aria-hidden="true">/</i> cx</span><span>Updated 28 November 2026</span><button class="motion-toggle" type="button" aria-pressed="false" hidden>Pause background</button><button class="secret-toggle" type="button" aria-label="Open the extra stage" title="Extra stage" hidden>☆</button><a href="#about" aria-label="Back to top">↑</a></footer>
+<footer class="foot wrap"><span class="sign">许呈睿 <i aria-hidden="true">/</i> cx<svg class="pixel-horizon" aria-hidden="true" viewBox="0 0 88 18" shape-rendering="crispEdges"><path fill="var(--link)" opacity=".44" d="M0 16h6v-2h5v-3h4V9h3V7h4V5h3V3h3v2h3v3h4v2h4v2h6v-2h3V8h4V6h4v2h4v2h4v3h8v2h8v3H0Z"/><path fill="var(--teal)" opacity=".65" d="M0 18v-4h7v-2h5v-2h4v2h6v2h7v1h9v-2h7v-2h5V9h6v2h5v2h7v2h8v-2h7v-2h5v7Z"/><path fill="var(--gold)" d="M62 15h13v1H62zm5-6h3v4h-3zm-1 4h5v1h-5z"/></svg></span><span>Updated 28 November 2026</span><button class="motion-toggle" type="button" aria-pressed="false" hidden>Pause background</button><button class="secret-toggle" type="button" aria-label="Open the extra stage" title="Extra stage" hidden>☆</button><a href="#about" aria-label="Back to top">↑</a></footer>
 <dialog class="figure-dialog" aria-labelledby="figure-caption"><div class="dialog-top"><p id="figure-caption"></p><button type="button" class="dialog-close" aria-label="Close figure">×</button></div><img class="dialog-image" alt=""><a class="original-link">Open full-size image ↗</a></dialog>
 <dialog class="extra-dialog" aria-labelledby="extra-title"><div class="dialog-top"><h2 id="extra-title">EXTRA <span lang="ja">幻想郷</span></h2><button type="button" class="extra-close" aria-label="Close extra stage">×</button></div><canvas width="720" height="600" aria-label="Purple and pink spirals inspired by Touhou"></canvas><div class="extra-footer"><p>Touhou Project</p><button class="replay" type="button">Replay ↻</button></div></dialog>
 </body></html>

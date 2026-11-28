@@ -25,7 +25,7 @@ The default dark palette, monospace handle, and footer star recall the original 
 - `dti-screening.webp`: overview from the drug–target screening manuscript.
 
 - `ngrr-dataflow.webp`: the author-supplied, single-page NGRR dataflow figure rendered from the PDF.
-- `chemgym-policy.svg`: redrawn course-project architecture.
+- `chemgym-policy.svg`: generated from the editable, standalone TikZ figure in `chemgym-policy.tex`. Run `pdflatex chemgym-policy.tex` for the paper-sized vector PDF.
 - `chengrui-outdoors.webp` and `saxophone-section.webp`: photographs selected by the author for the homepage.
 
 Research figures retain their authors' rights. The site uses local assets and system fonts. NGRR is described with its title and public code link; its anonymous review PDF, venue, and unconfirmed author order are not published. Chem-Gym is explicitly labeled as a course project, and its code link points to the existing public repository. Private archives, recommendation letters, and unfinished CV materials are not hosted here.
