@@ -1,11 +1,75 @@
-import { benches, machines } from './workshop-world.js';
+import { benches, machines, routeTimes } from './workshop-world.js?v=veranda1';
 
 export function drawWorld(ctx, world, art, selected=-1) {
-  ctx.clearRect(0,0,360,120);ctx.imageSmoothingEnabled=false;
+  ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);ctx.imageSmoothingEnabled=false;
   const t=world.time;
   function pixel(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),w,h);}
   function shadow(x,y,rx){ctx.fillStyle='rgba(26,17,32,.56)';ctx.beginPath();ctx.ellipse(x,y,rx,2.4,0,0,Math.PI*2);ctx.fill();}
   function spark(x,y,c){pixel(x-2,y,5,1,c);pixel(x,y-2,1,5,c);pixel(x,y,1,1,'#fff4cf');}
+  // The dock draws the same bins and manifest used by the production simulation.
+  function sample(x,y,kind){
+    pixel(x-2,y-4,5,4,'#413247');pixel(x-1,y-5,3,1,'#d0b28a');
+    pixel(x-1,y-3,3,2,machines[kind].effect);pixel(x-1,y-3,1,1,'#fff0ce');
+  }
+  function dock(){
+    const f=world.freight;
+    const ratio=routeTimes[f.phase]?Math.min(1,(t-f.since)/routeTimes[f.phase]):0;
+    const eased=ratio*ratio*(3-2*ratio);
+    const outbound=f.phase==='outbound',inbound=f.phase==='inbound',unload=f.phase==='unloading';
+    const moving=outbound||inbound;
+    // A low tray holds real samples awaiting the next shipment.
+    pixel(364,91,25,3,'#372635');pixel(365,90,23,2,'#a27f58');
+    pixel(366,93,2,5,'#51382f');pixel(384,93,2,5,'#51382f');
+    let slot=0;
+    function onShelf(k){
+      if(slot<8)sample(368+slot%4*5,90-5*Math.floor(slot/4),k);
+      slot++;
+    }
+    const packed=f.phase==='loading'?Math.min(f.load.length,Math.floor(ratio*(f.load.length+1))):f.load.length;
+    for(let k=0;k<f.bins.length;k++)
+      for(let n=0;n<Math.min(8,f.bins[k]);n++)onShelf(k);
+    if(f.phase==='loading')f.load.slice(packed).forEach(onShelf);
+    for(let i=0;i<3;i++){
+      if(Math.sin(t*(.8+i*.07)+i*2)>.35)pixel(376+i*21+Math.sin(t*.52+i)*5,47+Math.sin(t*.7+i*3)*7,1,1,'#d6d992');
+    }
+    if(f.phase==='market')return;
+    const cx=404+(outbound?eased:inbound?1-eased:0)*66;
+    const flip=inbound||unload;
+    const roadWave=Math.abs(Math.sin((cx-404)*.39));
+    function stamp(cell,x,y,dir){
+      ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.scale(dir,1);
+      ctx.drawImage(art.courier,cell*32,0,32,28,-16,-28,32,28);ctx.restore();
+    }
+    const cy=105-(moving && roadWave>.88?1:0);
+    shadow(cx,105,12);stamp(3,cx,cy,flip?-1:1);
+    if(inbound||unload){
+      const crates=unload?Math.max(0,f.load.length-Math.floor(ratio*(f.load.length+1))):f.load.length;
+      for(let i=0;i<crates;i++){
+        const px=cx-7+i*4;
+        pixel(px,cy-10,4,4,'#584033');pixel(px,cy-11,4,3,'#bf9662');pixel(px+1,cy-11,1,3,'#f0d39c');
+      }
+    }else f.load.slice(0,packed).forEach((k,i)=>sample(cx-3+i*4,cy-7,k));
+    let rx=cx-16,ry=106,face=1,pose=0;
+    if(moving){
+      rx=cx+(inbound?16:-16);face=inbound?-1:1;
+      ry-=Math.round(roadWave*3);pose=roadWave>.36?2:1;
+    }else if(unload){
+      // Hop around the parked cart to settle on the workshop side again.
+      rx=cx+16-32*eased;ry-=Math.sin(ratio*Math.PI)*5;face=-1;
+      pose=Math.sin(ratio*Math.PI*4)>.1?2:1;
+    }else if(f.phase==='loading'){
+      rx-=Math.sin(ratio*Math.PI*2)**2*7;pose=Math.sin(ratio*Math.PI*4)>0?1:0;
+    }else{
+      // Between runs the rabbit takes a few hops along the rail, then folds its ears.
+      const beat=(t-f.since)%13;
+      const trip=beat>3 && beat<5 ? (beat-3)/2 : beat>=5 && beat<9 ? 1 :
+        beat>=9 && beat<11 ? (11-beat)/2 : 0;
+      rx-=17*trip;face=beat<8&&beat>3?-1:1;
+      if(trip>0&&trip<1){const hop=Math.abs(Math.sin(trip*Math.PI*2));ry-=hop*4;pose=hop>.45?2:1;}
+      else pose=Math.sin(t*2.2)>.95?1:0;
+    }
+    shadow(rx,106,5);stamp(pose,rx,ry,face);
+  }
   function instrument(b,k) {
     const x=benches[k], y=99, amount=b.stage==='build'?b.work/b.need:1;
     shadow(x,y,20);
@@ -63,5 +127,6 @@ export function drawWorld(ctx, world, art, selected=-1) {
   if(world.relics&4){pixel(305,50,5,4,'#a08bb5');pixel(306,48,3,4,'#dac6ff');}
   const layers=world.people.map((p,i)=>({y:p.y,draw:()=>person(p,i)}));
   world.bays.forEach((b,i)=>layers.push({y:99,draw:()=>instrument(b,i)}));
+  layers.push({y:104,draw:dock});
   layers.sort((a,b)=>a.y-b.y).forEach(item=>item.draw());
 }

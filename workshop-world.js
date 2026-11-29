@@ -13,7 +13,56 @@ export const machines = [
   {name:'Ion relay cell', product:'a lattice seed', specialist:2, mount:'the relay contacts', effect:'#91dfdd'}
 ];
 export const keepsakes = ['Jeweled branch of Hourai', 'Phoenix-glass bead', 'Eclipse prism'];
-export const benches = [104, 248];
+export const benches = [101, 253];
+export const mapWidth = 440;
+export const cartCapacity = 3;
+// How long the rabbit spends loading, travelling out, at market and coming home.
+export const routeTimes = {loading:2.2, outbound:3.5, market:2.2, inbound:3.5, unloading:1.8};
+function newFreight(){
+  return {bins:[0,0,0,0], load:[], phase:'waiting', since:0, trips:0, shipped:0};
+}
+export function restoreFreight(w){
+  // Older workshops have already spent previous output. Only new batches enter the dock.
+  w.freight ??= newFreight();
+  return w;
+}
+export const waitingSamples=f=>f.bins.reduce((sum,n)=>sum+n,0);
+export function sendCart(w){
+  const f=w.freight;
+  if(f.phase!=='waiting'||!waitingSamples(f))return false;
+  // Pack mixed batches when several instruments have sent samples.
+  while(f.load.length<cartCapacity && waitingSamples(f)){
+    for(let i=0;i<f.bins.length && f.load.length<cartCapacity;i++){
+      if(f.bins[i]){f.bins[i]--;f.load.push(i);}
+    }
+  }
+  f.phase='loading';f.since=w.time;
+  return true;
+}
+function advanceFreight(w){
+  const f=w.freight;
+  if(f.phase==='waiting'){
+    if(waitingSamples(f)>=cartCapacity)sendCart(w);
+    return;
+  }
+  if(w.time-f.since<routeTimes[f.phase])return;
+  f.since=w.time;
+  if(f.phase==='unloading'){
+    f.trips++;f.shipped+=f.load.length;
+    w.parts=Math.min(30,w.parts+f.load.length);
+    f.load=[]; f.phase='waiting';
+    return;
+  }
+  f.phase={loading:'outbound',outbound:'market',market:'inbound',inbound:'unloading'}[f.phase];
+}
+export function freightStatus(f){
+  if(f.phase==='waiting'){
+    const n=waitingSamples(f);
+    return n ? n+'/'+cartCapacity+' samples at the dock' : 'Rabbit on dock duty';
+  }
+  return {loading:'Packing the samples',outbound:'Cart on the bamboo path',market:'Rabbit at the night market',
+    inbound:'Bringing back fittings',unloading:'Unpacking the fittings'}[f.phase];
+}
 export const phases = {build:'Assembly', run:'Running', fault:'Needs repair', scrap:'Salvage'};
 const events = [
   ['Bamboo delivery','A handcart from the bamboo forest left spare tubing at the door.'],
@@ -44,7 +93,7 @@ function freshBay(w, slot, last=-1) {
 }
 export function newWorld(seed) {
   const w = {version:1, seed:seed>>>0, time:0, serial:0, parts:8, seeds:1, made:0, lost:0,
-    weather:0, changeAt:24, relics:0, log:[], bays:[], people:[]};
+    weather:0, changeAt:24, relics:0, log:[], bays:[], people:[], freight:newFreight()};
   w.weather=Math.floor(random(w)*4);
   w.bays.push(freshBay(w,0),freshBay(w,1)); w.bays[0].work=1;
   w.people = cast.map((person,i)=>({x:person.home, y:[97,87,92,110,99][i], dir:i%2?-1:1, distance:0,
@@ -66,7 +115,7 @@ function breakDown(w,b,who,player=false) {
 }
 function output(w,b,who) {
   const spec=machines[b.kind];
-  b.runs++; b.stock++; w.made++; b.flash=w.time+1.5;
+  b.runs++; b.stock++; w.made++; w.freight.bins[b.kind]++; b.flash=w.time+1.5;
   if (b.kind===0 || b.kind===2) w.parts=Math.min(30,w.parts+b.tier);
   else w.seeds=Math.min(16,w.seeds+b.tier);
   note(w,who,'The '+spec.name.toLowerCase()+' produced '+spec.product+'.',2);
@@ -104,7 +153,10 @@ function assign(w,i) {
   const choice=jobs.sort((a,b)=>b.score-a.score)[0];
   a.job=choice.job; a.target=choice.k; a.arrive=false;
   if(a.job==='idle'){a.gx=clamp(cast[i].home+random(w)*34-17,18,342);a.gy=84+random(w)*27;}
-  else if(a.job==='fetch'){a.gx=31+random(w)*32;a.gy=82+random(w)*14;}
+  else if(a.job==='fetch'){
+    const atDock=w.freight.trips>0 && (a.x>215 || (i===0 && random(w)<.25));
+    a.gx=atDock?365+random(w)*9:31+random(w)*32;a.gy=82+random(w)*14;
+  }
   else {a.gx=benches[a.target]+[-33,22,-21,35,3][i]+random(w)*5-2.5;a.gy=[108,96,85,107,111][i]+random(w)*3;}
   a.dwell=(a.job==='operate'?2.2:1.1)+random(w)*1.7;
 }
@@ -154,6 +206,15 @@ export function stepWorld(w,dt) {
     a.dwell-=dt;
     if(a.dwell<=0)complete(w,i);
   });
+  advanceFreight(w);
+}
+// A closed or off-screen workshop simulates at one tenth speed for up to half an hour.
+export function catchUp(w,elapsedMs){
+  if(!Number.isFinite(elapsedMs) || elapsedMs<60000)return null;
+  const ticks=Math.floor(Math.min(elapsedMs,1800000)/1000);
+  const produced=w.made,trips=w.freight.trips;
+  for(let i=0;i<ticks;i++)stepWorld(w,.1);
+  return {made:w.made-produced,trips:w.freight.trips-trips};
 }
 export const weatherName=w=>events[w.weather][0];
 export function aidLabel(b) {
@@ -176,7 +237,13 @@ export function intervene(w,k,kind) {
 export function fileSample(w) { w.seeds=Math.min(16,w.seeds+1);note(w,2,'Your filed crystal is ready for the next instrument upgrade.',2); }
 export function validWorld(w) {
   const finite=(n,lo,hi)=>Number.isFinite(n)&&n>=lo&&n<=hi;
+  const count=n=>Number.isSafeInteger(n)&&n>=0;
+  const f=w?.freight;
   return !!w && w.version===1 && Number.isInteger(w.seed)&&finite(w.seed,0,4294967295)
+    && (f===undefined || (f && Array.isArray(f.bins)&&f.bins.length===4&&f.bins.every(count)
+      && Array.isArray(f.load)&&f.load.length<=cartCapacity&&f.load.every(k=>Number.isInteger(k)&&k>=0&&k<4)
+      && ((f.phase==='waiting' && f.load.length===0)||(Object.hasOwn(routeTimes,f.phase)&&f.load.length>0))
+      && finite(f.since,0,w.time)&&count(f.trips)&&count(f.shipped)))
     && ['time','serial','changeAt','parts','seeds','made','lost'].every(k=>finite(w[k],0,1e11))
     && Number.isInteger(w.relics) && finite(w.relics,0,7)
     && Number.isInteger(w.weather)&&finite(w.weather,0,3)
