@@ -1,4 +1,31 @@
-<section class="workshop" id="workshop" aria-label="After-hours materials lab">
+<section class="workshop" id="workshop" aria-label="Eientei night workshop">
+  <div class="world-view">
+    <div class="world-map lab-map" role="group" aria-label="Eientei workshop with two instrument benches">
+      <picture class="lab-demo world-fallback">
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/lab-rest.webp">
+        <img src="assets/lab-patrol.webp" width="360" height="120" loading="lazy" alt="A courier brings materials through a moonlit workshop.">
+      </picture>
+      <canvas width="360" height="120" aria-label="Five residents working on two evolving instruments" hidden></canvas>
+    </div>
+    <div class="world-ui" hidden>
+      <div class="world-bar"><span class="world-title">Eientei <i>夜工房</i></span><button type="button" class="world-open" aria-expanded="false" aria-controls="world-desk">Workshop</button><button type="button" class="world-quest">Crystal run</button><button type="button" class="world-pause">Pause</button></div>
+      <div id="world-desk" hidden>
+        <div class="world-bays" role="group" aria-label="Select a workbench"><button type="button" data-bay="0">West bench</button><button type="button" data-bay="1">East bench</button><span class="world-weather"></span></div>
+        <div class="world-instrument"><strong class="world-device"></strong><span class="world-phase"></span></div>
+        <div class="world-meter" aria-hidden="true"><i></i></div>
+        <div class="world-tools"><button type="button" class="world-help">Fit a part</button><button type="button" class="world-remove">Dismantle</button><button type="button" class="world-step" hidden>Advance a shift</button></div>
+        <p class="world-inventory"></p>
+        <div class="world-conversation">
+          <button type="button" class="world-portrait" title="Show next portrait"><span aria-hidden="true"></span></button>
+          <div class="world-voice"><label class="world-crew-label">Crew <select class="world-cast" aria-label="Choose a character"><option value="0">Courier</option><option value="1">Mechanic</option><option value="2">Keeper</option><option value="3">Fujiwara no Mokou</option><option value="4">Kaguya Houraisan</option></select></label>
+          <span class="world-role"></span><p class="world-quote"></p></div>
+        </div>
+        <p class="world-feedback" role="status"></p>
+        <details class="world-journal"><summary>Workshop journal</summary><p class="world-finds"></p><ol></ol><p>Touhou Project fan work, with guests from 东方年代记. Portraits and workshop events created for this page.</p></details>
+      </div>
+    </div>
+  </div>
+  <div class="lab-journey" hidden>
   <div class="lab-map" role="group" tabindex="-1" aria-label="Pixel laboratory. Use the arrow keys to walk and Space to use a station." aria-describedby="lab-status">
     <picture class="lab-demo">
       <source media="(prefers-reduced-motion: reduce)" srcset="assets/lab-rest.webp">
@@ -15,5 +42,6 @@
     <p id="lab-status" role="status" aria-live="polite"></p>
     <button class="lab-enter" type="button" title="Click a station, or walk with the arrow keys and press Space to interact">Enter lab</button>
     <button class="lab-play" type="button">Stop demo</button>
+  </div>
   </div>
 </section>

@@ -1,6 +1,6 @@
 import { WIDTH, HEIGHT, createScene, advance, visit, interact, walkTo, sprites } from './workshop-scene.js';
 
-const lab = document.querySelector('#workshop');
+const lab = document.querySelector('#workshop .lab-journey');
 const map = lab.querySelector('.lab-map');
 const demo = lab.querySelector('.lab-demo');
 const still = demo.querySelector('source');
@@ -18,6 +18,7 @@ const directions = {
   ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0],
   ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1]
 };
+let reportedSamples = 0;
 let scene, tick = 0, last = 0, onScreen = true, demoOverride = null;
 function syncDemo() {
   const paused = demoOverride ?? (reduced.matches || document.documentElement.hasAttribute('data-paused'));
@@ -40,6 +41,10 @@ function paint() {
   }
   if (status.textContent !== scene.notice) status.textContent = scene.notice;
   stations.dataset.next = String(scene.progress % 3);
+  if (scene.samples > reportedSamples) {
+    reportedSamples = scene.samples;
+    lab.dispatchEvent(new Event('lab-sample-filed', {bubbles:true}));
+  }
 }
 function stop() {
   cancelAnimationFrame(tick); tick = 0; last = 0; held.clear();
@@ -66,7 +71,7 @@ function settle() {
 }
 function start() {
   if (!scene) {
-    scene = createScene();
+    scene = createScene(); reportedSamples = 0;
     demo.hidden = true; canvas.hidden = false;
     enter.textContent = 'Leave lab'; play.hidden = true;
     paint(); resume();
@@ -78,7 +83,7 @@ function leave() {
   canvas.hidden = true; demo.hidden = false;
   enter.textContent = 'Enter lab'; play.hidden = false;
   status.textContent = ''; delete stations.dataset.next;
-  enter.focus({preventScroll:true});
+  lab.dispatchEvent(new Event('lab-journey-ended', {bubbles:true}));
 }
 play.addEventListener('click', () => { demoOverride = play.dataset.paused !== 'true'; syncDemo(); });
 enter.addEventListener('click', () => scene ? leave() : start());
@@ -128,6 +133,8 @@ document.querySelector('.motion-toggle').addEventListener('click', () => { demoO
 syncDemo();
 enter.hidden = true; controls.hidden = false;
 if (ctx) {
-  atlas.onload = () => { enter.hidden = false; stations.hidden = false; };
+  atlas.onload = () => { enter.hidden = false; stations.hidden = false; lab.dispatchEvent(new Event('lab-journey-ready')); };
   atlas.src = new URL('./assets/lab-actors.png', import.meta.url).href;
 }
+
+lab.addEventListener('lab-journey-open', () => { if (atlas.naturalWidth && ctx) start(); });

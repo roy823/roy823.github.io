@@ -205,6 +205,48 @@ dialog::backdrop { background: #0c0b14da; }
 .lab-controls button { min-height: 34px; white-space: nowrap; padding: 4px; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 .lab-controls .lab-enter { color: var(--gold); }
 
+/* The workbench opens like a compact RPG dialogue window below the map. */
+.world-map { cursor:pointer; }
+.world-bar, #world-desk { font: 12px/1.5 var(--mono); }
+.world-bar { display:flex; gap: 4px 14px; align-items:center; flex-wrap:wrap; min-height:35px; border-bottom:1px solid var(--line); }
+.world-title { margin-right:auto; font: 17px var(--serif); color:var(--fg); }
+.world-title i { margin-left:3px; font: 11px var(--serif); color:var(--gold); }
+.world-bar button, .world-tools button, .world-bays button { padding:6px 1px; color:var(--link); text-underline-offset:3px; }
+.world-bar button:hover, .world-tools button:hover { text-decoration:underline; }
+#world-desk { border:1px solid var(--line); border-top:0; padding:12px 14px 7px; background:var(--panel); color:var(--body); }
+.world-bays, .world-instrument, .world-tools { display:flex; align-items:center; flex-wrap:wrap; gap:4px 14px; }
+.world-bays button { color:var(--sub); border-bottom:1px solid transparent; }
+.world-bays button[aria-pressed=true] { color:var(--gold); border-color:currentColor; }
+.world-weather, .world-phase { margin-left:auto; color:var(--sub); font-size:11px; }
+.world-instrument { margin-top:8px; }
+.world-device { font:21px/1.25 var(--serif); }
+.world-meter { margin-block:7px 3px; height:3px; background:var(--line); }
+.world-meter i { display:block; height:100%; background:var(--teal); }
+.world-help { font-weight:600; }
+.world-tools .world-remove { color:var(--sub); }
+.world-tools button:disabled { opacity:.5; cursor:default; }
+.world-inventory { color:var(--sub); font-size:11px; }
+.world-conversation { display:grid; grid-template-columns:98px 1fr; align-items:center; gap:12px; margin-top:10px; padding-top:9px; border-top:1px solid var(--line); }
+.world-portrait { width:100%; aspect-ratio:1; padding:0; border-bottom:1px solid var(--gold); background:linear-gradient(145deg,transparent,var(--line)); }
+.world-portrait span { display:block; height:100%; background:url('assets/world-portraits.webp') var(--cast-x) var(--cast-y)/500% 300% no-repeat; }
+.world-crew-label { display:flex; gap:6px; align-items:center; flex-wrap:wrap; color:var(--sub); font-size:11px; }
+.world-cast { max-width:100%; min-height:27px; font:600 13px var(--sans); color:var(--fg); background:var(--panel); border:1px solid var(--line); border-radius:0; }
+.world-role { margin:3px 0 4px; display:block; font-size:10px; color:var(--gold); }
+.world-quote { font:16px/1.35 var(--serif); }
+.world-feedback:not(:empty) { margin-top:8px; color:var(--teal); }
+.world-journal { border-top:1px solid var(--line); margin-top:9px; }
+.world-journal summary { padding:7px 0; color:var(--sub); }
+.world-journal ol { padding-left:19px; margin:0; }
+.world-journal li { padding-bottom:5px; }
+.world-journal .world-finds:not(:empty) { color:var(--teal); margin-bottom:8px; }
+.world-journal .world-finds:empty { display:none; }
+.world-journal p { margin-top:6px; font-size:10px; color:var(--sub); }
+@media(max-width:440px) {
+ .world-bar { gap:3px 9px; }
+ #world-desk { padding-inline:9px; }
+ .world-conversation { grid-template-columns:76px 1fr; gap:8px; }
+ .world-title { font-size:15px; }
+}
 @media (max-width: 1100px) {
   :root { --plate-width: 285px; --plate-height: 200px; --plate-gap: 35px; }
   .hero { grid-template-columns: minmax(0,250px) minmax(0,1fr); }
