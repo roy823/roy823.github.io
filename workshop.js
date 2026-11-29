@@ -1,4 +1,4 @@
-import { WIDTH, HEIGHT, createScene, advance, visit, interact, walkTo, sprites } from './workshop-scene.js';
+import { WIDTH, HEIGHT, createScene, advance, visit, interact, walkTo, sprites } from './workshop-scene.js?v=engawa1';
 
 const lab = document.querySelector('#workshop .lab-journey');
 const map = lab.querySelector('.lab-map');

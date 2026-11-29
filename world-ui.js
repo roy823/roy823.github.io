@@ -1,5 +1,5 @@
-import {cast, machines, keepsakes, benches, phases, mapWidth, cartCapacity, aidLabel, newWorld, validWorld, restoreFreight, stepWorld, weatherName, intervene, fileSample, catchUp, freightStatus, waitingSamples, sendCart} from './workshop-world.js?v=veranda1';
-import {drawWorld} from './world-paint.js?v=veranda1';
+import {cast, machines, keepsakes, benches, phases, mapWidth, cartCapacity, aidLabel, newWorld, validWorld, restoreFreight, stepWorld, weatherName, intervene, fileSample, catchUp, freightStatus, waitingSamples, sendCart} from './workshop-world.js?v=engawa1';
+import {drawWorld} from './world-paint.js?v=engawa1';
 
 const root=document.querySelector('#workshop');
 const view=root.querySelector('.world-view'), journey=root.querySelector('.lab-journey');
@@ -138,13 +138,14 @@ map.addEventListener('click',e=>{
   if(!ready)return;
   const rect=map.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width*mapWidth,y=(e.clientY-rect.top)/rect.height*120;
   showDesk(true);
+  const near=world.people.map((p,i)=>({i,d:Math.hypot(x-p.x,y-(p.y-19))})).sort((a,b)=>a.d-b.d)[0];
+  if(near.d<12){choose(near.i);renderText();return;}
   if(x>=360){
     setText(feedback,freightStatus(world.freight)+'. Full carts leave automatically.');
     if(!dispatch.hidden)dispatch.focus({preventScroll:true});
     return;
   }
-  const near=world.people.map((p,i)=>({i,d:Math.hypot(x-p.x,y-(p.y-19))})).sort((a,b)=>a.d-b.d)[0];
-  if(near.d<12){choose(near.i);renderText();}else chooseBench(x < (benches[0]+benches[1])/2?0:1);
+  chooseBench(x < (benches[0]+benches[1])/2?0:1);
 });
 quest.addEventListener('click',()=>{
   suspend();view.hidden=true;journey.hidden=false;

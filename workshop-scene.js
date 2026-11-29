@@ -1,5 +1,6 @@
-// Pixel coordinates refer to the feet of each actor on the 360 × 120 map.
-export const WIDTH = 360, HEIGHT = 120;
+// Both modes use the same full-width walking plane. Stations stay in the original interior.
+import {mapWidth} from './workshop-world.js?v=engawa1';
+export const WIDTH = mapWidth, HEIGHT = 120;
 export const stations = [{ x: 66, y: 83 }, { x: 173, y: 83 }, { x: 292, y: 83 }];
 const durations = [0.64, 1.52, 0.82];
 export const hints = [
@@ -16,7 +17,7 @@ export function createScene() {
 export function walkTo(s, x, y) {
   if (s.task) return;
   s.destination = null;
-  s.route = [{ x: limit(x, 14, 346), y: limit(y, 81, 114) }];
+  s.route = [{ x: limit(x, 14, WIDTH-14), y: limit(y, 81, 114) }];
 }
 export function visit(s, index) {
   if (s.task) return;
@@ -42,7 +43,7 @@ function arrive(s) {
   s.notice = ['Picking up a fragment…', 'Fitting the bonds…', 'Filing the crystal…'][index];
 }
 function move(s, dx, dy) {
-  s.x = limit(s.x + dx, 14, 346);
+  s.x = limit(s.x + dx, 14, WIDTH-14);
   s.y = limit(s.y + dy, 81, 114);
   s.distance += Math.hypot(dx, dy);
   s.moving = true;

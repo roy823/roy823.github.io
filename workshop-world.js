@@ -155,7 +155,9 @@ function assign(w,i) {
   if(a.job==='idle'){a.gx=clamp(cast[i].home+random(w)*34-17,18,342);a.gy=84+random(w)*27;}
   else if(a.job==='fetch'){
     const atDock=w.freight.trips>0 && (a.x>215 || (i===0 && random(w)<.25));
-    a.gx=atDock?365+random(w)*9:31+random(w)*32;a.gy=82+random(w)*14;
+    // Approach the near-left corner of the sample tray from the open aisle.
+    a.gx=atDock?359+random(w)*3:31+random(w)*32;
+    a.gy=atDock?100+random(w)*3:82+random(w)*14;
   }
   else {a.gx=benches[a.target]+[-33,22,-21,35,3][i]+random(w)*5-2.5;a.gy=[108,96,85,107,111][i]+random(w)*3;}
   a.dwell=(a.job==='operate'?2.2:1.1)+random(w)*1.7;
@@ -198,7 +200,8 @@ export function stepWorld(w,dt) {
         a.stride=true; a.pose=a.job==='deliver'?3:[0,1,2,1][Math.floor(a.distance/4)%4];return;
       }
       a.x=a.gx;a.y=a.gy;a.arrive=true;
-      if(a.target>=0)a.dir=a.x<benches[a.target]?1:-1;
+      if(a.job==='fetch' && a.x>=350)a.dir=1;
+      else if(a.target>=0)a.dir=a.x<benches[a.target]?1:-1;
     }
     a.stride=false;
     const b=w.bays[a.target];
