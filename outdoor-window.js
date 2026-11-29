@@ -4,6 +4,7 @@ import {prepareVista,outdoorPainter} from './outdoor-art.js';
 const root=document.querySelector('#workshop'),panel=root.querySelector('.outdoor-details');
 const select=panel.querySelector('select'),name=panel.querySelector('.outdoor-place'),caption=panel.querySelector('.outdoor-sky');
 const source=panel.querySelector('.outdoor-source'),information=panel.querySelector('.outdoor-info');
+const credits=source.closest('p');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const prefix='cx-window-v1:', minute=60000;
 function read(key){try{return JSON.parse(localStorage.getItem(prefix+key));}catch{return null;}}
@@ -16,8 +17,9 @@ function zoneRegion(){
 }
 const savedMode=read('choice');
 select.add(new Option('Automatic · visitor region','auto'));
+select.add(new Option('Original · Eientei moonlit bamboo','original'));
 for(const s of stations)select.add(new Option(s.name,s.region));
-select.value=stationFor(savedMode)?savedMode:'auto';
+select.value=(savedMode==='original'||stationFor(savedMode))?savedMode:'auto';
 let mode=select.value, geo=read('region'), geoBusy=false, geoRetry=0;
 const validRegion=()=>geo&&stationFor(geo.region)&&Date.now()-geo.checked>=0&&Date.now()-geo.checked<86400000;
 const guess=zoneRegion();
@@ -62,13 +64,23 @@ function atlasFor(s){
 }
 const maps=Array.from(root.querySelectorAll('.lab-map'),map=>{
   const c=document.createElement('canvas');c.className='outdoor-layer';c.setAttribute('aria-hidden','true');
+  c.hidden=true;
   map.append(c);
-  return {map,paint:outdoorPainter(c)};
+  return {map,layer:c,paint:outdoorPainter(c)};
 });
 let visible=false,timer=0,lastKey='',vista=null,animationTime=0,lastFrame=0;
 function tick(){
   clearTimeout(timer);timer=0;
   if(!visible||document.hidden){lastFrame=0;return;}
+  const original=mode==='original';
+  information.hidden=credits.hidden=original;
+  panel.hidden=false;
+  if(original){
+    text(name,'Eientei · moonlit bamboo');
+    text(caption,'Original artwork');
+    lastFrame=0;
+    return;
+  }
   if(mode==='auto')resolveRegion();
   const s=chosen(),now=Date.now(),sky=skyAt(s,now),entry=cached(s.region);
   const report=usable(entry?.report,now)?entry.report:null;
@@ -91,7 +103,6 @@ function tick(){
     source.href=report.source==='Open-Meteo'?'https://open-meteo.com/':'https://www.met.no/en';
     text(source,report.source);
   }
-  panel.hidden=false;
   const still=reduced.matches||document.documentElement.hasAttribute('data-paused')||root.hasAttribute('data-world-still');
   const moving=vista&&report&&(report.cloud>10||report.code>=45);
   const perf=performance.now();
@@ -99,12 +110,21 @@ function tick(){
   lastFrame=still?0:perf;
   if(vista&&lastKey===key){
     const active=maps.find(m=>m.map.getClientRects().length);
-    active?.paint(vista,sky,report,now,animationTime);
+    if(active){
+      active.paint(vista,sky,report,now,animationTime);
+      active.layer.hidden=false;
+    }
   }
   timer=setTimeout(tick,!still&&moving?140:Math.min(60000-now%minute+30,60000));
 }
 function wake(){clearTimeout(timer);if(visible&&!document.hidden)timer=setTimeout(tick,0);}
-select.addEventListener('change',()=>{mode=select.value;save('choice',mode);lastKey='';wake();});
+select.addEventListener('change',()=>{
+  mode=select.value;
+  save('choice',mode);
+  for(const {layer} of maps)layer.hidden=true;
+  lastKey='';
+  wake();
+});
 document.addEventListener('visibilitychange',()=>{lastFrame=0;document.hidden?clearTimeout(timer):wake();});
 window.addEventListener('online',()=>{geoRetry=0;retries.clear();wake();});
 window.addEventListener('pageshow',wake);
