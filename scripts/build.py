@@ -4,6 +4,7 @@ import json
 from html import escape
 from pathlib import Path
 from string import Template
+from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 profile = json.loads((ROOT / 'data/profile.json').read_text())
@@ -72,7 +73,13 @@ schema = {'@context':'https://schema.org','@type':'Person','name':profile['name'
           'affiliation':{'@type':'CollegeOrUniversity','name':'Tsinghua University'}}
 honors = '\n'.join(f'<li><time>{escape(date)}</time><div><strong>{escape(award)}</strong><span>{escape(org)}</span></div></li>'
                    for date, award, org in profile['honors'])
+# Both the margin tile and the animated band use the same molecular geometry.
+svg_namespace = 'http://www.w3.org/2000/svg'
+ET.register_namespace('', svg_namespace)
+specimens = ET.parse(ROOT / 'assets/research-field.svg').find(f'{{{svg_namespace}}}defs')
+li_path = specimens.find(".//*[@id='ltp-hop']").attrib['d']
 page = Template((ROOT / 'scripts/home.html').read_text()).substitute(
+    specimen_defs=ET.tostring(specimens, encoding='unicode'), li_path=li_path,
     workshop=(ROOT / 'scripts/workshop.html').read_text().strip(),
     schema=json.dumps(schema, ensure_ascii=False), email=escape(profile['email']),
     scholar=escape(profile['scholar']), github=escape(profile['github']),

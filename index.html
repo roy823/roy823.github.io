@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://roy823.github.io/assets/chengrui-outdoors.webp"><meta property="og:image:alt" content="Chengrui Xu outdoors in the mountains">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>try{if(localStorage.getItem('cx-palette')==='day')document.documentElement.dataset.theme='day'}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=skies1"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Chengrui Xu", "alternateName": "许呈睿", "url": "https://roy823.github.io/", "email": "xucr23@mails.tsinghua.edu.cn", "sameAs": ["https://github.com/roy823", "https://scholar.google.com/citations?hl=en&user=-WGT43cAAAAJ"], "affiliation": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"}}</script><script src="main.js?v=lab2" defer></script><script type="module" src="workshop.js?v=engawa1"></script><script type="module" src="world-ui.js?v=skies1"></script><script type="module" src="outdoor-window.js?v=moonlit1"></script>
+  <link rel="stylesheet" href="styles.css?v=specimens2"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Chengrui Xu", "alternateName": "许呈睿", "url": "https://roy823.github.io/", "email": "xucr23@mails.tsinghua.edu.cn", "sameAs": ["https://github.com/roy823", "https://scholar.google.com/citations?hl=en&user=-WGT43cAAAAJ"], "affiliation": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"}}</script><script src="main.js?v=lab2" defer></script><script type="module" src="workshop.js?v=engawa1"></script><script type="module" src="world-ui.js?v=skies1"></script><script type="module" src="outdoor-window.js?v=moonlit1"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -94,13 +94,86 @@
       <div class="work-links"><a href="https://github.com/roy823/Final_Project">Code</a> <a href="assets/chemgym-policy.pdf">Figure PDF</a> <a href="assets/chemgym-policy.tex">TikZ source</a></div></div></article>
   <p class="software-note"><a href="https://github.com/coleygroup/FRIGID/issues/1">Open-source note · FRIGID</a> — an aromatic-atom counting issue I isolated in the SMILES/SAFE conversion, with a proposed fix and regression tests.</p>
 </section>
-<div class="specimen-band" aria-hidden="true">
-  <svg viewBox="0 0 1080 140" preserveAspectRatio="xMidYMid meet" focusable="false">
-  <defs><g id="ring"><path d="M-23 0 -12 -20 12 -20 23 0 12 20 -12 20Z M-16 0 -8 -14 M8 -14 16 0 M9 14H-9"/></g>
-  <g id="cell"><path d="M0 0 42 -20 80 0 38 21Z M0 0 V42 L38 63 80 42 V0 M38 21 V63 M42 -20 V22 L80 42 M42 22 0 42"/></g></defs>
-  <g class="carbon-art" transform="translate(60 70)"><g class="molecular-drift"><use href="#ring"/><use href="#ring" x="108"/><use href="#ring" x="216"/><path d="M23 0H85 M37 -3H51 M37 3H51 M58 -3H72 M58 3H72 M131 0H193 M145 -3H159 M145 3H159 M166 -3H180 M166 3H180 M-47 0H-23 M239 0H267"/><circle cx="54" cy="0" r="2"/><circle cx="162" cy="0" r="2"/></g></g>
-  <g transform="translate(396 32)" class="lattice-art"><use href="#cell"/><use href="#cell" x="80"/><use href="#cell" x="38" y="63"/><use href="#cell" x="42" y="-20"/><path d="M6 40 43 22 83 41 122 21" class="ion-path"/><circle class="ion" r="4.8" cx="0" cy="0"/></g>
-  <g transform="translate(694 5)" class="flow-art"><path d="M0 36H42Q60 36 60 54V64 M0 64H64 M0 92H42Q60 92 60 74V64"/><path id="coil" d="M60 64H98Q110 64 110 52V28Q110 13 124 13Q138 13 138 28V101Q138 116 152 116Q166 116 166 101V28Q166 13 180 13Q194 13 194 28V101Q194 116 208 116Q222 116 222 101V28Q222 13 236 13Q250 13 250 28V51Q250 64 264 64H330"/><use href="#coil" class="flow-trace"/></g>
+<div class="specimen-band" id="specimens" aria-hidden="true">
+  <svg viewBox="0 0 750 145" focusable="false">
+    <defs xmlns="http://www.w3.org/2000/svg">
+    
+    <path id="hs-ring" d="M9 0 4.5 7.794h-9L-9 0l4.5-7.794h9Z M6.2 0 3.3 5 M-3.3 5 -6.2 0 M-2.9-5.5h5.8" />
+    <path id="hs-bridge" d="M9 0H51 M17.6-2.2h8m-8 4.4h8 M34.4-2.2h8m-8 4.4h8" />
+    <path id="hs-ethynyl" d="M9 0H25.6 M17.6-2.2h8m-8 4.4h8" />
+    <g id="hs-network" stroke-width="1.2">
+      <use href="#hs-ring" transform="translate(60 0) rotate(0)" />
+      <use href="#hs-bridge" transform="translate(60 0) rotate(120)" />
+      <use href="#hs-bridge" transform="translate(60 0) rotate(0)" />
+      <use href="#hs-ring" transform="translate(120 0) rotate(0)" />
+      <use href="#hs-ethynyl" transform="translate(120 0) rotate(300)" />
+      <use href="#hs-ethynyl" transform="translate(120 0) rotate(60)" />
+      <use href="#hs-ring" transform="translate(30 51.96) rotate(0)" />
+      <use href="#hs-bridge" transform="translate(30 51.96) rotate(180)" />
+      <use href="#hs-ethynyl" transform="translate(30 51.96) rotate(60)" />
+      <use href="#hs-ring" transform="translate(-30 51.96) rotate(0)" />
+      <use href="#hs-bridge" transform="translate(-30 51.96) rotate(240)" />
+      <use href="#hs-ethynyl" transform="translate(-30 51.96) rotate(120)" />
+      <use href="#hs-ring" transform="translate(-60 0) rotate(0)" />
+      <use href="#hs-bridge" transform="translate(-60 0) rotate(300)" />
+      <use href="#hs-bridge" transform="translate(-60 0) rotate(180)" />
+      <use href="#hs-ring" transform="translate(-120 0) rotate(0)" />
+      <use href="#hs-ethynyl" transform="translate(-120 0) rotate(120)" />
+      <use href="#hs-ethynyl" transform="translate(-120 0) rotate(240)" />
+      <use href="#hs-ring" transform="translate(-30 -51.96) rotate(0)" />
+      <use href="#hs-bridge" transform="translate(-30 -51.96) rotate(0)" />
+      <use href="#hs-ethynyl" transform="translate(-30 -51.96) rotate(240)" />
+      <use href="#hs-ring" transform="translate(30 -51.96) rotate(0)" />
+      <use href="#hs-bridge" transform="translate(30 -51.96) rotate(60)" />
+      <use href="#hs-ethynyl" transform="translate(30 -51.96) rotate(300)" />
+    </g>
+    
+    <g id="ltp-framework" stroke-linejoin="round">
+      <path fill="var(--ti-o, #85bcb9)" fill-opacity=".16" stroke="var(--ti-o, #85bcb9)" stroke-width=".65" d="M46.82 -2.01 60.12 -19.83 47.73 -28.86 39.59 -34.8 25.04 -17.89 36.28 -9.69 46.82 -2.01Z" />
+      <path fill="var(--ti-o, #85bcb9)" fill-opacity=".16" stroke="var(--ti-o, #85bcb9)" stroke-width=".65" d="M10.88 2.01 -2.41 19.83 18.11 34.8 32.66 17.89 10.88 2.01Z" />
+      <path fill="var(--p-o, #b2a0c9)" fill-opacity=".16" stroke="var(--p-o, #b2a0c9)" stroke-width=".65" d="M32.66 17.89 56.42 20.69 46.82 -2.01 32.66 17.89Z" />
+      <path fill="var(--p-o, #b2a0c9)" fill-opacity=".16" stroke="var(--p-o, #b2a0c9)" stroke-width=".65" d="M25.04 -17.89 1.28 -20.69 10.88 2.01 25.04 -17.89Z" />
+      <path fill="var(--p-o, #b2a0c9)" fill-opacity=".16" stroke="var(--p-o, #b2a0c9)" stroke-width=".65" d="M33.27 -23.71 57.03 -20.91 47.42 -43.61 33.27 -23.71Z" />
+      <path fill="var(--p-o, #b2a0c9)" fill-opacity=".16" stroke="var(--p-o, #b2a0c9)" stroke-width=".65" d="M24.44 23.71 0.68 20.91 10.28 43.61 24.44 23.71Z" />
+      <path fill="var(--ti-o, #85bcb9)" fill-opacity=".16" stroke="var(--ti-o, #85bcb9)" stroke-width=".65" d="M70.32 -38.73 57.03 -20.91 77.55 -5.94 92.1 -22.85 70.32 -38.73Z" />
+      <path fill="var(--ti-o, #85bcb9)" fill-opacity=".16" stroke="var(--ti-o, #85bcb9)" stroke-width=".65" d="M11.49 -39.59 -1.81 -21.77 10.58 -12.74 18.72 -6.8 33.27 -23.71 22.03 -31.91 11.49 -39.59Z" />
+      <path fill="var(--ti-o, #85bcb9)" fill-opacity=".16" stroke="var(--ti-o, #85bcb9)" stroke-width=".65" d="M24.44 23.71 46.22 39.59 59.52 21.77 38.99 6.8 24.44 23.71Z" />
+      <path fill="var(--ti-o, #85bcb9)" fill-opacity=".16" stroke="var(--ti-o, #85bcb9)" stroke-width=".65" d="M-12.62 38.73 0.68 20.91 -11.71 11.87 -19.85 5.94 -34.4 22.85 -23.16 31.04 -12.62 38.73Z" />
+      <path fill="var(--p-o, #b2a0c9)" fill-opacity=".16" stroke="var(--p-o, #b2a0c9)" stroke-width=".65" d="M83.27 24.57 59.52 21.77 69.12 44.47 83.27 24.57Z" />
+      <path fill="var(--p-o, #b2a0c9)" fill-opacity=".16" stroke="var(--p-o, #b2a0c9)" stroke-width=".65" d="M-25.57 -24.58 -1.81 -21.77 -11.42 -44.47 -25.57 -24.58Z" />
+      <path fill="var(--p-o, #b2a0c9)" fill-opacity=".16" stroke="var(--p-o, #b2a0c9)" stroke-width=".65" d="M36.28 -9.7 18.72 -6.8 21.43 9.69 38.99 6.8 36.28 -9.7Z" />
+      <path fill="var(--p-o, #b2a0c9)" fill-opacity=".16" stroke="var(--p-o, #b2a0c9)" stroke-width=".65" d="M83.88 -17.03 60.12 -19.83 69.72 2.87 83.88 -17.03Z" />
+      <path fill="var(--p-o, #b2a0c9)" fill-opacity=".16" stroke="var(--p-o, #b2a0c9)" stroke-width=".65" d="M-26.17 17.02 -2.41 19.83 -12.02 -2.87 -26.17 17.02Z" />
+      <path stroke="var(--ti-o, #85bcb9)" stroke-width=".42" opacity=".65" d="M41.81 -17.77 25.04 -17.89 M41.81 -17.77 36.28 -9.69 M41.81 -17.77 46.82 -2.01 M41.81 -17.77 47.73 -28.86 M41.81 -17.77 60.12 -19.83 M41.81 -17.77 39.59 -34.8 M15.89 17.77 32.66 17.89 M15.89 17.77 21.42 9.69 M15.89 17.77 10.88 2.01 M15.89 17.77 9.97 28.86 M15.89 17.77 18.11 34.8 M15.89 17.77 -2.41 19.83 M75.33 -22.97 92.1 -22.85 M75.33 -22.97 80.86 -31.04 M75.33 -22.97 70.32 -38.73 M75.33 -22.97 77.55 -5.94 M75.33 -22.97 57.03 -20.91 M75.33 -22.97 69.41 -11.88 M16.5 -23.83 33.27 -23.71 M16.5 -23.83 22.03 -31.91 M16.5 -23.83 11.49 -39.59 M16.5 -23.83 -1.81 -21.77 M16.5 -23.83 18.72 -6.8 M16.5 -23.83 10.58 -12.74 M41.21 23.83 35.68 31.91 M41.21 23.83 46.22 39.59 M41.21 23.83 24.44 23.71 M41.21 23.83 38.99 6.8 M41.21 23.83 47.13 12.74 M41.21 23.83 59.52 21.77 M-17.63 22.97 -23.16 31.04 M-17.63 22.97 -12.62 38.73 M-17.63 22.97 -34.4 22.85 M-17.63 22.97 0.68 20.91 M-17.63 22.97 -11.71 11.87 M-17.63 22.97 -19.85 5.94" />
+      <path stroke="var(--p-o, #b2a0c9)" stroke-width=".42" opacity=".65" d="M45.76 12.33 47.13 12.74 M45.76 12.33 56.42 20.69 M45.76 12.33 46.82 -2.01 M45.76 12.33 32.66 17.89 M11.95 -12.33 10.58 -12.74 M11.95 -12.33 1.28 -20.69 M11.95 -12.33 10.88 2.01 M11.95 -12.33 25.04 -17.89 M46.36 -29.27 57.03 -20.91 M46.36 -29.27 47.73 -28.86 M46.36 -29.27 47.42 -43.61 M46.36 -29.27 33.27 -23.71 M11.34 29.27 9.97 28.86 M11.34 29.27 0.68 20.91 M11.34 29.27 24.44 23.71 M11.34 29.27 10.28 43.61 M70.18 30.14 59.52 21.77 M70.18 30.14 68.81 29.72 M70.18 30.14 83.27 24.57 M70.18 30.14 69.12 44.47 M-12.48 -30.14 -11.1 -29.73 M-12.48 -30.14 -1.81 -21.77 M-12.48 -30.14 -11.42 -44.47 M-12.48 -30.14 -25.57 -24.58 M28.85 0 38.99 6.8 M28.85 0 18.72 -6.8 M28.85 0 21.43 9.69 M28.85 0 36.28 -9.7 M70.78 -11.47 69.41 -11.88 M70.78 -11.47 60.12 -19.83 M70.78 -11.47 69.72 2.87 M70.78 -11.47 83.88 -17.03 M-13.08 11.46 -2.41 19.83 M-13.08 11.46 -11.71 11.87 M-13.08 11.46 -12.02 -2.87 M-13.08 11.46 -26.17 17.02" />
+    </g>
+    <path id="ltp-hop" d="M0 0 6.75 2.67 9.29 3.67 11.07 4.09 12.9 4.24 14.76 4.16 17.57 3.76 22.33 2.89 24.19 2.32 26.33 1.35 28.85 0 31.73 -1.53 33.52 -2.32 35.38 -2.9 38.24 -3.44 42.95 -4.16 44.81 -4.25 46.64 -4.09 48.42 -3.67 50.54 -2.85 55.59 -0.78 57.71 0" />
+    <g id="ltp-view">
+      <use href="#ltp-framework" />
+      <use href="#ltp-hop" stroke-width="1.45" />
+      <g stroke-width=".95"><circle r="2.9" /><circle cx="57.71" r="2.9" /></g>
+    </g>
+    
+    <path id="flow-channel" d="M40 0H62Q70 0 70-8V-29a9 9 0 0 1 18 0v58a9 9 0 0 0 18 0v-58a9 9 0 0 1 18 0v58a9 9 0 0 0 18 0v-58a9 9 0 0 1 18 0v21q0 8 8 8h25" />
+    <g id="flow-reactor" stroke-width="1.65">
+      <path d="M0-20h12q8 0 15 9L40 0 M0 0h40 M0 20h12q8 0 15-9L40 0" />
+      <use href="#flow-channel" />
+    </g>
+  </defs>
+  
+    <g class="carbon-art" transform="translate(126 72.5) scale(.88)">
+      <title>Ideal HsGDY fragment with 1,3,5-linked aromatic rings and butadiyne bridges</title>
+      <g class="molecular-drift"><use href="#hs-network"/></g>
+    </g>
+    <g class="lattice-art" transform="translate(332 72) scale(1.47)">
+      <title>GeoSaddle · Li vacancy hop between M1 sites in LiTi₂(PO₄)₃</title>
+      <use href="#ltp-view"/>
+      <circle class="ion" r="1.95" style="--li-route:path('M0 0 6.75 2.67 9.29 3.67 11.07 4.09 12.9 4.24 14.76 4.16 17.57 3.76 22.33 2.89 24.19 2.32 26.33 1.35 28.85 0 31.73 -1.53 33.52 -2.32 35.38 -2.9 38.24 -3.44 42.95 -4.16 44.81 -4.25 46.64 -4.09 48.42 -3.67 50.54 -2.85 55.59 -0.78 57.71 0')"/>
+    </g>
+    <g class="flow-art" transform="translate(530 72) scale(1.06)">
+      <title>Three feeds into a segmented-flow reactor</title>
+      <use href="#flow-reactor"/><use href="#flow-channel" class="flow-trace"/>
+    </g>
   </svg>
 </div>
 <section class="major wrap" id="background" aria-labelledby="background-title"><header class="section-head"><h2 id="background-title">Education &amp; research experience</h2></header>

@@ -121,18 +121,17 @@ details p { color: var(--body); font: 14px/1.75 var(--sans); margin-top: 10px; }
 }
 .software-note { font-size: 14px; color: var(--sub); padding-block: 5px 12px; }
 .lower-page { position: relative; isolation: isolate; overflow: clip; background: linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--panel) 52%,var(--bg)) 75%,var(--bg) 100%); }
-.lower-page::before { content: ''; pointer-events: none; position: absolute; z-index: -1; inset: -42px 0; background: url('assets/research-field.svg') 50% 0 / 440px auto repeat; opacity: .34; mask-image: linear-gradient(to right,#000 0%,transparent 15%,transparent 85%,#000 100%); animation: drift-field 28s ease-in-out infinite alternate; }
+.lower-page::before { content: ''; pointer-events: none; position: absolute; z-index: -1; inset: -42px 0; background: url('assets/research-field.svg?v=specimens2') 50% 0 / 440px auto repeat; opacity: .34; mask-image: linear-gradient(to right,#000 0%,transparent 15%,transparent 85%,#000 100%); animation: drift-field 28s ease-in-out infinite alternate; }
 @keyframes drift-field { to { transform: translateY(34px); } }
 .specimen-band { display: grid; place-items: center; max-width: var(--page-width); margin: 4px auto 0; padding: 3px 4%; overflow: hidden; }
-.specimen-band svg { display: block; width: 100%; max-height: 88px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
-.carbon-art { color: var(--link); opacity: .57; }
-.lattice-art { color: var(--teal); opacity: .68; }
+.specimen-band svg { display: block; width: 100%; max-height: 109px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
+.carbon-art { color: var(--link); opacity: .74; }
+.lattice-art { color: var(--teal); --ti-o: var(--teal); --p-o: var(--link); opacity: .78; }
 .flow-art { color: var(--gold); opacity: .63; }
 .molecular-drift { animation: carbon-drift 9s ease-in-out infinite alternate; }
 @keyframes carbon-drift { to { transform: translateY(5px) rotate(2deg); } }
-.ion-path { stroke-dasharray: 3 4; }
-.ion { fill: var(--teal); animation: ion-relay 7s linear infinite alternate; }
-@keyframes ion-relay { 0%,8% { transform: translate(6px,40px); } 34% { transform: translate(43px,22px); } 67% { transform: translate(83px,41px); } 92%,100% { transform: translate(122px,21px); } }
+.ion { fill: currentColor; stroke: none; offset-path: var(--li-route); offset-anchor: 0 0; offset-rotate: 0deg; animation: ion-hop 6.5s ease-in-out infinite alternate; }
+@keyframes ion-hop { 0%,12% { offset-distance: 0%; } 88%,100% { offset-distance: 100%; } }
 .flow-trace { stroke: var(--fg); stroke-dasharray: 3 60; animation: flow 6s linear infinite; }
 @keyframes flow { to { stroke-dashoffset: -126; } }
 [data-paused] .lower-page::before, [data-paused] .specimen-band * { animation-play-state: paused; }
@@ -311,7 +310,7 @@ dialog::backdrop { background: #0c0b14da; }
   .honors li:nth-child(2) { border-top: 1px solid var(--line); }
   .honors li { gap: 9px; padding-block: 11px; }
   .specimen-band { padding-inline: 0; margin-block: 14px 0; }
-  .specimen-band svg { width: 125%; max-width: none; }
+  .specimen-band svg { width: 100%; }
   .lower-page::before { opacity: .24; mask-image: linear-gradient(to right,#000 0%,transparent 9%,transparent 91%,#000 100%); }
   .foot { display: flex; flex-wrap: wrap; gap: 7px 14px; font-size: 10px; margin-top: 28px; }
   .foot .sign { margin-right: auto; }
@@ -329,7 +328,7 @@ dialog::backdrop { background: #0c0b14da; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .ion { transform: translate(43px,22px); }
+  .ion { offset-distance: 0%; }
 }
 @media print {
   :root, :root[data-theme=night] { color-scheme: light; --fg: #191723; --body: #252332; --sub: #514855; --bg: #fff; --link: #493461; --gold: #5f492e; --teal: #32554d; --line: #ccc; }
