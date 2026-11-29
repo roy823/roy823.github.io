@@ -66,9 +66,9 @@ export function freightStatus(f){
 export const phases = {build:'Assembly', run:'Running', fault:'Needs repair', scrap:'Salvage'};
 const events = [
   ['Bamboo delivery','A handcart from the bamboo forest left spare tubing at the door.'],
-  ['Clear moon','The clouds parted. Kaguya caught two moon seeds in her lens.'],
-  ['Phoenix wind','A warm gust set the lamp swinging and rattled a coupling.'],
-  ['Firefly hour','Fireflies gathered at the window. The instruments ran cool.']
+  ['Moon lens','Kaguya aligned the lens and recovered two moon seeds.'],
+  ['Kiln draft','A draft from the kiln rattled a coupling.'],
+  ['Cooling cycle','The instruments cooled while the keeper sorted the cabinet.']
 ];
 const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
 function random(w) {

@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://roy823.github.io/assets/chengrui-outdoors.webp"><meta property="og:image:alt" content="Chengrui Xu outdoors in the mountains">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>try{if(localStorage.getItem('cx-palette')==='day')document.documentElement.dataset.theme='day'}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=engawa1"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Chengrui Xu", "alternateName": "许呈睿", "url": "https://roy823.github.io/", "email": "xucr23@mails.tsinghua.edu.cn", "sameAs": ["https://github.com/roy823", "https://scholar.google.com/citations?hl=en&user=-WGT43cAAAAJ"], "affiliation": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"}}</script><script src="main.js?v=lab2" defer></script><script type="module" src="workshop.js?v=engawa1"></script><script type="module" src="world-ui.js?v=engawa1"></script>
+  <link rel="stylesheet" href="styles.css?v=skies1"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Chengrui Xu", "alternateName": "许呈睿", "url": "https://roy823.github.io/", "email": "xucr23@mails.tsinghua.edu.cn", "sameAs": ["https://github.com/roy823", "https://scholar.google.com/citations?hl=en&user=-WGT43cAAAAJ"], "affiliation": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"}}</script><script src="main.js?v=lab2" defer></script><script type="module" src="workshop.js?v=engawa1"></script><script type="module" src="world-ui.js?v=skies1"></script><script type="module" src="outdoor-window.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -179,6 +179,12 @@
     <button class="lab-play" type="button">Stop demo</button>
   </div>
   </div>
+  <details class="outdoor-details" hidden>
+    <summary><span class="outdoor-place">Beyond the window</span> <span class="outdoor-sky"></span></summary>
+    <label>Window view <select aria-label="Window view"></select></label>
+    <p class="outdoor-info"></p>
+    <p>Weather rendered from <a class="outdoor-source" href="https://open-meteo.com/" hidden></a><span class="outdoor-no-source">regional forecasts</span> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Automatic view uses the continent returned by <a href="https://country.is/">Country.is</a>.</p>
+  </details>
 </section>
 </footer>
 <dialog class="figure-dialog" aria-labelledby="figure-caption"><div class="dialog-top"><p id="figure-caption"></p><button type="button" class="dialog-close" aria-label="Close figure">×</button></div><img class="dialog-image" alt=""><a class="original-link">Open full-size image ↗</a></dialog>

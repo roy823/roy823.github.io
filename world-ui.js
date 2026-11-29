@@ -1,5 +1,5 @@
-import {cast, machines, keepsakes, benches, phases, mapWidth, cartCapacity, aidLabel, newWorld, validWorld, restoreFreight, stepWorld, weatherName, intervene, fileSample, catchUp, freightStatus, waitingSamples, sendCart} from './workshop-world.js?v=engawa1';
-import {drawWorld} from './world-paint.js?v=engawa1';
+import {cast, machines, keepsakes, benches, phases, mapWidth, cartCapacity, aidLabel, newWorld, validWorld, restoreFreight, stepWorld, weatherName, intervene, fileSample, catchUp, freightStatus, waitingSamples, sendCart} from './workshop-world.js?v=skies1';
+import {drawWorld} from './world-paint.js?v=skies1';
 
 const root=document.querySelector('#workshop');
 const view=root.querySelector('.world-view'), journey=root.querySelector('.lab-journey');
@@ -40,6 +40,7 @@ function save(force=false){
 function paused(){return pausedChoice ?? (reduce.matches || document.documentElement.hasAttribute('data-paused'));}
 function setText(el,value){if(el.textContent!==value)el.textContent=value;}
 function renderText(){
+  root.toggleAttribute('data-world-still',paused());
   setText(pause,paused()?'Play':'Pause');
   shift.hidden=!paused();
   setText(dockStatus,returnNote && world.time<returnUntil?returnNote:freightStatus(world.freight));

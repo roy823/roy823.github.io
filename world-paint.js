@@ -1,4 +1,4 @@
-import { benches, machines, routeTimes } from './workshop-world.js?v=engawa1';
+import { benches, machines, routeTimes } from './workshop-world.js?v=skies1';
 
 export function drawWorld(ctx, world, art, selected=-1) {
   ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);ctx.imageSmoothingEnabled=false;
@@ -31,9 +31,6 @@ export function drawWorld(ctx, world, art, selected=-1) {
         for(let n=0;n<Math.min(8,f.bins[k]);n++)onShelf(k);
       if(f.phase==='loading')f.load.slice(packed).forEach(onShelf);
     }});
-    for(let i=0;i<3;i++){
-      if(Math.sin(t*(.8+i*.07)+i*2)>.35)pixel(376+i*21+Math.sin(t*.52+i)*5,47+Math.sin(t*.7+i*3)*7,1,1,'#d6d992');
-    }
     if(f.phase==='market')return;
     const cx=404+(outbound?eased:inbound?1-eased:0)*66;
     const flip=inbound||unload;
@@ -117,11 +114,6 @@ export function drawWorld(ctx, world, art, selected=-1) {
         for(let j=0;j<3;j++)pixel(x+a.dir*(8+3*Math.cos(t*3+j*2)),y-11+3*Math.sin(t*3+j*2),2,2,'#e4cdfa');
       }else spark(x+a.dir*10,y-8,'#e8c997');
     }
-  }
-  const weatherColors=['#91ab82','#ddd4ff','#f5a476','#eece79'];
-  for(let i=0;i<6;i++){
-    const phase=(i*.17+t*.073)%1, xx=149+((i*23+phase*18)%60);
-    pixel(xx,15+(world.weather===1?Math.sin(t+i)*2+i*2:phase*18),world.weather===0?3:1.5,1.5,weatherColors[world.weather]);
   }
   // Finished curios stay on the cabinet shelf as later instruments come and go.
   if(world.relics&1){
