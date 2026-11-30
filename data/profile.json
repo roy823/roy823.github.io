@@ -123,8 +123,24 @@
       "title": "Nucleate, Grow, Refine, Release: A Chemical-Process Framework for Robust Point Cloud Registration",
       "summary": "I borrowed the idea of nucleation and growth from chemical processes to build candidate poses for rigid registration. On 1,781 3DLoMatch pairs with FPFH features, our refinement and selection procedure raised registration recall by 10.8–13.7 percentage points across six frontends.",
       "contribution": "I proposed the framework and led development of the candidate generation and selection methods.",
-      "url": "https://github.com/roy823/NGR",
-      "linkLabel": "Code & method",
+      "links": [
+        {
+          "label": "Project page",
+          "url": "https://roy823.github.io/NGRR/"
+        },
+        {
+          "label": "Paper PDF",
+          "url": "https://roy823.github.io/NGRR/static/ngrr.pdf"
+        },
+        {
+          "label": "Supplementary PDF",
+          "url": "https://roy823.github.io/NGRR/static/ngrr_supplementary.pdf"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/roy823/NGRR"
+        }
+      ],
       "image": "assets/ngrr-dataflow.webp",
       "width": 2020,
       "height": 1124,
