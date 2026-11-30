@@ -1,5 +1,5 @@
 {
-  "updated": "29 November 2026",
+  "updated": "30 November 2026",
   "name": "Chengrui Xu",
   "chineseName": "许呈睿",
   "email": "xucr23@mails.tsinghua.edu.cn",
@@ -11,14 +11,23 @@
       "area": "Computational materials",
       "title": "GeoSaddle: Geometry-Guided Saddle Networks for Periodic Ion Migration",
       "authors": "Chengrui Xu; Shyue Ping Ong",
-      "status": "Manuscript · submitted to arXiv",
+      "status": "arXiv preprint · 2611.37630",
       "year": "2026",
       "image": "assets/geosaddle-framework.webp",
       "alt": "GeoSaddle framework: geometric channel analysis, local saddle verification, transition networks, and periodic mechanism exploration.",
       "summary": "I use crystal geometry to choose where to search for a saddle point. Following both downhill directions tells me which atomic configurations it connects. Continuing from those configurations reveals intermediate sites and collective ion motion in a periodic crystal.",
       "contribution": "I developed the method and software, ran the benchmarks and DFT analyses, and wrote the manuscript.",
       "detail": "GeoSaddle recovered 92 of 100 LiTraj-100 paths. Across those 92, mean path RMS deviation from DFT was 0.120 Å for GeoSaddle and 0.196 Å for BVSE guesses. In LGPS, three-ion and four-ion relay cycles both remained connected after full-ion DFT refinement.",
-      "links": [],
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2611.37630"
+        },
+        {
+          "label": "Read paper",
+          "url": "https://arxiv.org/html/2611.37630v1"
+        }
+      ],
       "width": 1536,
       "height": 1024,
       "caption": "Building a migration network from crystal geometry and verified transitions."
