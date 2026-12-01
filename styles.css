@@ -86,6 +86,18 @@ nav a { color: var(--sub); text-decoration: none; }
 .portrait { display: block; width: 100%; aspect-ratio: 1.5; height: auto; object-fit: cover; object-position: 29% 53%; box-shadow: 0 0 0 1px #11141b; }
 .field, .status, .date, .equal-note, .profile-links, .work-links, .institution, .foot, figcaption, .honors time { font-family: var(--mono); }
 .field { color: var(--gold); font-size: 11px; line-height: 1.65; letter-spacing: .045em; }
+.bio .link-start { white-space: nowrap; }
+.bio .link-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -.13em;
+  margin-inline-end: .24em;
+  object-fit: contain;
+}
+.bio .emblem-tsinghua { background: #f6edf9; border-radius: 50%; }
+.bio .emblem-nus { filter: drop-shadow(0 0 .6px #fff); }
+.bio .field .link-icon { width: 1.12em; height: 1.12em; vertical-align: -.19em; }
 .bio h1 { font-family: var(--serif); font-size: clamp(36px,3.5vw,46px); line-height: 1.06; font-weight: 400; letter-spacing: -.054em; margin-block: 8px 12px; }
 .bio h1 span { display: inline-block; vertical-align: middle; color: var(--gold); font: 400 clamp(16px,1.4vw,19px)/1.4 'Kaiti SC', KaiTi, STKaiti, serif; letter-spacing: .15em; margin-left: 10px; }
 .bio .lead { color: var(--fg); font: 400 clamp(19px,1.7vw,22px)/1.33 var(--serif); letter-spacing: -.014em; margin-bottom: 13px; }
