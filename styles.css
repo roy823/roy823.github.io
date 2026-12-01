@@ -97,7 +97,6 @@ nav a { color: var(--sub); text-decoration: none; }
 }
 .bio .emblem-tsinghua { background: #f6edf9; border-radius: 50%; }
 .bio .emblem-nus { filter: drop-shadow(0 0 .6px #fff); }
-.bio .field .link-icon { width: 1.12em; height: 1.12em; vertical-align: -.19em; }
 .bio h1 { font-family: var(--serif); font-size: clamp(36px,3.5vw,46px); line-height: 1.06; font-weight: 400; letter-spacing: -.054em; margin-block: 8px 12px; }
 .bio h1 span { display: inline-block; vertical-align: middle; color: var(--gold); font: 400 clamp(16px,1.4vw,19px)/1.4 'Kaiti SC', KaiTi, STKaiti, serif; letter-spacing: .15em; margin-left: 10px; }
 .bio .lead { color: var(--fg); font: 400 clamp(19px,1.7vw,22px)/1.33 var(--serif); letter-spacing: -.014em; margin-bottom: 13px; }
