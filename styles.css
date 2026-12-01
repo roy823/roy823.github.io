@@ -172,28 +172,30 @@ details p { color: var(--body); font: 14px/1.75 var(--sans); margin-top: 10px; }
   justify-content: space-around; width: min(175px, calc((100% - var(--page-width)) / 2 - 12px));
   pointer-events: none; opacity: .55;
 }
-.specimen-rail .specimen-svg { overflow: visible; }
 .rail-left { left: 0; }
 .rail-right { right: 0; }
 .rail-right .specimen-svg:nth-child(even), .rail-left .specimen-svg:nth-child(odd) { align-self: flex-end; width: 89%; }
-.specimen-band { margin: 4px auto 0; padding-block: 8px 0; }
-.specimen-row { display: grid; grid-template-columns: 1.15fr .9fr 1.2fr; align-items: center; gap: clamp(14px, 4vw, 52px); max-width: 740px; margin: auto; }
+.specimen-band { display: grid; place-items: center; max-width: var(--page-width); margin: 4px auto 0; padding: 3px 4%; overflow: hidden; }
 .specimen-svg { display: block; width: 100%; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
-.specimen-row .specimen-svg { height: clamp(85px, 10vw, 126px); }
-.specimen-toggle { display: block; margin: 2px auto 0; min-height: 28px; padding-inline: 8px; }
-.carbon-art { color: var(--link); opacity: .8; }
+.specimen-band svg { max-height: 109px; }
+.carbon-art { color: var(--link); opacity: .74; }
 .lattice-art { color: var(--teal); --ti-o: var(--teal); --p-o: var(--link); }
-.ion { fill: var(--gold); stroke: var(--bg); stroke-width: 1.1; }
-.ion-core { fill: var(--fg); stroke: none; }
 .flow-art { color: var(--gold); }
-.channel-rim { stroke-width: 8; }
-.channel-bore { stroke: var(--bg); stroke-width: 6.3; }
-.liquid-plug { fill: var(--teal); stroke: none; }
-.liquid-plug:nth-of-type(3n+1) { fill: var(--gold); }
+.molecular-drift, .crystal-rock { transform-box: fill-box; transform-origin: center; }
+.molecular-drift { animation: carbon-drift 6s ease-in-out infinite alternate; }
+@keyframes carbon-drift { from { transform: translateY(-2px) rotate(-2deg); } to { transform: translateY(3px) rotate(2deg); } }
+.crystal-rock { animation: crystal-rock 5.6s ease-in-out infinite alternate; }
+@keyframes crystal-rock { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.ion { stroke: var(--fg); stroke-width: 4.8; stroke-dasharray: .12 110; animation: ion-hop 2.8s ease-in-out infinite alternate; }
+@keyframes ion-hop { 0%, 8% { stroke-dashoffset: 0; } 92%, 100% { stroke-dashoffset: -99.8; } }
+.flow-trace { stroke: var(--fg); stroke-width: 3.3; stroke-dasharray: 2.8 9.7; animation: flow 1.2s linear infinite; }
+@keyframes flow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -12.5; } }
+.rail-right .specimen-svg * { animation-delay: -1.5s; }
+[data-paused] .specimen-svg * { animation-play-state: paused; }
 @media (max-width: 1120px) {
   .specimen-rail { width: clamp(58px, 9vw, 88px); opacity: .34; }
-  .rail-left { mask-image: linear-gradient(to right, #000 12%, transparent 87%); }
-  .rail-right { mask-image: linear-gradient(to left, #000 12%, transparent 87%); }
+  .rail-left { mask-image: linear-gradient(to right, #000 4px, transparent 52%); }
+  .rail-right { mask-image: linear-gradient(to left, #000 4px, transparent 52%); }
 }
 .cv-layout { display: grid; grid-template-columns: minmax(0,.69fr) minmax(0,1.31fr); gap: clamp(35px,6vw,85px); }
 .education { border-left: 2px solid var(--gold); padding-left: 22px; align-self: start; }
@@ -377,8 +379,7 @@ dialog::backdrop { background: #0c0b14da; }
   .honors li { gap: 9px; padding-block: 11px; }
   .specimen-band { padding-inline: 0; margin-block: 14px 0; }
   .specimen-band svg { width: 100%; }
-  .specimen-row { grid-template-columns: .75fr 1fr 1.24fr; gap: 10px; }
-  .specimen-row .specimen-svg { height: auto; }
+  .lower-page::before { opacity: .24; mask-image: linear-gradient(to right,#000 0%,transparent 9%,transparent 91%,#000 100%); }
   .foot { display: flex; flex-wrap: wrap; gap: 7px 14px; font-size: 10px; margin-top: 28px; }
   .foot .sign { margin-right: auto; }
 }
@@ -394,7 +395,7 @@ dialog::backdrop { background: #0c0b14da; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
-  :root:not([data-motion-ready]) .specimen-svg { visibility: hidden; }
+  :root:not([data-background-playing]) .specimen-svg * { animation-play-state: paused; }
 }
 @media print {
   :root, :root[data-theme=night] { color-scheme: light; --fg: #191723; --body: #252332; --sub: #514855; --bg: #fff; --link: #493461; --gold: #5f492e; --teal: #32554d; --line: #ccc; }
