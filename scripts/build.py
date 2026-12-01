@@ -77,36 +77,56 @@ honors = '\n'.join(f'<li><time>{escape(date)}</time><div><strong>{escape(award)}
 svg_namespace = 'http://www.w3.org/2000/svg'
 ET.register_namespace('', svg_namespace)
 specimens = ET.parse(ROOT / 'assets/research-field.svg').find(f'{{{svg_namespace}}}defs')
+
+# These are rigid views of the original geometry. The moving markers use
+# the same paths that draw the migration route and the reactor channel.
 def path_data(element_id):
     return specimens.find(f".//*[@id='{element_id}']").attrib['d']
 
 
-# Render the moving strokes on the same paths as the scientific illustrations.
-carbon = '<g class="carbon-art"><g class="molecular-drift"><use href="#hs-network"/></g></g>'
-crystal = f'''<g class="lattice-art"><g class="crystal-rock">
-    <use href="#ltp-view"/><path class="ion" pathLength="100" d="{path_data('ltp-hop')}"/>
-  </g></g>'''
+carbon = '''<g class="carbon-art"><use href="#hs-network"/>
+  <animateTransform attributeName="transform" type="rotate" values="-4;4;-4" dur="7s" repeatCount="indefinite"/>
+</g>'''
+crystal = f'''<g class="lattice-art">
+  <animateTransform attributeName="transform" type="rotate" values="-9 29 0;9 29 0;-9 29 0" dur="5s" repeatCount="indefinite"/>
+  <use href="#ltp-view"/>
+  <g class="ion"><animateMotion path="{path_data('ltp-hop')}" keyPoints="0;1;0" keyTimes="0;.5;1"
+       calcMode="linear" dur="3.6s" repeatCount="indefinite"/>
+    <circle r="5.1"/><circle class="ion-core" r="2.1"/>
+  </g>
+</g>'''
+channel = path_data('flow-channel')
+# Stagger the liquid plugs so the channel is populated on the first frame.
+plugs = ''.join(f'''<ellipse class="liquid-plug" rx="5.2" ry="2.6">
+  <animateMotion path="{channel}" rotate="auto" dur="5s" begin="-{offset}s" repeatCount="indefinite"/>
+</ellipse>''' for offset in (0, .8, 1.6, 2.4, 3.2, 4))
 reactor = f'''<g class="flow-art"><use href="#flow-reactor"/>
-    <path class="flow-trace" pathLength="150" d="{path_data('flow-channel')}"/>
-  </g>'''
+  <use class="channel-rim" href="#flow-channel"/><use class="channel-bore" href="#flow-channel"/>
+  {plugs}
+</g>'''
+
+
+def specimen_svg(tile, *, drift=False):
+    drawing, view_box = tile
+    if drift:
+        drawing = f'''<g><animateTransform attributeName="transform" type="translate"
+          values="0 -8;0 8;0 -8" dur="6s" repeatCount="indefinite"/>{drawing}</g>'''
+    return f'<svg class="specimen-svg" viewBox="{view_box}" aria-hidden="true" focusable="false">{drawing}</svg>'
 
 
 def margin_rail(side, motifs):
-    tiles = ''.join(
-        f'<svg class="specimen-svg" viewBox="{view_box}" focusable="false">{drawing}</svg>'
-        for drawing, view_box in motifs
-    )
+    tiles = ''.join(specimen_svg(tile, drift=True) for tile in motifs)
     return f'<div class="specimen-rail rail-{side}" aria-hidden="true">{tiles}</div>'
 
 
-carbon_tile = (carbon, '-152 -84 304 168')
-crystal_tile = (crystal, '-43 -52 148 104')
-reactor_tile = (reactor, '-6 -48 207 96')
+carbon_tile = (carbon, '-154 -86 308 172')
+crystal_tile = (crystal, '-43 -56 148 112')
+reactor_tile = (reactor, '-7 -48 208 96')
 margin_rails = (margin_rail('left', [crystal_tile, reactor_tile, carbon_tile, crystal_tile, reactor_tile])
                 + margin_rail('right', [reactor_tile, carbon_tile, crystal_tile, reactor_tile, crystal_tile]))
 page = Template((ROOT / 'scripts/home.html').read_text()).substitute(
     specimen_defs=ET.tostring(specimens, encoding='unicode'), margin_rails=margin_rails,
-    carbon_motif=carbon, crystal_motif=crystal, flow_motif=reactor,
+    specimen_row=''.join(specimen_svg(tile) for tile in (carbon_tile, crystal_tile, reactor_tile)),
     workshop=(ROOT / 'scripts/workshop.html').read_text().strip(),
     schema=json.dumps(schema, ensure_ascii=False), email=escape(profile['email']),
     scholar=escape(profile['scholar']), github=escape(profile['github']),

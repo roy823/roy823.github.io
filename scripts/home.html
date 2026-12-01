@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://roy823.github.io/assets/chengrui-outdoors.webp"><meta property="og:image:alt" content="Chengrui Xu outdoors in the mountains">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>try{if(localStorage.getItem('cx-palette')==='day')document.documentElement.dataset.theme='day'}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=specimen-map1"><script type="application/ld+json">$schema</script><script src="main.js?v=specimen-map1" defer></script><script type="module" src="workshop.js?v=engawa1"></script><script type="module" src="world-ui.js?v=skies1"></script><script type="module" src="outdoor-window.js?v=moonlit1"></script>
+  <link rel="stylesheet" href="styles.css?v=specimen-motion2"><script type="application/ld+json">$schema</script><script src="main.js?v=specimen-motion2" defer></script><script type="module" src="workshop.js?v=engawa1"></script><script type="module" src="world-ui.js?v=skies1"></script><script type="module" src="outdoor-window.js?v=moonlit1"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -49,12 +49,9 @@ $margin_rails
   $projects
   <p class="software-note"><a href="https://github.com/coleygroup/FRIGID/issues/1">Open-source note · FRIGID</a> — an aromatic-atom counting issue I isolated in the SMILES/SAFE conversion, with a proposed fix and regression tests.</p>
 </section>
-<div class="specimen-band" id="specimens" aria-hidden="true">
-  <svg class="specimen-svg" viewBox="0 0 750 145" focusable="false">
-    <g transform="translate(126 72.5) scale(.88)">$carbon_motif</g>
-    <g transform="translate(332 72) scale(1.47)">$crystal_motif</g>
-    <g transform="translate(530 72) scale(1.06)">$flow_motif</g>
-  </svg>
+<div class="specimen-band wrap" id="specimens">
+  <div class="specimen-row">$specimen_row</div>
+  <button class="motion-toggle specimen-toggle" type="button" hidden>Pause animation</button>
 </div>
 <section class="major wrap" id="background" aria-labelledby="background-title"><header class="section-head"><h2 id="background-title">Education &amp; research experience</h2></header>
   <div class="cv-layout"><aside class="education"><p class="field">Education</p><h3>Tsinghua University</h3><p class="date">Aug 2023 – Jun 2027 (expected)</p><p>Tanwei College, Beijing. Dual bachelor’s program in Fundamental Science (Chemistry &amp; Biology) and Interdisciplinary Engineering (Chemical Engineering &amp; Computer Science).</p><p class="grade">GPA <strong>3.98 / 4.00</strong></p><details><summary>Selected coursework</summary><p>Deep Learning (A+), Data Structure and Algorithm (A+), AI and Process Industry (A+), Reaction Engineering (A), and Electrochemical Engineering (A).</p></details></aside>
@@ -68,12 +65,13 @@ $margin_rails
   <p class="aside-note">I also enjoy Chinese calligraphy, badminton, street dance, and science fiction. Stanisław Lem’s <em>Solaris</em> is a favorite. I’ve even tried writing haiku with a calligraphy brush.</p></div></div>
 </section>
 </div></main>
-<footer class="wrap"><div class="foot"><span class="sign">许呈睿 <i aria-hidden="true">/</i> cx</span><span>Updated $updated</span><button class="motion-toggle" type="button" aria-pressed="false" hidden>Pause background</button><button class="secret-toggle" type="button" aria-label="Open the extra stage" title="Extra stage" hidden>☆</button><a href="#about" aria-label="Back to top">↑</a></div>
+<footer class="wrap"><div class="foot"><span class="sign">许呈睿 <i aria-hidden="true">/</i> cx</span><span>Updated $updated</span><button class="motion-toggle" type="button" hidden>Pause background</button><button class="secret-toggle" type="button" aria-label="Open the extra stage" title="Extra stage" hidden>☆</button><a href="#about" aria-label="Back to top">↑</a></div>
 $workshop
-<figure class="visitor-map" id="visitors">
-  <figcaption><span>Visitor map</span><a href="https://info.flagcounter.com/m8bx">View statistics ↗</a></figcaption>
+<details class="visitor-map" id="visitors">
+  <summary>Visitor map</summary>
   <a class="visitor-map-image" href="https://info.flagcounter.com/m8bx" aria-label="Visitor statistics by country or region"><img src="https://s05.flagcounter.com/map/m8bx/size_m/txt_413B49/border_D0CBC1/pageviews_1/viewers_3/flags_0/" alt="World map of visits by country or region, recorded by Flag Counter" width="600" height="291" decoding="async" referrerpolicy="no-referrer"></a>
-</figure>
+  <a class="visitor-stats" href="https://info.flagcounter.com/m8bx">View statistics ↗</a>
+</details>
 </footer>
 <dialog class="figure-dialog" aria-labelledby="figure-caption"><div class="dialog-top"><p id="figure-caption"></p><button type="button" class="dialog-close" aria-label="Close figure">×</button></div><img class="dialog-image" alt=""><a class="original-link">Open full-size image ↗</a></dialog>
 <dialog class="extra-dialog" aria-labelledby="extra-title"><div class="dialog-top"><h2 id="extra-title">EXTRA <span lang="ja">幻想郷</span></h2><button type="button" class="extra-close" aria-label="Close extra stage">×</button></div><canvas width="720" height="600" aria-label="A pale moon and a vermilion plume send out interlocking arcs of light"></canvas><div class="extra-footer"><p>Touhou Project · <span lang="zh-CN">东方年代记</span></p><button class="replay" type="button">Replay ↻</button></div></dialog>

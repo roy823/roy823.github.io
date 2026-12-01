@@ -127,21 +127,31 @@ for (const dialog of [figureDialog, extra]) {
 }
 
 // Give readers a persistent pause control for the lower-page scientific motifs.
-const motionToggle = document.querySelector('.motion-toggle');
+const motionToggles = document.querySelectorAll('.motion-toggle');
+const specimens = document.querySelectorAll('.specimen-svg');
 let motionChoice;
 try { motionChoice = localStorage.getItem('cx-motion'); } catch (_) {}
+
 function syncMotion() {
   const paused = motionChoice === 'paused' || (motionChoice !== 'playing' && reducedMotion.matches);
   document.documentElement.toggleAttribute('data-paused', paused);
-  document.documentElement.toggleAttribute('data-background-playing', motionChoice === 'playing');
-  motionToggle.textContent = paused ? 'Resume background' : 'Pause background';
-  motionToggle.setAttribute('aria-pressed', String(paused));
-  motionToggle.hidden = false;
+  for (const svg of specimens) {
+    if (paused) svg.pauseAnimations();
+    else svg.unpauseAnimations();
+  }
+  document.documentElement.setAttribute('data-motion-ready', '');
+  for (const button of motionToggles) {
+    const item = button.classList.contains('specimen-toggle') ? 'animation' : 'background';
+    button.textContent = (paused ? 'Play ' : 'Pause ') + item;
+    button.hidden = false;
+  }
+}
+for (const button of motionToggles) {
+  button.addEventListener('click', () => {
+    motionChoice = document.documentElement.hasAttribute('data-paused') ? 'playing' : 'paused';
+    try { localStorage.setItem('cx-motion', motionChoice); } catch (_) {}
+    syncMotion();
+  });
 }
 syncMotion();
 reducedMotion.addEventListener('change', syncMotion);
-motionToggle.addEventListener('click', () => {
-  motionChoice = document.documentElement.hasAttribute('data-paused') ? 'playing' : 'paused';
-  try { localStorage.setItem('cx-motion', motionChoice); } catch (_) {}
-  syncMotion();
-});
