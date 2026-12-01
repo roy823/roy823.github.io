@@ -252,6 +252,8 @@ dialog::backdrop { background: #0c0b14da; }
 /* A small game map shares the same room art in attract and playable modes. */
 .workshop { width: min(100%, 606px); margin: 18px auto 0; padding-bottom: 12px; }
 .workshop [hidden] { display: none; }
+/* Keep the visitor disclosure in place while the workshop controls load. */
+.workshop .world-ui[hidden], .workshop .outdoor-details[hidden] { display: block; visibility: hidden; pointer-events: none; }
 .lab-map {
   --interior-width: 81.81818%; /* The original three stations occupy 360 of 440 map pixels. */
   position:relative; isolation:isolate; overflow:hidden; aspect-ratio:440 / 120; image-rendering:pixelated;
@@ -269,7 +271,7 @@ dialog::backdrop { background: #0c0b14da; }
 .outdoor-details select { max-width:100%; color:var(--fg); background:var(--panel); border:1px solid var(--line); padding:3px 5px; font:inherit; }
 .outdoor-details p { margin:3px 0; }
 .outdoor-source:not([hidden]) + .outdoor-no-source { display:none; }
-@media(max-width:440px){.outdoor-sky { display:block; margin-left:14px; }}
+@media(max-width:440px){.outdoor-sky { display:block; min-height: 1lh; margin-left:14px; }}
 
 .lab-stations { position:absolute; inset:0 auto 37% 0; width:var(--interior-width); display:flex; }
 .lab-stations button { position: relative; flex: 1; min-width: 0; padding: 0; }
