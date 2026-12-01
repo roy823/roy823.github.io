@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://roy823.github.io/assets/chengrui-outdoors.webp"><meta property="og:image:alt" content="Chengrui Xu outdoors in the mountains">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>try{if(localStorage.getItem('cx-palette')==='day')document.documentElement.dataset.theme='day'}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=portrait-contacts1"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Chengrui Xu", "alternateName": "许呈睿", "url": "https://roy823.github.io/", "email": "xucr23@mails.tsinghua.edu.cn", "sameAs": ["https://github.com/roy823", "https://scholar.google.com/citations?hl=en&user=-WGT43cAAAAJ"], "affiliation": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"}}</script><script src="main.js?v=lab2" defer></script><script type="module" src="workshop.js?v=engawa1"></script><script type="module" src="world-ui.js?v=skies1"></script><script type="module" src="outdoor-window.js?v=moonlit1"></script>
+  <link rel="stylesheet" href="styles.css?v=specimen-map1"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Chengrui Xu", "alternateName": "许呈睿", "url": "https://roy823.github.io/", "email": "xucr23@mails.tsinghua.edu.cn", "sameAs": ["https://github.com/roy823", "https://scholar.google.com/citations?hl=en&user=-WGT43cAAAAJ"], "affiliation": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"}}</script><script src="main.js?v=specimen-map1" defer></script><script type="module" src="workshop.js?v=engawa1"></script><script type="module" src="world-ui.js?v=skies1"></script><script type="module" src="outdoor-window.js?v=moonlit1"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -75,34 +75,7 @@
       <div class="work-links"><a href="https://arxiv.org/abs/2611.26369">arXiv</a> <a href="https://arxiv.org/html/2611.26369v1">Read paper</a><details><summary>Research notes</summary><p>The comparison covers 711 drug structures and 614 proteins. Published inhibition measurements for 79 molecules and 65 kinases let us distinguish activity enrichment from correct drug–target correspondence. Controlled retraining also shows that similar aggregate prediction scores can lead to substantially different experimental shortlists.</p></details></div></div></article>
 </section>
 <div class="lower-page">
-<section class="major wrap" id="projects" aria-labelledby="projects-title"><header class="section-head"><h2 id="projects-title">Other research &amp; course projects</h2></header>
-  <article class="work" id="ngrr">
-      <figure class="plate">
-    <a class="figure-link" href="assets/ngrr-dataflow.webp" data-figure data-caption="NGRR dataflow. The chemical process and its registration operations are aligned stage by stage." aria-label="Enlarge figure for Nucleate, Grow, Refine, Release: A Chemical-Process Framework for Robust Point Cloud Registration">
-      <img loading="lazy" decoding="async" src="assets/ngrr-dataflow.webp" width="2020" height="1124" alt="Original NGRR dataflow figure pairing a chemical process diagram with the algorithm for seeded nucleation, finite site capacity, total-reflux growth, multi-stream finishing and release.">
-      <span class="zoom-mark" aria-hidden="true">⤢</span>
-    </a><figcaption>NGRR dataflow. The chemical process and its registration operations are aligned stage by stage.</figcaption></figure>
-      <div class="work-text"><p class="field">NGRR · Research manuscript · Point-cloud registration</p>
-      <h3>Nucleate, Grow, Refine, Release: A Chemical-Process Framework for Robust Point Cloud Registration</h3>
-      <p class="summary">I borrowed the idea of nucleation and growth from chemical processes to build candidate poses for rigid registration. On 1,781 3DLoMatch pairs with FPFH features, our refinement and selection procedure raised registration recall by 10.8–13.7 percentage points across six frontends.</p>
-      <p class="role">I proposed the framework and led development of the candidate generation and selection methods.</p>
-      <div class="work-links"><a href="https://roy823.github.io/NGRR/">Project page</a> <a href="https://roy823.github.io/NGRR/static/ngrr.pdf">Paper PDF</a> <a href="https://roy823.github.io/NGRR/static/ngrr_supplementary.pdf">Supplementary PDF</a> <a href="https://github.com/roy823/NGRR">Code</a></div></div></article>
-<article class="work" id="chemgym">
-      <figure class="plate">
-    <a class="figure-link" href="assets/chemgym-policy.svg" data-figure data-caption="Chem-Gym learns site mutations for stability, then screens selected surfaces for adsorption." aria-label="Enlarge figure for Autonomous Surface Reconstruction of High-Entropy Alloys via Physics-Informed Graph Deep Reinforcement Learning">
-      <img loading="lazy" decoding="async" src="assets/chemgym-policy.svg" width="1031" height="538" alt="A graph encoder reads the alloy surface. The actor samples a site and element under a composition mask, while the critic estimates value. An energy and debt reward trains the policy with PPO. EquiformerV2 scores adsorbates on selected slabs.">
-      <span class="zoom-mark" aria-hidden="true">⤢</span>
-    </a><figcaption>Chem-Gym learns site mutations for stability, then screens selected surfaces for adsorption.</figcaption></figure>
-      <div class="work-text"><p class="field">Chem-Gym · Deep Learning course project · Jan 2026</p>
-      <h3>Autonomous Surface Reconstruction of High-Entropy Alloys via Physics-Informed Graph Deep Reinforcement Learning</h3><p class="authors"><strong>Chengrui Xu</strong>, Shangkun Shi, Yichen Liu</p>
-      <p class="summary">We trained a graph policy to change one site on an alloy surface at a time. It can temporarily depart from the target composition. An action mask limits the excursion, and a reward based on energy and composition guides the search back.</p>
-      <p class="role">I led the team, designed the method, implemented reinforcement learning, and ran experiments.</p>
-      <div class="work-links"><a href="https://github.com/roy823/Final_Project">Code</a> <a href="assets/chemgym-policy.pdf">Figure PDF</a> <a href="assets/chemgym-policy.tex">TikZ source</a></div></div></article>
-  <p class="software-note"><a href="https://github.com/coleygroup/FRIGID/issues/1">Open-source note · FRIGID</a> — an aromatic-atom counting issue I isolated in the SMILES/SAFE conversion, with a proposed fix and regression tests.</p>
-</section>
-<div class="specimen-band" id="specimens" aria-hidden="true">
-  <svg viewBox="0 0 750 145" focusable="false">
-    <defs xmlns="http://www.w3.org/2000/svg">
+<svg class="specimen-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs xmlns="http://www.w3.org/2000/svg">
     
     <path id="hs-ring" d="M9 0 4.5 7.794h-9L-9 0l4.5-7.794h9Z M6.2 0 3.3 5 M-3.3 5 -6.2 0 M-2.9-5.5h5.8" />
     <path id="hs-bridge" d="M9 0H51 M17.6-2.2h8m-8 4.4h8 M34.4-2.2h8m-8 4.4h8" />
@@ -166,20 +139,58 @@
       <use href="#flow-channel" />
     </g>
   </defs>
-  
-    <g class="carbon-art" transform="translate(126 72.5) scale(.88)">
-      <title>Ideal HsGDY fragment with 1,3,5-linked aromatic rings and butadiyne bridges</title>
-      <g class="molecular-drift"><use href="#hs-network"/></g>
-    </g>
-    <g class="lattice-art" transform="translate(332 72) scale(1.47)">
-      <title>GeoSaddle · Li vacancy hop between M1 sites in LiTi₂(PO₄)₃</title>
-      <use href="#ltp-view"/>
-      <circle class="ion" r="1.95" style="--li-route:path('M0 0 6.75 2.67 9.29 3.67 11.07 4.09 12.9 4.24 14.76 4.16 17.57 3.76 22.33 2.89 24.19 2.32 26.33 1.35 28.85 0 31.73 -1.53 33.52 -2.32 35.38 -2.9 38.24 -3.44 42.95 -4.16 44.81 -4.25 46.64 -4.09 48.42 -3.67 50.54 -2.85 55.59 -0.78 57.71 0')"/>
-    </g>
-    <g class="flow-art" transform="translate(530 72) scale(1.06)">
-      <title>Three feeds into a segmented-flow reactor</title>
-      <use href="#flow-reactor"/><use href="#flow-channel" class="flow-trace"/>
-    </g>
+  </svg>
+<div class="specimen-rail rail-left" aria-hidden="true"><svg class="specimen-svg" viewBox="-43 -52 148 104" focusable="false"><g class="lattice-art"><g class="crystal-rock">
+    <use href="#ltp-view"/><path class="ion" pathLength="100" d="M0 0 6.75 2.67 9.29 3.67 11.07 4.09 12.9 4.24 14.76 4.16 17.57 3.76 22.33 2.89 24.19 2.32 26.33 1.35 28.85 0 31.73 -1.53 33.52 -2.32 35.38 -2.9 38.24 -3.44 42.95 -4.16 44.81 -4.25 46.64 -4.09 48.42 -3.67 50.54 -2.85 55.59 -0.78 57.71 0"/>
+  </g></g></svg><svg class="specimen-svg" viewBox="-6 -48 207 96" focusable="false"><g class="flow-art"><use href="#flow-reactor"/>
+    <path class="flow-trace" pathLength="150" d="M40 0H62Q70 0 70-8V-29a9 9 0 0 1 18 0v58a9 9 0 0 0 18 0v-58a9 9 0 0 1 18 0v58a9 9 0 0 0 18 0v-58a9 9 0 0 1 18 0v21q0 8 8 8h25"/>
+  </g></svg><svg class="specimen-svg" viewBox="-152 -84 304 168" focusable="false"><g class="carbon-art"><g class="molecular-drift"><use href="#hs-network"/></g></g></svg><svg class="specimen-svg" viewBox="-43 -52 148 104" focusable="false"><g class="lattice-art"><g class="crystal-rock">
+    <use href="#ltp-view"/><path class="ion" pathLength="100" d="M0 0 6.75 2.67 9.29 3.67 11.07 4.09 12.9 4.24 14.76 4.16 17.57 3.76 22.33 2.89 24.19 2.32 26.33 1.35 28.85 0 31.73 -1.53 33.52 -2.32 35.38 -2.9 38.24 -3.44 42.95 -4.16 44.81 -4.25 46.64 -4.09 48.42 -3.67 50.54 -2.85 55.59 -0.78 57.71 0"/>
+  </g></g></svg><svg class="specimen-svg" viewBox="-6 -48 207 96" focusable="false"><g class="flow-art"><use href="#flow-reactor"/>
+    <path class="flow-trace" pathLength="150" d="M40 0H62Q70 0 70-8V-29a9 9 0 0 1 18 0v58a9 9 0 0 0 18 0v-58a9 9 0 0 1 18 0v58a9 9 0 0 0 18 0v-58a9 9 0 0 1 18 0v21q0 8 8 8h25"/>
+  </g></svg></div><div class="specimen-rail rail-right" aria-hidden="true"><svg class="specimen-svg" viewBox="-6 -48 207 96" focusable="false"><g class="flow-art"><use href="#flow-reactor"/>
+    <path class="flow-trace" pathLength="150" d="M40 0H62Q70 0 70-8V-29a9 9 0 0 1 18 0v58a9 9 0 0 0 18 0v-58a9 9 0 0 1 18 0v58a9 9 0 0 0 18 0v-58a9 9 0 0 1 18 0v21q0 8 8 8h25"/>
+  </g></svg><svg class="specimen-svg" viewBox="-152 -84 304 168" focusable="false"><g class="carbon-art"><g class="molecular-drift"><use href="#hs-network"/></g></g></svg><svg class="specimen-svg" viewBox="-43 -52 148 104" focusable="false"><g class="lattice-art"><g class="crystal-rock">
+    <use href="#ltp-view"/><path class="ion" pathLength="100" d="M0 0 6.75 2.67 9.29 3.67 11.07 4.09 12.9 4.24 14.76 4.16 17.57 3.76 22.33 2.89 24.19 2.32 26.33 1.35 28.85 0 31.73 -1.53 33.52 -2.32 35.38 -2.9 38.24 -3.44 42.95 -4.16 44.81 -4.25 46.64 -4.09 48.42 -3.67 50.54 -2.85 55.59 -0.78 57.71 0"/>
+  </g></g></svg><svg class="specimen-svg" viewBox="-6 -48 207 96" focusable="false"><g class="flow-art"><use href="#flow-reactor"/>
+    <path class="flow-trace" pathLength="150" d="M40 0H62Q70 0 70-8V-29a9 9 0 0 1 18 0v58a9 9 0 0 0 18 0v-58a9 9 0 0 1 18 0v58a9 9 0 0 0 18 0v-58a9 9 0 0 1 18 0v21q0 8 8 8h25"/>
+  </g></svg><svg class="specimen-svg" viewBox="-43 -52 148 104" focusable="false"><g class="lattice-art"><g class="crystal-rock">
+    <use href="#ltp-view"/><path class="ion" pathLength="100" d="M0 0 6.75 2.67 9.29 3.67 11.07 4.09 12.9 4.24 14.76 4.16 17.57 3.76 22.33 2.89 24.19 2.32 26.33 1.35 28.85 0 31.73 -1.53 33.52 -2.32 35.38 -2.9 38.24 -3.44 42.95 -4.16 44.81 -4.25 46.64 -4.09 48.42 -3.67 50.54 -2.85 55.59 -0.78 57.71 0"/>
+  </g></g></svg></div>
+<section class="major wrap" id="projects" aria-labelledby="projects-title"><header class="section-head"><h2 id="projects-title">Other research &amp; course projects</h2></header>
+  <article class="work" id="ngrr">
+      <figure class="plate">
+    <a class="figure-link" href="assets/ngrr-dataflow.webp" data-figure data-caption="NGRR dataflow. The chemical process and its registration operations are aligned stage by stage." aria-label="Enlarge figure for Nucleate, Grow, Refine, Release: A Chemical-Process Framework for Robust Point Cloud Registration">
+      <img loading="lazy" decoding="async" src="assets/ngrr-dataflow.webp" width="2020" height="1124" alt="Original NGRR dataflow figure pairing a chemical process diagram with the algorithm for seeded nucleation, finite site capacity, total-reflux growth, multi-stream finishing and release.">
+      <span class="zoom-mark" aria-hidden="true">⤢</span>
+    </a><figcaption>NGRR dataflow. The chemical process and its registration operations are aligned stage by stage.</figcaption></figure>
+      <div class="work-text"><p class="field">NGRR · Research manuscript · Point-cloud registration</p>
+      <h3>Nucleate, Grow, Refine, Release: A Chemical-Process Framework for Robust Point Cloud Registration</h3>
+      <p class="summary">I borrowed the idea of nucleation and growth from chemical processes to build candidate poses for rigid registration. On 1,781 3DLoMatch pairs with FPFH features, our refinement and selection procedure raised registration recall by 10.8–13.7 percentage points across six frontends.</p>
+      <p class="role">I proposed the framework and led development of the candidate generation and selection methods.</p>
+      <div class="work-links"><a href="https://roy823.github.io/NGRR/">Project page</a> <a href="https://roy823.github.io/NGRR/static/ngrr.pdf">Paper PDF</a> <a href="https://roy823.github.io/NGRR/static/ngrr_supplementary.pdf">Supplementary PDF</a> <a href="https://github.com/roy823/NGRR">Code</a></div></div></article>
+<article class="work" id="chemgym">
+      <figure class="plate">
+    <a class="figure-link" href="assets/chemgym-policy.svg" data-figure data-caption="Chem-Gym learns site mutations for stability, then screens selected surfaces for adsorption." aria-label="Enlarge figure for Autonomous Surface Reconstruction of High-Entropy Alloys via Physics-Informed Graph Deep Reinforcement Learning">
+      <img loading="lazy" decoding="async" src="assets/chemgym-policy.svg" width="1031" height="538" alt="A graph encoder reads the alloy surface. The actor samples a site and element under a composition mask, while the critic estimates value. An energy and debt reward trains the policy with PPO. EquiformerV2 scores adsorbates on selected slabs.">
+      <span class="zoom-mark" aria-hidden="true">⤢</span>
+    </a><figcaption>Chem-Gym learns site mutations for stability, then screens selected surfaces for adsorption.</figcaption></figure>
+      <div class="work-text"><p class="field">Chem-Gym · Deep Learning course project · Jan 2026</p>
+      <h3>Autonomous Surface Reconstruction of High-Entropy Alloys via Physics-Informed Graph Deep Reinforcement Learning</h3><p class="authors"><strong>Chengrui Xu</strong>, Shangkun Shi, Yichen Liu</p>
+      <p class="summary">We trained a graph policy to change one site on an alloy surface at a time. It can temporarily depart from the target composition. An action mask limits the excursion, and a reward based on energy and composition guides the search back.</p>
+      <p class="role">I led the team, designed the method, implemented reinforcement learning, and ran experiments.</p>
+      <div class="work-links"><a href="https://github.com/roy823/Final_Project">Code</a> <a href="assets/chemgym-policy.pdf">Figure PDF</a> <a href="assets/chemgym-policy.tex">TikZ source</a></div></div></article>
+  <p class="software-note"><a href="https://github.com/coleygroup/FRIGID/issues/1">Open-source note · FRIGID</a> — an aromatic-atom counting issue I isolated in the SMILES/SAFE conversion, with a proposed fix and regression tests.</p>
+</section>
+<div class="specimen-band" id="specimens" aria-hidden="true">
+  <svg class="specimen-svg" viewBox="0 0 750 145" focusable="false">
+    <g transform="translate(126 72.5) scale(.88)"><g class="carbon-art"><g class="molecular-drift"><use href="#hs-network"/></g></g></g>
+    <g transform="translate(332 72) scale(1.47)"><g class="lattice-art"><g class="crystal-rock">
+    <use href="#ltp-view"/><path class="ion" pathLength="100" d="M0 0 6.75 2.67 9.29 3.67 11.07 4.09 12.9 4.24 14.76 4.16 17.57 3.76 22.33 2.89 24.19 2.32 26.33 1.35 28.85 0 31.73 -1.53 33.52 -2.32 35.38 -2.9 38.24 -3.44 42.95 -4.16 44.81 -4.25 46.64 -4.09 48.42 -3.67 50.54 -2.85 55.59 -0.78 57.71 0"/>
+  </g></g></g>
+    <g transform="translate(530 72) scale(1.06)"><g class="flow-art"><use href="#flow-reactor"/>
+    <path class="flow-trace" pathLength="150" d="M40 0H62Q70 0 70-8V-29a9 9 0 0 1 18 0v58a9 9 0 0 0 18 0v-58a9 9 0 0 1 18 0v58a9 9 0 0 0 18 0v-58a9 9 0 0 1 18 0v21q0 8 8 8h25"/>
+  </g></g>
   </svg>
 </div>
 <section class="major wrap" id="background" aria-labelledby="background-title"><header class="section-head"><h2 id="background-title">Education &amp; research experience</h2></header>
@@ -265,6 +276,10 @@
     <p>Weather rendered from <a class="outdoor-source" href="https://open-meteo.com/" hidden></a><span class="outdoor-no-source">regional forecasts</span> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Automatic view uses the continent returned by <a href="https://country.is/">Country.is</a>.</p>
   </details>
 </section>
+<figure class="visitor-map" id="visitors">
+  <figcaption><span>Visitor map</span><a href="https://info.flagcounter.com/m8bx">View statistics ↗</a></figcaption>
+  <a class="visitor-map-image" href="https://info.flagcounter.com/m8bx" aria-label="Visitor statistics by country or region"><img src="https://s05.flagcounter.com/map/m8bx/size_m/txt_413B49/border_D0CBC1/pageviews_1/viewers_3/flags_0/" alt="World map of visits by country or region, recorded by Flag Counter" width="600" height="291" decoding="async" referrerpolicy="no-referrer"></a>
+</figure>
 </footer>
 <dialog class="figure-dialog" aria-labelledby="figure-caption"><div class="dialog-top"><p id="figure-caption"></p><button type="button" class="dialog-close" aria-label="Close figure">×</button></div><img class="dialog-image" alt=""><a class="original-link">Open full-size image ↗</a></dialog>
 <dialog class="extra-dialog" aria-labelledby="extra-title"><div class="dialog-top"><h2 id="extra-title">EXTRA <span lang="ja">幻想郷</span></h2><button type="button" class="extra-close" aria-label="Close extra stage">×</button></div><canvas width="720" height="600" aria-label="A pale moon and a vermilion plume send out interlocking arcs of light"></canvas><div class="extra-footer"><p>Touhou Project · <span lang="zh-CN">东方年代记</span></p><button class="replay" type="button">Replay ↻</button></div></dialog>

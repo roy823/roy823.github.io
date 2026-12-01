@@ -128,21 +128,20 @@ for (const dialog of [figureDialog, extra]) {
 
 // Give readers a persistent pause control for the lower-page scientific motifs.
 const motionToggle = document.querySelector('.motion-toggle');
+let motionChoice;
+try { motionChoice = localStorage.getItem('cx-motion'); } catch (_) {}
 function syncMotion() {
-  const paused = document.documentElement.hasAttribute('data-paused');
+  const paused = motionChoice === 'paused' || (motionChoice !== 'playing' && reducedMotion.matches);
+  document.documentElement.toggleAttribute('data-paused', paused);
+  document.documentElement.toggleAttribute('data-background-playing', motionChoice === 'playing');
   motionToggle.textContent = paused ? 'Resume background' : 'Pause background';
   motionToggle.setAttribute('aria-pressed', String(paused));
-  motionToggle.hidden = reducedMotion.matches;
+  motionToggle.hidden = false;
 }
-try {
-  if (localStorage.getItem('cx-motion') === 'paused') {
-    document.documentElement.setAttribute('data-paused', '');
-  }
-} catch (_) {}
 syncMotion();
 reducedMotion.addEventListener('change', syncMotion);
 motionToggle.addEventListener('click', () => {
-  const paused = document.documentElement.toggleAttribute('data-paused');
-  try { localStorage.setItem('cx-motion', paused ? 'paused' : 'playing'); } catch (_) {}
+  motionChoice = document.documentElement.hasAttribute('data-paused') ? 'playing' : 'paused';
+  try { localStorage.setItem('cx-motion', motionChoice); } catch (_) {}
   syncMotion();
 });

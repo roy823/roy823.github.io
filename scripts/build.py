@@ -77,9 +77,36 @@ honors = '\n'.join(f'<li><time>{escape(date)}</time><div><strong>{escape(award)}
 svg_namespace = 'http://www.w3.org/2000/svg'
 ET.register_namespace('', svg_namespace)
 specimens = ET.parse(ROOT / 'assets/research-field.svg').find(f'{{{svg_namespace}}}defs')
-li_path = specimens.find(".//*[@id='ltp-hop']").attrib['d']
+def path_data(element_id):
+    return specimens.find(f".//*[@id='{element_id}']").attrib['d']
+
+
+# Render the moving strokes on the same paths as the scientific illustrations.
+carbon = '<g class="carbon-art"><g class="molecular-drift"><use href="#hs-network"/></g></g>'
+crystal = f'''<g class="lattice-art"><g class="crystal-rock">
+    <use href="#ltp-view"/><path class="ion" pathLength="100" d="{path_data('ltp-hop')}"/>
+  </g></g>'''
+reactor = f'''<g class="flow-art"><use href="#flow-reactor"/>
+    <path class="flow-trace" pathLength="150" d="{path_data('flow-channel')}"/>
+  </g>'''
+
+
+def margin_rail(side, motifs):
+    tiles = ''.join(
+        f'<svg class="specimen-svg" viewBox="{view_box}" focusable="false">{drawing}</svg>'
+        for drawing, view_box in motifs
+    )
+    return f'<div class="specimen-rail rail-{side}" aria-hidden="true">{tiles}</div>'
+
+
+carbon_tile = (carbon, '-152 -84 304 168')
+crystal_tile = (crystal, '-43 -52 148 104')
+reactor_tile = (reactor, '-6 -48 207 96')
+margin_rails = (margin_rail('left', [crystal_tile, reactor_tile, carbon_tile, crystal_tile, reactor_tile])
+                + margin_rail('right', [reactor_tile, carbon_tile, crystal_tile, reactor_tile, crystal_tile]))
 page = Template((ROOT / 'scripts/home.html').read_text()).substitute(
-    specimen_defs=ET.tostring(specimens, encoding='unicode'), li_path=li_path,
+    specimen_defs=ET.tostring(specimens, encoding='unicode'), margin_rails=margin_rails,
+    carbon_motif=carbon, crystal_motif=crystal, flow_motif=reactor,
     workshop=(ROOT / 'scripts/workshop.html').read_text().strip(),
     schema=json.dumps(schema, ensure_ascii=False), email=escape(profile['email']),
     scholar=escape(profile['scholar']), github=escape(profile['github']),
